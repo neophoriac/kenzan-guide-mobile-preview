@@ -2,7 +2,7 @@
 // threaded Wasm. Keep this worker at the published guide's directory root.
 const scope = new URL(self.registration.scope);
 const indexPath = new URL('index.html', scope).pathname;
-const engineAssets = new URL('assets/shogi-lishogi/', scope).pathname;
+const assetsPath = new URL('assets/', scope).pathname;
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
@@ -25,7 +25,8 @@ self.addEventListener('fetch', event => {
   const guide = request.mode === 'navigate' && (url.pathname === scope.pathname || url.pathname === indexPath);
   if (guide && url.searchParams.get('shogi-isolation') !== 'off') {
     event.respondWith(withIsolation(request, true));
-  } else if (request.destination === 'worker' && url.pathname.startsWith(engineAssets)) {
+  } else if (request.destination === 'worker' && url.pathname.startsWith(assetsPath)) {
+    // The isolated guide's Atlas, search and other workers inherit its policy.
     event.respondWith(withIsolation(request, false));
   }
 });

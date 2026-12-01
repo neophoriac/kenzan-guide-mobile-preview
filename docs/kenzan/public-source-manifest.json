@@ -1289,8 +1289,8 @@
     },
     {
       "file": "src/shogi-game/hosting/worker.js",
-      "bytes": 1507,
-      "sha256": "d33ad88b40a7c48dba225d7c53f6fa48fa6fcfd18c59b705cc6716c110d14526"
+      "bytes": 1569,
+      "sha256": "c80f3be92fc6db5e435b3ba9daa750f8cade9590c45ef0cdb6b47cbdf9e1253c"
     },
     {
       "file": "src/shogi-game/houo-analysis.mjs",
