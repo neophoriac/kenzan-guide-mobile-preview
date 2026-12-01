@@ -43,7 +43,10 @@ function mountShogiPage(layout, chrome, signal, state) {
     if (!searchTrigger) return;
     searchBar.removeAttribute('data-shogi-search-open');
     searchTrigger.setAttribute('aria-expanded', 'false');
-    if (restoreFocus) searchTrigger.focus({ preventScroll: true });
+    if (restoreFocus) {
+      const handle = searchTrigger.closest('[data-shogi-phone-card]')?.querySelector('[data-shogi-phone-card-handle]');
+      (handle ?? searchTrigger).focus({ preventScroll: true });
+    }
     searchTrigger = undefined;
   }
 

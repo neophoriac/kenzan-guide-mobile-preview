@@ -6,7 +6,7 @@ import { nextRequiredStep } from './library-plans.mjs';
 import { courseBasicsFor, relatedLibraryLessons } from './library-links.mjs';
 import { parseUsi, pieceAt, toSfen } from '../rules.mjs';
 import { visitLessonPosition } from '../learn/rewind.mjs';
-import { closeShogiPhoneOptions } from '../phone-options.mjs';
+import { closeShogiPhoneCard } from '../phone-card.mjs';
 import { animateDojoTimelineStep } from './timeline-motion.mjs';
 
 const instructionTasks = [...new Set(Object.values(libraryCopy).map(lesson => lesson.goal))];
@@ -436,7 +436,7 @@ export function mountLibraryLesson(root, {
     if (id === 'related-lesson') { onLesson(value); return; }
     if (id === 'open-course') { openCourse(value, { phase: 'idea' }); return; }
     if (id === 'jump') {
-      closeShogiPhoneOptions(control);
+      closeShogiPhoneCard(control);
       void jump(Number(value));
       return;
     }

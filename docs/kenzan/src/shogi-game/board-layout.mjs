@@ -7,7 +7,6 @@ const FRAME_PADDING = 16;
 const FILES_HEIGHT = 18;
 const BOARD_RATIO = 546 / 498;
 const HAND_INLINE_PADDING = 12;
-const HAND_BLOCK_PADDING = 6;
 
 function mountViewportBoardLayout(game, signal) {
   const { ownerDocument: document } = game;
@@ -20,58 +19,74 @@ function mountViewportBoardLayout(game, signal) {
   let measurement;
   let signature;
   let placement = 'top';
-  let cardSeat;
+  const instructionSeats = new WeakMap();
 
-  function positionCard() {
-    const { workspace, instruction, response } = active;
-    const beside = placement === 'beside';
+  function positionDesktopCard({ workspace, instruction, response }, beside) {
+    let seat = instructionSeats.get(instruction);
+    if (!seat) {
+      seat = document.createComment('shogi-task');
+      instruction.before(seat);
+      instructionSeats.set(instruction, seat);
+    }
     workspace.toggleAttribute('data-shogi-instructions-beside', beside);
-    if (beside) response.prepend(instruction);
-    else cardSeat.after(instruction);
-    instruction.style.removeProperty('--shogi-task-height');
+    if (beside) {
+      if (response.firstElementChild !== instruction) response.prepend(instruction);
+      instruction.style.removeProperty('--shogi-task-height');
+    } else if (seat.nextSibling !== instruction) seat.after(instruction);
+  }
+
+  function publishGridSize(grid) {
+    const { width, height } = grid.getBoundingClientRect();
+    if (measurement?.width === width && measurement?.height === height) return;
+    measurement = { grid, width, height };
+    for (const listener of listeners) listener(measurement);
   }
 
   function measure() {
     frame = undefined;
     if (!active) return;
     const { workspace, table, grid, response, instruction, bar } = active;
-    const narrow = phone.matches;
+    if (phone.matches) {
+      // The board uses its full-width art ratio. The phone card owns the task.
+      signature = undefined;
+      workspace.removeAttribute('data-shogi-instructions-beside');
+      active.onLayout?.({ narrow: true });
+      publishGridSize(grid);
+      return;
+    }
     const beside = placement === 'beside';
     const workspaceStyle = window.getComputedStyle(workspace);
     const tableStyle = window.getComputedStyle(table);
     const columnGap = Number.parseFloat(workspaceStyle.columnGap) || 0;
     const rowGap = Number.parseFloat(workspaceStyle.rowGap) || 0;
-    const handGap = Number.parseFloat(tableStyle.rowGap) || 0;
     const insetX = Number.parseFloat(tableStyle.getPropertyValue('--shogi-bezel-inset-x')) / 100 || .01826;
     const insetY = Number.parseFloat(tableStyle.getPropertyValue('--shogi-bezel-inset-y')) / 100 || .01669;
     const cellWidth = (1 - 2 * insetX) / 9;
     const cellHeight = (1 - 2 * insetY) * BOARD_RATIO / 9;
     const width = workspace.clientWidth;
-    const panelWidth = narrow ? 0 : response.offsetWidth;
-    const dock = narrow ? workspace.querySelector('[data-shogi-phone-dock]') : null;
-    const dockHeight = dock?.offsetHeight ?? 0;
+    const panelWidth = response.offsetWidth;
     const gameBottom = game.getBoundingClientRect().bottom - (Number.parseFloat(window.getComputedStyle(game).paddingBottom) || 0);
     const stageTop = bar ? bar.getBoundingClientRect().bottom + rowGap : workspace.getBoundingClientRect().top;
     const height = gameBottom - stageTop;
-    const key = [narrow, beside, width, panelWidth, height, dockHeight, columnGap, rowGap, handGap, insetX, insetY].join();
+    const key = [beside, width, panelWidth, height, columnGap, rowGap, insetX, insetY].join();
     if (signature === key || width <= 0 || height <= 0) return;
     signature = key;
+    // The phone card restores its nodes before this desktop animation frame.
+    positionDesktopCard(active, beside);
 
     const handWidth = bezel => Math.floor(bezel * cellWidth) + HAND_INLINE_PADDING;
-    const tableWidth = bezel => bezel + FRAME_PADDING + (narrow ? 0 : 2 * (handWidth(bezel) + columnGap));
-    const maxWidth = narrow ? width - FRAME_PADDING
-      : (width - panelWidth - 3 * columnGap - FRAME_PADDING - 2 * HAND_INLINE_PADDING) / (1 + 2 * cellWidth);
-    const fixedHeight = FILES_HEIGHT + FRAME_PADDING + (narrow ? dockHeight + rowGap + 2 * HAND_BLOCK_PADDING + 3 * handGap : 0);
-    const heightRatio = BOARD_RATIO + (narrow ? 2 * cellHeight : 0);
+    const tableWidth = bezel => bezel + FRAME_PADDING + 2 * (handWidth(bezel) + columnGap);
+    const maxWidth = (width - panelWidth - 3 * columnGap - FRAME_PADDING - 2 * HAND_INLINE_PADDING) / (1 + 2 * cellWidth);
+    const fixedHeight = FILES_HEIGHT + FRAME_PADDING;
     const usable = height - fixedHeight - (beside ? 0 : rowGap);
-    let bezel = Math.max(1, Math.floor(Math.min(maxWidth, usable / heightRatio)));
+    let bezel = Math.max(1, Math.floor(Math.min(maxWidth, usable / BOARD_RATIO)));
     if (!beside) {
       // The card spans the table. A narrower board can wrap the longest task
       // again, so resolve both dimensions together before publishing either.
       let cardHeight;
       while (true) {
-        cardHeight = measureInstructionCard(instruction, tasks, narrow ? width : tableWidth(bezel));
-        const fits = Math.max(1, Math.floor((usable - cardHeight) / heightRatio));
+        cardHeight = measureInstructionCard(instruction, tasks, tableWidth(bezel));
+        const fits = Math.max(1, Math.floor((usable - cardHeight) / BOARD_RATIO));
         if (fits >= bezel) break;
         bezel = fits;
       }
@@ -83,14 +98,9 @@ function mountViewportBoardLayout(game, signal) {
     workspace.style.setProperty('--shogi-fit-hand', handWidth(bezel) + 'px');
     workspace.style.setProperty('--shogi-fit-cell-width', Math.max(1, Math.floor(bezel * cellWidth) - 1) + 'px');
     workspace.style.setProperty('--shogi-fit-cell-height', handHeight + 'px');
-    workspace.style.setProperty('--shogi-phone-hand-height', handHeight + HAND_BLOCK_PADDING + 'px');
     workspace.style.setProperty('--shogi-table-fit', tableWidth(bezel) + 'px');
-    active.onLayout?.({ narrow });
-
-    const bounds = grid.getBoundingClientRect();
-    if (measurement?.width === bounds.width && measurement?.height === bounds.height) return;
-    measurement = { grid, width: bounds.width, height: bounds.height };
-    for (const listener of listeners) listener(measurement);
+    active.onLayout?.({ narrow: false });
+    publishGridSize(grid);
   }
 
   function schedule() {
@@ -111,19 +121,12 @@ function mountViewportBoardLayout(game, signal) {
     if (frame !== undefined) window.cancelAnimationFrame(frame);
     frame = undefined;
     sizes.disconnect();
-    if (cardSeat) {
-      cardSeat.replaceWith(active.instruction);
-      cardSeat = undefined;
-    }
     active = next;
     tasks = nextTasks;
     signature = undefined;
     measurement = undefined;
     if (!active) return;
 
-    cardSeat = document.createComment('shogi-task');
-    active.instruction.before(cardSeat);
-    positionCard();
     // The response and the board contents are deliberately outside this set.
     for (const target of new Set([game, active.workspace, active.bar])) if (target) sizes.observe(target);
     schedule();
@@ -133,12 +136,12 @@ function mountViewportBoardLayout(game, signal) {
     if (placement === value) return;
     placement = value;
     if (!active) return;
-    positionCard();
     signature = undefined;
     schedule();
   }
 
   window.addEventListener('resize', schedule, { signal });
+  phone.addEventListener('change', schedule, { signal });
   document.fonts?.ready.then(() => {
     signature = undefined;
     schedule();

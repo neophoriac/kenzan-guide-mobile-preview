@@ -1,8 +1,8 @@
+:root { --shogi-mark-teal: #2f6f6b; }
 .shogi-panel {
   --shogi-surface: color-mix(in srgb, var(--paper) 92%, var(--tint));
   --shogi-board-line: rgb(68 43 24 / .28);
   --shogi-mark-dark: rgb(40 26 14 / .72);
-  --shogi-mark-teal: #2f6f6b;
   --shogi-mark-red: #9b382c;
   --shogi-mark-edge: #74251e;
   --shogi-mark-danger: rgb(150 36 30 / .32);
@@ -359,6 +359,7 @@
   border: 3px solid var(--shogi-mark-teal);
   border-radius: 50%;
 }
+.shogi-table { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .shogi-table [data-shogi-draggable] { cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
 .shogi-last-square { background-color: var(--shogi-mark-amber); }
 .shogi-selected-square { box-shadow: inset 0 0 0 3px var(--shogi-mark-selected-edge); background-color: var(--shogi-mark-selected); }
@@ -500,6 +501,30 @@
 .shogi-drag-origin > img { opacity: .35; }
 .shogi-drag-returning > img, .shogi-promotion-underlay > img { visibility: hidden; }
 .shogi-drag-piece { position: fixed; inset: 0 auto auto 0; z-index: 60; }
+.shogi-drag-piece[data-shogi-lifted] { scale: 1.5; }
+.shogi-touch-target {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 59;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: rgb(40 26 14 / .22);
+  box-shadow: inset 0 0 0 2px rgb(40 26 14 / .45);
+  pointer-events: none;
+}
+.shogi-touch-target[data-shogi-legal] {
+  background: color-mix(in srgb, var(--shogi-mark-teal) 30%, transparent);
+  box-shadow: inset 0 0 0 3px var(--shogi-mark-teal);
+}
+.shogi-touch-target[hidden] { display: none; }
+@media (forced-colors: active) {
+  .shogi-touch-target, .shogi-touch-target[data-shogi-legal] {
+    forced-color-adjust: none;
+    background: Canvas;
+    box-shadow: inset 0 0 0 3px Highlight;
+    opacity: .6;
+  }
+}
 .shogi-promotion {
   position: absolute;
   width: calc(100% / 9);

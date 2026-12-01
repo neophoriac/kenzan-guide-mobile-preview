@@ -159,6 +159,7 @@
   scrollbar-color: var(--dojo-control-border) var(--paper);
 }
 [data-dojo-library-timeline] li { margin-block: .2rem; font-variant-numeric: tabular-nums; }
+[data-dojo-library-timeline] > li:first-child:not([value])::marker { content: ''; }
 [data-dojo-library-timeline] button { inline-size: 100%; }
 .shogi-page-game [data-dojo-library-timeline] button[data-dojo-action][data-dojo-library-move] {
   border: 0;

@@ -431,6 +431,7 @@
   100% { opacity: 0; scale: 1; rotate: 0deg; }
 }
 [data-dojo-table] .shogi-piece { grid-area: auto; }
+[data-dojo-table] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 [data-dojo-table] [data-dojo-draggable] { cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
 [data-dojo-table] .shogi-piece[data-dojo-facing-away] { rotate: 180deg; }
 [data-dojo-table] .shogi-promotion-option[data-dojo-promotion='promote'] { top: calc(50% - max(100%, 2.75rem) - .15rem); }
@@ -775,6 +776,7 @@
 .shogi-page-game [data-dojo-table] { align-self: stretch; min-block-size: 0; }
 .shogi-page-game [data-dojo-rail] {
   align-self: stretch;
+  grid-auto-rows: max-content;
   align-content: start;
   min-block-size: 0;
   overflow: auto;
@@ -818,18 +820,6 @@
   gap: .45rem;
 }
 .shogi-page-game [data-dojo-tools] :is(details, p) { grid-column: 1 / -1; }
-
-@media (max-width: 700px) {
-  .shogi-page-game [data-dojo-lesson]:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    grid-template-areas: 'bar' 'instruction' 'board' 'response';
-  }
-  .shogi-page-game [data-dojo-library-lesson] { --dojo-library-stacked: 1; }
-  .shogi-page-game [data-dojo-lesson-identity] { padding-inline-start: 0; }
-  .shogi-page-game [data-dojo-rail] { max-block-size: 19dvh; }
-}
-
 
 /* Course stepping stones and the shared lesson controls. */
 .shogi-page-game { --dojo-step-seal: #9b382c; --dojo-step-border: #827768; }
@@ -960,4 +950,122 @@
     outline: 2px solid Highlight;
   }
   .shogi-page-game [data-dojo-step-badge] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+
+@media (max-width: 700px) {
+  #shogi-game .shogi-page-game [data-dojo-lesson]:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 52px max-content minmax(var(--shogi-phone-card-min, 0px), 1fr);
+    grid-template-areas: 'bar' 'board' 'phone-card';
+    align-items: stretch;
+    gap: 0;
+  }
+  #shogi-game .shogi-page-game [data-dojo-library-lesson] { --dojo-library-stacked: 1; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    inline-size: 100%;
+    block-size: 52px;
+    min-inline-size: 0;
+    gap: .25rem;
+    padding: 4px .375rem;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] .shogi-tools {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-identity] { flex: none; padding: 0; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] [data-dojo-lesson-heading] { display: none; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-identity] button[data-dojo-action='path'] {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: .75rem;
+    color: var(--muted);
+    background: transparent;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-identity] button[data-dojo-action='path'] > span { display: none; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-identity] button[data-dojo-action='path']:hover { background: var(--shogi-page-raised); }
+  #shogi-game .shogi-page-game [data-dojo-lesson-heading] [data-dojo-title] {
+    font: 400 1.85rem/1.1 'Instrument Serif', Georgia, serif;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-heading] [data-dojo-breadcrumb] {
+    display: block;
+    margin: .2rem 0 0;
+  }
+  #shogi-game .shogi-page-game [data-dojo-queue-progress] { flex: 1 1 0; min-inline-size: 3rem; }
+  #shogi-game .shogi-page-game [data-dojo-phases] {
+    align-items: center;
+    flex: 0 1 auto;
+    gap: 2px;
+    min-inline-size: 0;
+    padding: 5px;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+  #shogi-game .shogi-page-game [data-dojo-phases] > li + li { padding-inline-start: 14px; }
+  #shogi-game .shogi-page-game [data-dojo-step-separator] {
+    inset-inline-start: 1px;
+    inset-block-end: 14px;
+    inline-size: 12px;
+    block-size: 12px;
+    color: var(--muted);
+    opacity: .7;
+  }
+  #shogi-game .shogi-page-game [data-dojo-practice-group] > span { display: none; }
+  #shogi-game .shogi-page-game [data-dojo-practice-group] > ol,
+  #shogi-game .shogi-page-game [data-dojo-library-segments] { gap: 2px; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] :is([data-dojo-phases], [data-dojo-library-stepper]) button[data-dojo-action] {
+    min-block-size: 40px;
+    min-inline-size: 40px;
+    padding-inline: .7rem;
+    border-width: 2px;
+    border-radius: 999px;
+    font-size: .9375rem;
+    font-weight: 700;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] [data-dojo-practice-group] button[data-dojo-action],
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] [data-dojo-library-segments] > button[data-dojo-action]:not(:first-child) {
+    min-inline-size: 36px;
+    padding-inline: .25rem;
+  }
+  #shogi-game .shogi-page-game [data-dojo-phases]:has([data-dojo-practice-group] > ol > li:nth-child(5))
+    [data-dojo-practice-group] button[data-dojo-action] { min-inline-size: 30px; }
+  #shogi-game .shogi-page-game [data-dojo-library-stepper] { gap: .25rem; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] :is([data-dojo-phases], [data-dojo-library-stepper])
+    button[aria-current='step'] { box-shadow: none; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] [data-dojo-step-badge] {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar] [data-dojo-step-badge] svg {
+    inline-size: 11px;
+    block-size: 11px;
+  }
+}
+
+
+@media (max-width: 410px) {
+  #shogi-game .shogi-page-game [data-dojo-phases]:has([data-dojo-practice-group] > ol > li:nth-child(4)) {
+    padding-inline: 1px;
+  }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar]
+    [data-dojo-practice-group]:has(> ol > li:nth-child(4)) button[data-dojo-action] {
+    min-inline-size: 31px;
+  }
+  #shogi-game .shogi-page-game [data-dojo-phases]:has([data-dojo-practice-group] > ol > li:nth-child(5)) > li + li {
+    padding-inline-start: 10px;
+  }
+  #shogi-game .shogi-page-game [data-dojo-phases]:has([data-dojo-practice-group] > ol > li:nth-child(5))
+    [data-dojo-step-separator] { inline-size: 9px; }
+  #shogi-game .shogi-page-game [data-dojo-lesson-bar]
+    [data-dojo-phases]:has([data-dojo-practice-group] > ol > li:nth-child(5)) > li > button[data-dojo-action] {
+    padding-inline: .4rem;
+  }
 }

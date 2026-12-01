@@ -1,6 +1,6 @@
 import { ui } from './copy/index.mjs';
 import libraryUi from './copy/library/ui.mjs';
-import { closeShogiPhoneOptions } from '../phone-options.mjs';
+import { closeShogiPhoneCard, shogiPhoneCardActivation } from '../phone-card.mjs';
 import { mountDojoHintHistory } from './hint-history.mjs';
 import { isShogiGamePage } from './lesson-layout.mjs';
 import { focusLessonControl } from './focus.mjs';
@@ -142,13 +142,21 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
     return focusTarget(primaryAction() ?? firstAction ?? [currentStep(), back].find(usable));
   }
 
-  pane.addEventListener('click', event => {
+  function activateControl(event) {
     const button = event.target.closest('button[data-dojo-action]');
-    if (!usable(button)) return;
+    if (event.type === shogiPhoneCardActivation) {
+      if (!button) return;
+      event.preventDefault();
+      const body = button.closest('[data-shogi-phone-card-body][inert]');
+      if (!body || button.disabled || button.getAttribute('aria-disabled') === 'true' || button.closest('[hidden]') ||
+          button.closest('[inert]') !== body || body.parentElement.closest('[inert]')) return;
+    } else if (!usable(button)) return;
     const { dojoAction, dojoValue } = button.dataset;
-    if (dojoAction === 'history-ply') closeShogiPhoneOptions(button);
+    if (dojoAction === 'history-ply') closeShogiPhoneCard(button);
     onAction(dojoAction, dojoValue);
-  }, { signal });
+  }
+  pane.addEventListener('click', activateControl, { signal });
+  pane.addEventListener(shogiPhoneCardActivation, activateControl, { signal });
 
   function refreshList(element, values, create, extra) {
     const key = JSON.stringify([values, extra]);

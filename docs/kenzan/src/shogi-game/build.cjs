@@ -8,7 +8,7 @@ const art = require('../../data/shogi/board-art.json');
 const shogiStyleFiles = ['src/shogi-game/game.css', 'src/shogi-game/board-layout.css',
   'src/shogi-game/about.css', 'src/shogi-game/dojo/dojo.css', 'src/shogi-game/dojo/library-home.css',
   'src/shogi-game/dojo/library-lesson.css', 'src/shogi-game/game-page.css',
-  'src/shogi-game/dojo/sensei-home.css', 'src/shogi-game/dojo/board-moment.css', 'src/shogi-game/phone-options.css'];
+  'src/shogi-game/dojo/sensei-home.css', 'src/shogi-game/dojo/board-moment.css', 'src/shogi-game/phone-card.css'];
 const shogiArtwork = [art.board.file, art.frame.file, ...Object.values(art.pieces).map(({ file }) => file)];
 const shogiLibraryAsset = 'assets/shogi-library.js';
 const shogiNativeClient = 'assets/shogi-native-client.js';
@@ -54,7 +54,7 @@ function writeShogiBoard({ petitePreview = false } = {}) {
   writeFairyWorker();
   writeExecutableAsset(shogiNativeClient, bundle('src/shogi-game/native/client.mjs'));
   const board = bundle('src/shogi-game/game.mjs', {
-    charset: 'utf8', minifySyntax: true,
+    charset: 'utf8', minifySyntax: true, minifyWhitespace: true,
     define: {
       SHOGI_PRACTICE_WORKER: JSON.stringify(worker), SHOGI_PIECE_ART: JSON.stringify(pieces),
       SHOGI_PETITE_PREVIEW: String(petitePreview),

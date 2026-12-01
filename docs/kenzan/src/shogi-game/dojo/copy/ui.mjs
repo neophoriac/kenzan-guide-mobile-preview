@@ -72,6 +72,7 @@ export default {
   lesson: {
     back: 'Path',
     backLabel: 'Back to the Path',
+    phoneBackLabel: 'Back to The Path',
     regionLabel: 'Dojo lesson',
     chapterLine: ({ n, chapter }) => `Chapter ${n} · ${chapter}`,
     queueTitle: { review: 'Review', placement: 'Skip ahead', problems: 'Extra problems' },
@@ -210,6 +211,7 @@ export default {
     opponentHand: 'Opponent’s hand',
     yourHand: 'Your hand',
     emptyHand: 'No pieces',
+    phoneHand: { opponent: 'CPU', player: 'You', empty: 'No pieces in hand' },
     notesTitle: 'Board in words',
     keys: 'Arrow keys move between squares. Enter selects. A shows attacks and H gives a hint in puzzles. Escape cancels a selection.',
     sourceDefault: 'Diagram source',

@@ -26,3 +26,104 @@
   background: var(--shogi-surface);
   overflow-wrap: anywhere;
 }
+
+.shogi-cell-coordinate, .shogi-phone-hand-label, .shogi-hand-empty-phone { display: none; }
+
+@media (max-width: 700px) {
+  #shogi-game .shogi-table {
+    /* The playable grid omits the art's 1.826% inset on either side. */
+    --shogi-phone-cell: calc(96.348cqi / 9);
+    --shogi-hand-piece-size: var(--shogi-phone-cell);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 0;
+    align-content: start;
+    align-self: start;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  #shogi-game .shogi-table :is(.shogi-coordinate-files, .shogi-coordinate-ranks) { display: none; }
+  #shogi-game .shogi-table .shogi-board-frame {
+    grid-area: 2 / 1;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  #shogi-game .shogi-board-bezel { touch-action: none; }
+  #shogi-game .shogi-rank > div { position: relative; }
+  #shogi-game .shogi-cell-coordinate {
+    position: absolute;
+    z-index: 3;
+    inset-inline-end: 2px;
+    display: block;
+    font: 800 clamp(.5rem, 2.4vw, .625rem)/1 'Source Sans 3', sans-serif;
+    color: #3b2412;
+    text-shadow: 0 0 2px #e9c991, 0 0 2px #e9c991, 0 0 3px #e9c991;
+    pointer-events: none;
+  }
+  #shogi-game [data-shogi-coordinate='file'] { inset-block-start: 1px; }
+  #shogi-game [data-shogi-coordinate='rank'] { inset-block-end: 1px; }
+
+  #shogi-game .shogi-table .shogi-hand {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-self: stretch;
+    gap: 2px;
+    min-block-size: calc(var(--shogi-phone-cell) + 4px);
+    padding: 2px .375rem;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+  }
+  #shogi-game .shogi-table .shogi-hand:has(:is([data-shogi-cpu-hand], [data-dojo-cpu-hand])) { grid-row: 1; }
+  #shogi-game .shogi-table .shogi-hand:has(:is([data-shogi-your-hand], [data-dojo-your-hand])) {
+    grid-row: 3;
+    justify-content: flex-end;
+  }
+  #shogi-game .shogi-hand > .shogi-phone-hand-label {
+    position: static;
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    padding-inline: .25rem;
+    overflow: visible;
+    clip-path: none;
+    font-size: .75rem;
+    font-weight: 650;
+  }
+  #shogi-game .shogi-hand > div {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #shogi-game .shogi-hand .shogi-hand-piece {
+    flex: 0 0 var(--shogi-phone-cell);
+    inline-size: var(--shogi-phone-cell);
+    block-size: var(--shogi-phone-cell);
+    border-radius: 6px;
+  }
+  #shogi-game .shogi-hand .shogi-hand-count {
+    min-inline-size: 18px;
+    block-size: 18px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .6875rem;
+    font-weight: 800;
+    line-height: 18px;
+  }
+  #shogi-game .shogi-hand .shogi-hand-empty {
+    display: block;
+    min-block-size: 0;
+    padding-inline: .3rem;
+    font-size: .8125rem;
+    font-weight: 400;
+  }
+  #shogi-game .shogi-hand-empty-desktop { display: none; }
+  #shogi-game .shogi-hand-empty-phone { display: inline; }
+}

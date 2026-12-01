@@ -59,7 +59,7 @@ export function mountLibraryLineStepper(root, { signal, onSelect, illustrated = 
   root.setAttribute('aria-label', lessonUi.stepper.label);
   root.append(direct, more, menu, selectedDescription);
 
-  let identity, current, selection, blocked, namedLayout, overflowCount;
+  let identity, current, selection, blocked, namedLayout, compactLayout, overflowCount, rowNumbers;
   const buttons = new Map();
   const badgeStates = new WeakMap();
 
@@ -120,18 +120,20 @@ export function mountLibraryLineStepper(root, { signal, onSelect, illustrated = 
     if (!root.contains(event.target)) close(menu.contains(document.activeElement));
   }, { signal });
 
-  function render(lesson, line, copy, busy, named = false, completed) {
+  function render(lesson, line, copy, busy, named = false, completed, compact = false) {
     let moveFocus = false;
-    if (identity !== lesson || namedLayout !== named) {
+    if (identity !== lesson || namedLayout !== named || compactLayout !== compact) {
       moveFocus = identity === lesson && root.contains(document.activeElement);
       identity = lesson;
       namedLayout = named;
+      compactLayout = compact;
       root.toggleAttribute('data-dojo-library-named', named);
       close();
       buttons.clear();
       direct.replaceChildren();
       menu.replaceChildren();
       const rows = Object.values(lesson.lines).filter(row => row.selectable);
+      rowNumbers = new Map(rows.map(({ rowId }, index) => [rowId, index + 1]));
       let limit = rows.length > 5 ? 4 : rows.length;
       if (named && rows.length > 1) limit = 0;
       overflowCount = rows.length - limit;
@@ -185,9 +187,11 @@ export function mountLibraryLineStepper(root, { signal, onSelect, illustrated = 
       const overflow = target?.parentNode === menu;
       selection = overflow ? more : target;
       if (overflow) {
-        setControlLabel(more, copy.lines[line.rowId].name);
+        setControlLabel(more, compact ? String(rowNumbers.get(active)) : copy.lines[line.rowId].name);
         more.setAttribute('aria-current', illustrated ? 'step' : 'true');
         more.title = segmentLabel(line, copy);
+        if (compact) more.setAttribute('aria-label', more.title);
+        else more.removeAttribute('aria-label');
         selectedDescription.textContent = more.title;
         more.setAttribute('aria-describedby', selectedDescription.id);
       } else {
@@ -195,6 +199,7 @@ export function mountLibraryLineStepper(root, { signal, onSelect, illustrated = 
         more.removeAttribute('aria-current');
         more.removeAttribute('aria-describedby');
         more.removeAttribute('title');
+        more.removeAttribute('aria-label');
         selectedDescription.textContent = '';
       }
     }
@@ -308,7 +313,7 @@ export function renderLibraryStart(startsAt, fromFirst, line, startMove = line.f
   startsAt.textContent = hasEarlierMoves ? lessonUi.card.startsAt(startMove) : '';
 }
 
-export function mountLibraryDisclosures(pane, instruction, belowBoard, group, side) {
+export function mountLibraryDisclosures(pane, instruction, belowBoard, group, side, phoneTools) {
   const { ownerDocument: document } = pane;
   const openByLayout = new Map();
   let current;
@@ -324,9 +329,15 @@ export function mountLibraryDisclosures(pane, instruction, belowBoard, group, si
     if (current) openByLayout.set(current, details.map(item => item.open));
     current = key;
     const destination = side ?? (narrow ? belowBoard : instruction);
+    const before = narrow ? phoneTools : null;
+    const moving = destination !== group.parentNode ||
+      (phoneTools && group.nextElementSibling !== before);
     const focused = document.activeElement;
-    const movingFocus = destination !== group.parentNode && group.contains(focused);
-    if (destination !== group.parentNode) destination.append(group);
+    const movingFocus = moving && group.contains(focused);
+    if (moving) {
+      if (before) destination.insertBefore(group, before);
+      else destination.append(group);
+    }
     const saved = openByLayout.get(key);
     details.forEach((item, index) => { item.open = saved?.[index] ?? (index === 0 && !narrow); });
     if (movingFocus) {
@@ -340,6 +351,7 @@ export function mountLibraryDisclosures(pane, instruction, belowBoard, group, si
 
 export function mountLibraryLessonView(host, { tableTemplate, signal, onAction, dojoUi }) {
   const document = host.ownerDocument;
+  const shogiPage = isShogiGamePage(host);
   const pane = document.createElement('section');
   pane.setAttribute('data-dojo-lesson', '');
   pane.setAttribute('data-dojo-library-lesson', '');
@@ -430,8 +442,9 @@ export function mountLibraryLessonView(host, { tableTemplate, signal, onAction, 
   course.append(courseLinks);
   const disclosureGroup = lib('disclosures');
   disclosureGroup.append(about, orientation, sources, course);
-  const disclosureSide = isShogiGamePage(host) ? get('rail') : undefined;
-  const disclosures = mountLibraryDisclosures(pane, get('instruction'), lib('below-board'), disclosureGroup, disclosureSide);
+  const disclosureSide = shogiPage ? get('rail') : undefined;
+  const disclosures = mountLibraryDisclosures(pane, get('instruction'), lib('below-board'),
+    disclosureGroup, disclosureSide, shogiPage ? get('tools') : null);
 
   const playback = lib('playback');
   const modes = lib('modes');
@@ -486,7 +499,7 @@ export function mountLibraryLessonView(host, { tableTemplate, signal, onAction, 
   const feedback = get('feedback');
   const feedbackHeading = lib('feedback-heading');
   const hintHistory = get('hint-history');
-  const renderHintHistory = isShogiGamePage(host) ? mountDojoHintHistory(hintHistory) : undefined;
+  const renderHintHistory = shogiPage ? mountDojoHintHistory(hintHistory) : undefined;
   const earlierHints = (renderHintHistory ? [] : [1, 2]).map(tier => {
     const details = disclosure(document, 'earlier-hint', libraryUi.hint.tier(tier));
     details.append(document.createElement('p'));
@@ -595,7 +608,7 @@ export function mountLibraryLessonView(host, { tableTemplate, signal, onAction, 
   function focusFallback() { return focusPrimary() || focusCurrentStep() || focus(back); }
 
   function focusEntry() {
-    if (!disclosures.stacked()) return focusFallback();
+    if (shogiPage || !disclosures.stacked()) return focusFallback();
     if (focus(title) && document.activeElement === title) {
       get('lesson-bar').scrollIntoView({ block: 'start', behavior: 'instant' });
     }
@@ -605,7 +618,7 @@ export function mountLibraryLessonView(host, { tableTemplate, signal, onAction, 
     if (!currentLesson) return;
     const narrow = disclosures.stacked();
     disclosures.update(currentLesson, narrow);
-    if (stepperModel) stepper.render(...stepperModel, narrow, completedLines);
+    if (stepperModel) stepper.render(...stepperModel, narrow && !shogiPage, completedLines, narrow && shogiPage);
   }
 
   function render(model) {

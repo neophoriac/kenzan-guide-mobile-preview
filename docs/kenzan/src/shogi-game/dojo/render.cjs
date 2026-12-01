@@ -6,7 +6,8 @@ const { renderShogiMarkLegend } = require('../board-mark-legend.mjs');
 const coordinates = (type, labels) => `<div class="shogi-coordinate-${type}" aria-hidden="true">${[...labels].map(label => `<span>${label}</span>`).join('')}</div>`;
 
 function renderShogiTable({ prefix, cpuLabel, yourLabel, gridLabel, progressLabel, attributes = '', head = '', bezelContent = '' }) {
-  const header = `<div class="shogi-hand"><span>${cpuLabel}</span><div data-${prefix}-cpu-hand></div></div>
+  const { phoneHand } = ui.board;
+  const header = `<div class="shogi-hand"><span>${cpuLabel}</span><span class="shogi-phone-hand-label" aria-hidden="true">${phoneHand.opponent}</span><div data-${prefix}-cpu-hand data-phone-empty="${phoneHand.empty}"></div></div>
         ${progressLabel ? `<div class="shogi-think-slot">
           <div class="shogi-search-progress" data-${prefix}-search-progress hidden>
             <progress aria-label="${progressLabel}"></progress>
@@ -22,7 +23,7 @@ function renderShogiTable({ prefix, cpuLabel, yourLabel, gridLabel, progressLabe
             <div class="shogi-board" role="grid" aria-label="${gridLabel}" data-${prefix}-grid></div>${bezelContent}
           </div>
         </div>
-        <div class="shogi-hand"><span>${yourLabel}</span><div data-${prefix}-your-hand></div></div>
+        <div class="shogi-hand"><span>${yourLabel}</span><div data-${prefix}-your-hand data-phone-empty="${phoneHand.empty}"></div><span class="shogi-phone-hand-label" aria-hidden="true">${phoneHand.player}</span></div>
       </div>`;
 }
 

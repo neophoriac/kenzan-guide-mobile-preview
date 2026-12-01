@@ -110,7 +110,15 @@ function hand(parent, side, onHand, signal, dataAttribute, emptyLabel) {
   }
   const empty = document.createElement('span');
   empty.className = 'shogi-hand-empty';
-  empty.textContent = emptyLabel;
+  const phoneLabel = parent.getAttribute('data-phone-empty');
+  if (phoneLabel) {
+    for (const [view, label] of [['desktop', emptyLabel], ['phone', phoneLabel]]) {
+      const copy = document.createElement('span');
+      copy.className = 'shogi-hand-empty-' + view;
+      copy.textContent = label;
+      empty.append(copy);
+    }
+  } else empty.textContent = emptyLabel;
   parent.append(empty);
   return { buttons, empty };
 }
@@ -169,8 +177,13 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     if (player === side) return;
     player = side;
     const table = board.closest('.shogi-table');
-    for (const [selector, labels] of [['.shogi-coordinate-files', FILES], ['.shogi-coordinate-ranks', RANKS]]) {
-      table.querySelectorAll(selector + ' span').forEach((span, i) => { span.textContent = labels[player === 'b' ? i : 8 - i]; });
+    for (const [selector, labels, inset] of [
+      ['.shogi-coordinate-files', FILES, insetFiles],
+      ['.shogi-coordinate-ranks', RANKS, insetRanks],
+    ]) {
+      const setLabel = (span, index) => { span.textContent = labels[player === 'b' ? index : 8 - index]; };
+      table.querySelectorAll(selector + ' span').forEach(setLabel);
+      inset.forEach(setLabel);
     }
     for (const [color, { buttons, empty }] of Object.entries(hands)) {
       const target = color === player ? ownHand : cpuHand;
@@ -188,6 +201,8 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
   }
   const squares = [];
   const squareCells = [];
+  const insetFiles = [];
+  const insetRanks = [];
   const squareMarkLayers = new Map();
   let focusIndex = squareIndex('5e');
   let animation;
@@ -214,6 +229,15 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     squares[focusIndex].tabIndex = 0;
   }
 
+  function coordinate(label, axis) {
+    const node = document.createElement('span');
+    node.className = 'shogi-cell-coordinate';
+    node.setAttribute('data-shogi-coordinate', axis);
+    node.setAttribute('aria-hidden', 'true');
+    node.textContent = label;
+    return node;
+  }
+
   for (let rank = 0; rank < 9; rank++) {
     const row = document.createElement('div');
     row.className = 'shogi-rank';
@@ -230,6 +254,16 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
       button.addEventListener('focus', () => focus(index), { signal });
       button.addEventListener('click', () => onSquare(button.getAttribute(squareAttribute)), { signal });
       cell.append(button);
+      if (rank === 0) {
+        const label = coordinate(FILES[file], 'file');
+        insetFiles.push(label);
+        cell.append(label);
+      }
+      if (file === 8) {
+        const label = coordinate(RANKS[rank], 'rank');
+        insetRanks.push(label);
+        cell.append(label);
+      }
       row.append(cell);
       squares.push(button);
       squareCells.push(cell);

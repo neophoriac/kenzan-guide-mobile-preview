@@ -5,7 +5,7 @@ import { mountShogiBoardLayout } from './board-layout.mjs';
 import { mountSquareReferences, setSquareText } from './square-reference.mjs';
 import { mountShogiToolbar } from './toolbar.mjs';
 import { mountShogiBoardTools } from './board-tools.mjs';
-import { mountShogiPhoneOptions } from './phone-options.mjs';
+import { mountShogiPhoneLayout } from './phone-layout.mjs';
 import { createShogiPreferences, KENZAN_CONTROL_FIELDS, selectedKenzanTuning } from './preferences.mjs';
 import { mountShogiPreferences } from './preferences-view.mjs';
 import { mountKenzanSetup } from './kenzan-setup-view.mjs';
@@ -89,6 +89,8 @@ function summary(outcome) {
 export function mountShogiBoard(root, { signal, state }) {
   const get = name => root.querySelector(`[data-shogi-${name}]`);
   const modes = [...root.querySelectorAll('[data-shogi-mode]')];
+  const modeSelect = get('mode-select');
+  modeSelect.append(options(modes.map(button => ({ id: button.dataset.shogiMode, name: button.textContent }))));
   const matchSelect = get('match'), startSelect = get('start'), level = get('level');
   const action = get('advance'), alternate = get('alternate'), back = get('back'), restart = get('restart');
   const reviewPrevious = get('review-previous'), reviewNext = get('review-next'), reviewFork = get('review-fork');
@@ -148,13 +150,19 @@ export function mountShogiBoard(root, { signal, state }) {
   const table = workspace.querySelector('.shogi-table');
   const mainWorkspace = { workspace, table, bezel: table.querySelector('.shogi-board-bezel'),
     grid: get('grid'), cpuHand: get('cpu-hand'), instruction: get('instruction'),
-    response: workspace.querySelector('.shogi-move-panel') };
+    response: workspace.querySelector('.shogi-move-panel'),
+    phone: {
+      legend: get('board-legend'),
+      responseText: phoneResponse,
+      actions: phoneActions,
+    },
+  };
   const taskNode = workspace.querySelector('[data-shogi-task-text]');
   const pageTop = root.querySelector('.shogi-page-top');
   const tools = root.querySelector('.shogi-tools');
   const layout = mountShogiBoardLayout(root, signal);
   layout.setInstructionPlacement(settings.instructions);
-  const phoneOptions = mountShogiPhoneOptions(root, signal);
+  const phoneLayout = mountShogiPhoneLayout(root, tools, signal);
   const dojoRoot = get('dojo');
   const dojoReferences = mountDojoSquareReferences(dojoRoot, signal);
   const glossary = mountDojoGlossary(root, { signal });
@@ -182,8 +190,30 @@ export function mountShogiBoard(root, { signal, state }) {
     if (active === mainWorkspace) {
       mainWorkspace.instructionTasks = learning() ? learnInstructionTasks() : practice() ? FREE_PLAY_TASKS : ROUTE_TASKS;
     }
-    phoneOptions.setWorkspace(active);
+    phoneLayout.setWorkspace(active);
     layout.setActiveWorkspace(active);
+  }
+
+  function phoneResponse() {
+    const order = learning() ? ['follow-up', 'message', 'help', 'engine']
+      : ['message', 'last', 'help', 'engine'];
+    for (const name of order) {
+      const element = get(name);
+      if (!element.hidden && element.textContent.trim()) return element.textContent.trim();
+    }
+    return '';
+  }
+
+  function phoneActions() {
+    const choose = buttons => buttons.filter(button => !button.hidden);
+    const routeChoices = choices.hidden ? [] : [...choices.querySelectorAll('button')];
+    if (reviewing()) return choose([reviewReturn, reviewPrevious, reviewNext]).map((button, index) =>
+      ({ button, iconOnly: index > 0 }));
+    const [main = restart, ...otherChoices] = practice() ? [restart] : choose([action, ...routeChoices]);
+    const extras = practice() ? choose([back, action]) : [...otherChoices, ...choose([alternate, back])];
+    return [{ button: main }, ...extras.slice(0, 2).map(button => ({
+      button, iconOnly: button === back || button === alternate,
+    }))];
   }
   const board = createBoardView({ board: get('grid'), ownHand: get('your-hand'), cpuHand: get('cpu-hand'),
     onSquare, onHand, getIntent, onDrop, onPromote, signal });
@@ -288,6 +318,7 @@ export function mountShogiBoard(root, { signal, state }) {
 
   function setControls() {
     for (const button of modes) button.setAttribute('aria-pressed', String(state.mode === button.dataset.shogiMode));
+    modeSelect.value = state.mode;
     root.dataset.shogiModeCurrent = state.mode;
     root.toggleAttribute('data-shogi-dojo-mode', training());
     get('setup').hidden = training();
@@ -922,12 +953,19 @@ export function mountShogiBoard(root, { signal, state }) {
     state.mode = mode;
     setControls();
     newMatch();
-    if (matchId) modes.find(button => button.dataset.shogiMode === mode)?.focus();
+    if (matchId) {
+      const modeControl = modeSelect.getClientRects().length ? modeSelect
+        : modes.find(button => button.dataset.shogiMode === mode);
+      modeControl?.focus();
+    }
   }
 
   for (const button of modes) button.addEventListener('click', () => {
     const mode = button.dataset.shogiMode;
     if (state.mode !== mode) openMode({ mode });
+  }, { signal });
+  modeSelect.addEventListener('change', () => {
+    if (state.mode !== modeSelect.value) openMode({ mode: modeSelect.value });
   }, { signal });
   matchSelect.addEventListener('change', () => {
     state.matches[state.mode] = matchSelect.value;

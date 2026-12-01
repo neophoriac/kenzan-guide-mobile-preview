@@ -79,7 +79,7 @@
 .weapon-tree-zoom button:hover:not(:disabled) { background: var(--line); }
 .weapon-tree-zoom button:disabled { opacity: .4; cursor: default; }
 .weapon-tree-zoom output { min-inline-size: 3.3rem; text-align: center; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
-.weapon-tree-viewport { block-size: min(65vh, 34rem); max-block-size: min(65vh, 34rem); min-block-size: 12rem; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; border-radius: .75rem; background: #26282a; color: #f7f4ee; cursor: grab; scrollbar-width: thin; scrollbar-color: #87918e #26282a; }
+.weapon-tree-viewport { block-size: min(65vh, 34rem); max-block-size: min(65vh, 34rem); min-block-size: 12rem; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; touch-action: pan-x pan-y; border-radius: .75rem; background: #26282a; color: #f7f4ee; cursor: grab; scrollbar-width: thin; scrollbar-color: #87918e #26282a; }
 .weapon-tree-viewport, .weapon-tree-viewport * { user-select: none; -webkit-user-select: none; }
 .weapon-tree-viewport img { -webkit-user-drag: none; }
 .weapon-tree-chart, .weapon-tree-workspace { min-inline-size: 0; }

@@ -138,6 +138,10 @@ function renderShogiBoard() {
         <button type="button" data-shogi-mode="learn">Learn</button>
         <button type="button" data-shogi-mode="dojo">${dojoCopy.about.title}</button>
       </div>
+      <div class="shogi-phone-mode">
+        <select data-shogi-mode-select aria-label="Shogi mode"></select>
+        ${icon('m6 9 6 6 6-6')}
+      </div>
       ${renderShogiTools()}
     </div>
     <div class="shogi-workspace" data-shogi-workspace>

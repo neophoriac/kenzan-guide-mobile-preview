@@ -1,3 +1,5 @@
+import { dojoPhoneLesson } from './phone-lesson.mjs';
+
 export function isShogiGamePage(node) {
   return Boolean(node.closest?.('#shogi-game'));
 }
@@ -24,7 +26,8 @@ export function createDojoLessonLayout(workspace, { expand, focusFallback }) {
     supplemental.append(feedback);
     response.prepend(supplemental);
     supplemental.querySelector('[data-dojo-library-goal]')?.setAttribute('hidden', '');
-    return { bar, instruction, response, layoutTargets: [bar, instruction, response], onLayout() {} };
+    const phone = dojoPhoneLesson(workspace, bar, response);
+    return { bar, instruction, response, phone, layoutTargets: [bar, instruction, response], onLayout: phone.onLayout };
   }
   const document = workspace.ownerDocument;
   const window = document.defaultView;

@@ -57,6 +57,10 @@
   // During a zoom the scroll container stays put. The stage transform
   // supplies the difference between its native and displayed offsets.
   let zoomScroll;
+  // A two-finger pinch on a touch screen: the camera and finger midpoint at
+  // its start, and the latest fingers not yet drawn.
+  let pinch;
+  let pinchFrame = 0;
   let releaseScroll;
   let modalVersion = 0;
   let initialCenter = !byId.has(linkedWeapon) && saved?.center && Number.isFinite(saved.center.x) && Number.isFinite(saved.center.y) ? saved.center : null;
@@ -341,7 +345,7 @@
       x: Math.round(Math.max(0, Math.min(-camera.x, Math.max(0, Math.round(canvas.width * rem * zoom) - width)))),
       y: Math.round(Math.max(0, Math.min(-camera.y, Math.max(0, Math.round(canvas.height * rem * zoom) - height)))),
     };
-    if (zoomMotion) {
+    if (zoomMotion || pinch) {
       if (!zoomScroll) {
         zoomScroll = { base: { x: viewport.scrollLeft, y: viewport.scrollTop } };
         viewport.dataset.zooming = '';
@@ -856,6 +860,53 @@
   viewport.addEventListener('keydown', event => {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', ' '].includes(event.key)) stopWheel();
   }, { capture: true, signal: viewSignal });
+  // Pinch zooms the tree around the fingers' midpoint and follows their pan.
+  // The viewport declares touch-action: pan-x pan-y, so the browser scrolls it
+  // with one finger and never zooms the whole page from inside it.
+  const fingers = touches => {
+    const [first, second] = touches;
+    return { x: (first.clientX + second.clientX) / 2, y: (first.clientY + second.clientY) / 2,
+      distance: Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY) };
+  };
+  function drawPinch() {
+    pinchFrame = 0;
+    if (!pinch?.next) return;
+    const { start, point, origin, next } = pinch;
+    pinch.next = undefined;
+    const scale = Math.max(minZoom, Math.min(maxZoom, start.scale * next.distance / point.distance));
+    const camera = atlasZoomTransform(start, scale, { x: point.x - origin.x, y: point.y - origin.y });
+    applyCamera({ x: camera.x + next.x - point.x, y: camera.y + next.y - point.y, scale });
+    updateZoomControls();
+  }
+  function endPinch() {
+    if (!pinch) return;
+    if (pinchFrame) cancelAnimationFrame(pinchFrame);
+    pinchFrame = 0;
+    drawPinch();
+    pinch = undefined;
+    if (zoomScroll) commitZoom(zoomScroll.displayed);
+    updateZoomControls();
+  }
+  viewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 2) { endPinch(); return; }
+    const point = fingers(event.touches);
+    if (viewSignal.aborted || !point.distance) return;
+    stopWheel();
+    const rect = viewport.getBoundingClientRect();
+    pinch = { start: currentCamera(), point,
+      origin: { x: rect.left + viewport.clientLeft, y: rect.top + viewport.clientTop } };
+  }, { passive: true, signal: viewSignal });
+  viewport.addEventListener('touchmove', event => {
+    if (!pinch || event.touches.length !== 2) return;
+    if (event.cancelable) event.preventDefault();
+    pinch.next = fingers(event.touches);
+    if (!pinchFrame) pinchFrame = requestAnimationFrame(drawPinch);
+  }, { passive: false, signal: viewSignal });
+  for (const type of ['touchend', 'touchcancel']) {
+    viewport.addEventListener(type, event => { if (event.touches.length < 2) endPinch(); }, { signal: viewSignal });
+  }
+  // Safari's own pinch gesture would otherwise scale the page.
+  viewport.addEventListener('gesturestart', event => event.preventDefault(), { passive: false, signal: viewSignal });
   viewport.addEventListener('wheel', event => {
     if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) { stopWheel(); return; }
     const delta = atlasWheelDelta(event, measureGeometry().height);

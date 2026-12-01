@@ -261,6 +261,7 @@
 
 .shogi-page-game .shogi-move-panel {
   display: grid;
+  grid-auto-rows: max-content;
   align-content: start;
   align-self: stretch;
   gap: .6rem;
@@ -362,128 +363,87 @@
 .shogi-page-board-tools ol { padding-inline-start: 1.6rem; }
 .shogi-page-game > [data-shogi-dojo] { min-block-size: 0; }
 
+.shogi-phone-mode { display: none; }
+
 @media (max-width: 700px) {
   .shogi-page-game {
-    --shogi-phone-hand-height: 40px;
-    --shogi-phone-dock-height: clamp(6rem, 16dvh, 8rem);
-    --shogi-phone-inline-start: max(.75rem, env(safe-area-inset-left));
-    --shogi-phone-inline-end: max(.75rem, env(safe-area-inset-right));
-    --shogi-phone-block-start: max(.5rem, env(safe-area-inset-top));
-    gap: .4rem;
-    padding: var(--shogi-phone-block-start) var(--shogi-phone-inline-end) max(.5rem, env(safe-area-inset-bottom)) var(--shogi-phone-inline-start);
+    position: relative;
+    gap: 0;
+    padding: env(safe-area-inset-top) 0 0;
+    overflow: clip;
+    background: #fbf8f2;
   }
+  :root[data-guide-theme='dark'] .shogi-page-game { background: #1a1819; }
   .shogi-page-top {
-    gap: .4rem;
+    box-sizing: border-box;
+    gap: 4px;
     min-inline-size: 0;
-    min-block-size: 44px;
-    padding-inline-start: 44px;
+    block-size: 52px;
+    padding: 4px max(6px, env(safe-area-inset-right)) 4px calc(max(6px, env(safe-area-inset-left)) + 48px);
   }
-  .shogi-page-game .shogi-modes {
+  .shogi-page-game .shogi-modes { display: none; }
+  .shogi-phone-mode {
+    position: relative;
+    display: flex;
     flex: 1 1 auto;
     min-inline-size: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
+    max-inline-size: 15rem;
+    block-size: 44px;
+    border-radius: 12px;
+    background: var(--shogi-page-panel);
+  }
+  .shogi-phone-mode select {
+    appearance: none;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    padding: 0 2.3rem 0 .9rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .shogi-phone-mode select option { background: var(--shogi-page-field); color: var(--ink); }
+  .shogi-phone-mode svg {
+    position: absolute;
+    inset-inline-end: .7rem;
+    align-self: center;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .shogi-page-game .shogi-tools { gap: 4px; }
+  .shogi-page-game .shogi-tools .shogi-tool { background: transparent; border-radius: 12px; }
+  .shogi-page-game .shogi-tools :is([data-shogi-about-open], [data-shogi-glossary-open]) { display: none; }
+  .shogi-page-game[data-shogi-lesson-active] .shogi-tools
+    :is([data-shogi-guide-search], [data-guide-appearance]) { display: none; }
+
+  .shogi-page-game :is(.shogi-workspace, .shogi-workspace[data-shogi-instructions-beside]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max-content minmax(var(--shogi-phone-card-min, 0px), 1fr);
+    grid-template-areas: 'board' 'phone-card';
+    align-items: stretch;
+    gap: 0;
+  }
+  .shogi-page-game .shogi-workspace > :is([data-shogi-instruction], .shogi-move-panel) { display: none; }
+  .shogi-page-game:not([data-shogi-lesson-active]) > [data-shogi-dojo] {
+    margin-inline: max(.75rem, env(safe-area-inset-left)) max(.75rem, env(safe-area-inset-right));
+    padding-block-end: max(.5rem, env(safe-area-inset-bottom));
+  }
+  .shogi-page-game :is(.shogi-tools button, .shogi-phone-mode select) { touch-action: manipulation; }
+}
+
+/* Preserve the bezel when the screen is shorter than the board and controls. */
+@media (max-width: 700px) and (height < calc(132vw + 144px)) {
+  .shogi-page-game {
+    --shogi-phone-card-min: 88px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     scrollbar-width: none;
   }
-  .shogi-page-game .shogi-modes button { white-space: nowrap; padding-inline: .7rem; }
-  .shogi-page-game:is(:not([data-shogi-dojo-mode]), [data-shogi-lesson-active]) .shogi-tools
-    :is([data-shogi-about-open], [data-shogi-glossary-open]) { display: none; }
-
-  .shogi-page-game .shogi-workspace {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'instruction' 'board' 'moves';
-    gap: .4rem;
-  }
-  .shogi-page-game .shogi-workspace > [data-shogi-phone-dock] { grid-area: moves; }
-  .shogi-page-game [data-dojo-rail-slot] > [data-shogi-phone-dock] { grid-area: response; }
-  .shogi-page-game [data-dojo-lesson]:not([hidden]) { gap: .4rem; }
-  .shogi-page-game [data-dojo-lesson-bar] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .4rem;
-    min-block-size: 44px;
-    padding: 0;
-  }
-  .shogi-page-game [data-dojo-lesson-bar] > .shogi-tools { grid-area: 1 / 2; }
-  .shogi-page-game [data-dojo-lesson-identity] {
-    grid-area: 1 / 1;
-    gap: .35rem;
-    min-inline-size: 0;
-    padding-inline-start: 44px;
-  }
-  .shogi-page-game [data-dojo-lesson-identity] button[data-dojo-action='path'] {
-    gap: .24rem;
-    padding-inline: .4rem;
-  }
-  .shogi-page-game [data-dojo-lesson-heading] [data-dojo-title] {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 1.35rem;
-  }
-  .shogi-page-game [data-dojo-lesson-identity] [data-dojo-breadcrumb] { display: none; }
-  .shogi-page-game [data-dojo-lesson-bar] > :is([data-dojo-phases], [data-dojo-queue-progress], [data-dojo-library-stepper]) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
-  }
-  .shogi-page-game [data-dojo-phases] { gap: .25rem; }
-  .shogi-page-game [data-dojo-phases] > li + li { padding-inline-start: .7rem; }
-  .shogi-page-game [data-dojo-step-separator] {
-    inset-inline-start: -.12rem;
-    inset-block-end: 12px;
-    inline-size: 12px;
-    block-size: 12px;
-  }
-  .shogi-page-game [data-dojo-lesson] [data-dojo-phases] button[data-dojo-action='step'] {
-    min-block-size: 36px;
-    min-inline-size: 38px;
-    padding-inline: .55rem;
-    font-size: .9rem;
-  }
-  .shogi-page-game [data-dojo-lesson] [data-dojo-practice-group] button[data-dojo-action='step'] {
-    min-inline-size: 36px;
-    padding-inline: 0;
-  }
-
-  .shogi-page-game .shogi-workspace[data-shogi-instructions-beside] {
-    grid-template-rows: minmax(0, 1fr) auto;
-    grid-template-areas: 'board' 'moves';
-  }
-  .shogi-page-game [data-dojo-lesson][data-shogi-instructions-beside]:not([hidden]) {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'bar' 'board' 'response';
-  }
-  .shogi-page-game [data-shogi-task-card] {
-    padding: .6rem .8rem;
-    scrollbar-width: thin;
-  }
-  .shogi-page-game [data-shogi-task-text] { font-size: 1.125rem; }
-  .shogi-page-game .shogi-table {
-    grid-template-columns: minmax(0, var(--shogi-fit-width, 100%));
-    grid-template-rows: var(--shogi-phone-hand-height) 18px var(--shogi-fit-height, minmax(0, 1fr)) var(--shogi-phone-hand-height);
-    row-gap: 4px;
-    column-gap: 0;
-  }
-  .shogi-page-game .shogi-coordinate-files { grid-area: 2 / 1; }
-  .shogi-page-game .shogi-board-frame { grid-area: 3 / 1; }
-  .shogi-page-game .shogi-coordinate-ranks { inset-inline-start: -.85rem; width: 1.1rem; }
-  .shogi-page-game .shogi-table .shogi-hand {
-    grid-column: 1;
-    display: flex;
-    align-items: center;
-    max-inline-size: 100%;
-    block-size: var(--shogi-phone-hand-height);
-    padding: 3px 6px;
-  }
-  .shogi-page-game .shogi-table .shogi-hand:has(:is([data-shogi-cpu-hand], [data-dojo-cpu-hand])) { grid-row: 1; justify-self: start; }
-  .shogi-page-game .shogi-table .shogi-hand:has(:is([data-shogi-your-hand], [data-dojo-your-hand])) { grid-row: 4; justify-self: end; }
-  .shogi-page-game .shogi-hand > div { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .shogi-page-game .shogi-hand .shogi-hand-piece { flex: 0 0 var(--shogi-fit-cell-width); }
-  .shogi-page-game .shogi-hand-empty { padding-inline: .25rem; }
-  .shogi-page-game [data-shogi-phone-dock] { align-self: end; min-inline-size: 0; }
-  .shogi-page-game [data-shogi-phone-dock]:has(> [data-dojo-rail]) > [data-dojo-rail] { max-block-size: none; }
-  .shogi-page-game :is(.shogi-tools button, .shogi-modes button, [data-shogi-phone-dock] button) { touch-action: manipulation; }
 }

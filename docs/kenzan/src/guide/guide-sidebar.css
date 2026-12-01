@@ -148,14 +148,20 @@ html:has(#guide-layout[data-shogi-page]) { overflow: hidden; scroll-padding: 0; 
 }
 
 @media (max-width: 700px) {
+  html:has(#guide-layout[data-shogi-page]) { scrollbar-gutter: auto; }
   #guide-layout[data-shogi-page] { position: relative; grid-template-columns: minmax(0, 1fr); overscroll-behavior: none; }
   #guide-layout[data-shogi-page] > .sidebar-dock {
     position: absolute;
-    inset-block-start: max(.5rem, env(safe-area-inset-top));
-    inset-inline-start: max(.75rem, env(safe-area-inset-left));
+    inset-block-start: calc(env(safe-area-inset-top) + 4px);
+    inset-inline-start: max(6px, env(safe-area-inset-left));
     width: 44px;
     height: 44px;
     background: transparent;
+  }
+  #guide-layout[data-shogi-page]:has(.shogi-page-game[data-shogi-lesson-active]) > .sidebar-dock { display: none; }
+  #guide-layout[data-shogi-page]:has([data-shogi-phone-card][data-state='expanded']) > .sidebar-dock {
+    z-index: 0;
+    pointer-events: none;
   }
   #guide-layout[data-shogi-page] .guide-shogi-rail { display: block; padding: 0; }
   #guide-layout[data-shogi-page] .guide-shogi-rail button { width: 44px; height: 44px; touch-action: manipulation; }

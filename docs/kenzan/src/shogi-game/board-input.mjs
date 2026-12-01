@@ -13,8 +13,34 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
   let suppressClick = false;
   let returning;
 
-  function moveGhost(drag, left, top) {
-    drag.ghost.style.translate = `${left}px ${top}px`;
+  // On a touch screen the dragged piece rides above the finger, larger, so the
+  // finger never hides it; a wide disc marks the square under the finger.
+  function moveGhost(drag, x, y) {
+    const { width, height } = drag.rect;
+    drag.position = drag.lifted
+      ? { left: x - width / 2, top: y - height * 1.75 }
+      : { left: drag.rect.left + x - drag.x, top: drag.rect.top + y - drag.y };
+    drag.ghost.style.translate = `${drag.position.left}px ${drag.position.top}px`;
+  }
+
+  function placeReticle(drag, target) {
+    if (!drag.reticle) return;
+    drag.reticle.hidden = !target;
+    if (!target) return;
+    const { boardRect } = drag;
+    const index = [...Array(81).keys()].find(cell => squareAt(cell) === target);
+    const cellWidth = boardRect.width / 9;
+    const cellHeight = boardRect.height / 9;
+    const size = Math.max(cellWidth, cellHeight) * 2.4;
+    const centerX = boardRect.left + (index % 9 + .5) * cellWidth;
+    const centerY = boardRect.top + (Math.floor(index / 9) + .5) * cellHeight;
+    drag.reticle.style.width = drag.reticle.style.height = `${size}px`;
+    drag.reticle.style.translate = `${centerX - size / 2}px ${centerY - size / 2}px`;
+    drag.reticle.toggleAttribute('data-shogi-legal', drag.move.has(target));
+  }
+
+  function ghostBox(drag) {
+    return new DOMRect(drag.position.left, drag.position.top, drag.rect.width, drag.rect.height);
   }
 
   function clearPress() {
@@ -22,6 +48,7 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     press = undefined;
     if (!current) return;
     if (surface.hasPointerCapture(current.id)) surface.releasePointerCapture(current.id);
+    current.reticle?.remove();
     current.button.classList.remove('shogi-drag-origin');
     showTargets();
   }
@@ -49,7 +76,8 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     const intent = getIntent(origin, pieceSide);
     if (!intent) return;
     const image = button.querySelector('img');
-    press = { ...intent, origin, button, image, id: event.pointerId, x: event.clientX, y: event.clientY };
+    press = { ...intent, origin, button, image, id: event.pointerId, x: event.clientX, y: event.clientY,
+      lifted: event.pointerType === 'touch' };
     if (intent.inspect) showTargets('inspect', intent.inspect, origin);
   }, { signal });
 
@@ -66,17 +94,25 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
       current.ghost.style.filter = getComputedStyle(current.image).filter;
       current.ghost.style.width = `${current.rect.width}px`;
       current.ghost.style.height = `${current.rect.height}px`;
+      if (current.lifted) {
+        current.ghost.setAttribute('data-shogi-lifted', '');
+        const filter = current.ghost.style.filter;
+        current.ghost.style.filter = `${filter && filter !== 'none' ? filter + ' ' : ''}drop-shadow(0 .4rem .5rem rgb(0 0 0 / .45))`;
+        current.reticle = document.createElement('div');
+        current.reticle.className = 'shogi-touch-target';
+        current.reticle.hidden = true;
+        document.body.append(current.reticle);
+      }
       document.body.append(current.ghost);
       current.button.classList.add('shogi-drag-origin');
       surface.setPointerCapture(event.pointerId);
       showTargets('drag', current.move, current.origin);
     }
-    const left = current.rect.left + event.clientX - current.x;
-    const top = current.rect.top + event.clientY - current.y;
-    moveGhost(current, left, top);
+    moveGhost(current, event.clientX, event.clientY);
     const target = squareAtPoint(current.boardRect, event.clientX, event.clientY, squareAt);
     if (target !== current.target) {
       current.target = target;
+      placeReticle(current, target);
       showTargets('drag', current.move, current.origin, target);
     }
   }, { signal });
@@ -88,7 +124,8 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     if (!current.ghost) return;
     suppressClick = true;
     const target = squareAtPoint(current.boardRect, event.clientX, event.clientY, squareAt);
-    const from = current.ghost.getBoundingClientRect();
+    const from = ghostBox(current);
+    current.ghost.removeAttribute('data-shogi-lifted');
     if (current.move.has(target) && onDrop(current.origin, target, from)) {
       current.ghost.remove();
       return;
@@ -110,6 +147,12 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     returning = { ghost: current.ghost, button: current.button, motion };
   }, { signal });
 
+  // A long press on a piece must not select text or open the context menu;
+  // either would cancel the drag on a touch screen.
+  surface.addEventListener('selectstart', event => event.preventDefault(), { signal });
+  surface.addEventListener('contextmenu', event => {
+    if (press || event.target.closest(BUTTON)) event.preventDefault();
+  }, { signal });
   surface.addEventListener('click', event => {
     if (!suppressClick || event.detail === 0) return;
     suppressClick = false;

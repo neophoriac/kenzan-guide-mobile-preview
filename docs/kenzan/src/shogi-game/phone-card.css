@@ -1,0 +1,277 @@
+[data-shogi-phone-card-slot] {
+  position: relative;
+  grid-area: phone-card;
+  min-inline-size: 0;
+  min-block-size: 0;
+  z-index: 46;
+}
+
+[data-shogi-phone-card] {
+  --shogi-phone-card-paper: #fffdf9;
+  --shogi-phone-card-line: 20px;
+  --shogi-phone-card-inline-padding: 12px;
+  --shogi-phone-card-normal-handle: 18px;
+  --shogi-phone-card-normal-controls: 50px;
+  --shogi-phone-card-normal-gap: 7px;
+  --shogi-phone-card-normal-padding: 9px;
+  --shogi-phone-card-tight-handle: 12px;
+  --shogi-phone-card-tight-controls: 44px;
+  --shogi-phone-card-tight-gap: 4px;
+  --shogi-phone-card-tight-padding: 4px;
+  --shogi-phone-card-note-height: 18px;
+  --shogi-phone-card-handle: var(--shogi-phone-card-normal-handle);
+  --shogi-phone-card-controls: var(--shogi-phone-card-normal-controls);
+  --shogi-phone-card-gap: var(--shogi-phone-card-normal-gap);
+  --shogi-phone-card-padding: var(--shogi-phone-card-normal-padding);
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: var(--shogi-phone-card-height, 100%);
+  min-block-size: 0;
+  padding-block-end: env(safe-area-inset-bottom);
+  overflow: hidden;
+  visibility: hidden;
+  border-radius: 18px 18px 0 0;
+  background: var(--shogi-phone-card-paper);
+  color: var(--ink);
+  box-shadow: 0 -.5rem 1.5rem rgb(0 0 0 / .28);
+}
+[data-shogi-phone-card]:is([data-measured], [data-state='expanded']) { visibility: visible; }
+:root[data-guide-theme='dark'] [data-shogi-phone-card] { --shogi-phone-card-paper: #262223; }
+:root[data-guide-theme='light'] [data-shogi-phone-card] {
+  --shogi-page-accent: #a14f1c;
+  --shogi-page-accent-hover: #8b4316;
+}
+[data-shogi-phone-card][data-compact] {
+  --shogi-phone-card-handle: var(--shogi-phone-card-tight-handle);
+  --shogi-phone-card-controls: var(--shogi-phone-card-tight-controls);
+  --shogi-phone-card-gap: var(--shogi-phone-card-tight-gap);
+  --shogi-phone-card-padding: var(--shogi-phone-card-tight-padding);
+}
+[data-shogi-phone-card][data-state='expanded'] { --shogi-phone-card-handle: var(--shogi-phone-card-normal-handle); }
+
+[data-shogi-phone-card-scrim] {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(42 30 22 / .4);
+  opacity: 0;
+}
+:root[data-guide-theme='dark'] [data-shogi-phone-card-scrim] { background: rgb(14 11 10 / .6); }
+[data-shogi-phone-card-slot]:has([data-state='expanded']) > [data-shogi-phone-card-scrim] { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-shogi-phone-card-slot][data-settling] > [data-shogi-phone-card] {
+    transition: translate 260ms cubic-bezier(.32, .72, 0, 1);
+  }
+  [data-shogi-phone-card-slot][data-settling] > [data-shogi-phone-card-scrim] {
+    transition: opacity 260ms cubic-bezier(.32, .72, 0, 1);
+  }
+}
+
+[data-shogi-phone-card-head] {
+  flex: none;
+  touch-action: none;
+  user-select: none;
+}
+#shogi-game [data-shogi-phone-card-handle] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  height: var(--shogi-phone-card-handle);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: ns-resize;
+}
+[data-shogi-phone-card-handle]::before {
+  content: '';
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: .55;
+}
+[data-shogi-phone-card][data-compact]:not([data-state='expanded']) [data-shogi-phone-card-handle]::before { height: 4px; }
+#shogi-game [data-shogi-phone-card-handle]:focus-visible {
+  outline: 2px solid var(--shogi-page-accent);
+  outline-offset: -2px;
+}
+
+[data-shogi-phone-card-peek] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--shogi-phone-card-controls);
+  box-sizing: border-box;
+  block-size: var(--shogi-phone-card-peek, auto);
+  min-inline-size: 0;
+  gap: var(--shogi-phone-card-gap);
+  padding: 0 var(--shogi-phone-card-inline-padding) var(--shogi-phone-card-padding);
+}
+[data-shogi-phone-card-copy] { display: grid; align-content: start; gap: var(--shogi-phone-card-gap); min-block-size: 0; overflow: hidden; }
+[data-shogi-phone-card][data-state='expanded'] [data-shogi-phone-card-peek] { display: none; }
+[data-shogi-phone-card-task],
+[data-shogi-phone-card-response] {
+  line-height: var(--shogi-phone-card-line, 20px);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+[data-shogi-phone-card-task] { font-size: 1rem; font-weight: 650; }
+[data-shogi-phone-card-response] { font-size: .9375rem; color: var(--muted); }
+[data-shogi-phone-card-peek] :is([data-shogi-phone-card-task], [data-shogi-phone-card-response]) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+}
+[data-shogi-phone-card-peek] [data-shogi-phone-card-task] {
+  block-size: calc(var(--shogi-phone-card-task-lines, 1) * var(--shogi-phone-card-line));
+  -webkit-line-clamp: var(--shogi-phone-card-task-lines, 1);
+}
+[data-shogi-phone-card-peek] [data-shogi-phone-card-response] {
+  block-size: calc(var(--shogi-phone-card-response-lines, 1) * var(--shogi-phone-card-line));
+  -webkit-line-clamp: var(--shogi-phone-card-response-lines, 1);
+}
+[data-shogi-phone-card-peek] [data-shogi-phone-card-response][hidden] { display: none; }
+[data-shogi-phone-card-peek] [data-shogi-phone-card-task][data-omitted] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-shogi-phone-card-note] {
+  margin: 0;
+  color: var(--shogi-page-accent);
+  font-size: .8125rem;
+  line-height: var(--shogi-phone-card-note-height);
+  font-weight: 700;
+  cursor: pointer;
+}
+[data-shogi-phone-card-measure] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-shogi-phone-card-measure] > span { grid-area: 1 / 1; }
+
+[data-shogi-phone-card-actions] {
+  display: flex;
+  gap: .45rem;
+  min-inline-size: 0;
+  block-size: var(--shogi-phone-card-controls);
+}
+#shogi-game [data-shogi-phone-card-action] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 .85rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.1;
+  cursor: pointer;
+}
+#shogi-game [data-shogi-phone-card-action][data-icon-only] { width: var(--shogi-phone-card-controls); padding: 0; }
+#shogi-game [data-shogi-phone-card-action][data-primary] {
+  flex: 1 1 0;
+  background: var(--shogi-page-accent);
+  color: var(--shogi-page-accent-ink);
+  font-size: 1.125rem;
+  font-weight: 750;
+  box-shadow: 0 .375rem 1rem rgb(0 0 0 / .22);
+}
+#shogi-game [data-shogi-phone-card-action][data-primary]:active { background: var(--shogi-page-accent-hover); }
+#shogi-game [data-shogi-phone-card-action]:disabled { opacity: .5; cursor: default; }
+#shogi-game [data-shogi-phone-card-action]:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 2px; }
+[data-shogi-phone-card-action] svg { flex: none; width: 20px; height: 20px; }
+
+[data-shogi-phone-card-body] {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  flex: 1 1 auto;
+  gap: .75rem;
+  min-block-size: 0;
+  min-inline-size: 0;
+  padding: .35rem var(--shogi-phone-card-inline-padding) 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+[data-shogi-phone-card][data-state='peek'] [data-shogi-phone-card-body] { visibility: hidden; }
+[data-shogi-phone-card-slot][data-dragging] [data-shogi-phone-card-body] { visibility: visible; }
+#shogi-game [data-shogi-phone-card-body] :is(.shogi-move-panel, [data-dojo-rail], [data-shogi-task-card]) {
+  position: static;
+  grid-area: auto;
+  min-block-size: 0;
+  max-block-size: none;
+  padding: 0;
+  overflow: visible;
+}
+#shogi-game [data-shogi-phone-card-body] [data-shogi-task-card] {
+  block-size: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#shogi-game [data-shogi-phone-card-body] [data-shogi-task-text] { font-size: 1.0625rem; font-weight: 650; line-height: 1.35; }
+[data-shogi-phone-card-title] [data-dojo-title] {
+  margin: 0;
+  font: 400 1.6rem/1.1 'Instrument Serif', Georgia, serif;
+  white-space: normal;
+}
+[data-shogi-phone-card-title] [data-dojo-breadcrumb] {
+  margin: .15rem 0 0;
+  font-size: .875rem;
+  color: var(--muted);
+}
+[data-shogi-phone-card-tools] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+#shogi-game [data-shogi-phone-card-tools] button {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .45rem;
+  inline-size: auto;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 44px;
+  padding: .45rem .7rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: start;
+}
+[data-shogi-phone-card-tools] button::after { content: attr(aria-label); }
+
+@media (forced-colors: active) {
+  [data-shogi-phone-card] { border-block-start: 1px solid CanvasText; }
+  #shogi-game [data-shogi-phone-card-action], #shogi-game [data-shogi-phone-card-tools] button { border: 1px solid ButtonText; }
+  #shogi-game [data-shogi-phone-card-handle]:focus-visible,
+  #shogi-game [data-shogi-phone-card-action]:focus-visible { outline-color: Highlight; }
+}
