@@ -41,6 +41,8 @@ function center(square, player) {
   return player === 'w' ? { x: 180 - x, y: 180 - y } : { x, y };
 }
 
+// Brush arrows taper from a fine start to a full head, like an ink stroke.
+// A small dot marks the moving piece. Units are the 180 x 180 board grid.
 function arrowGeometry({ from, to }, player, handOrigin) {
   const end = center(to, player);
   const start = from ? center(from, player) : handOrigin;
@@ -48,16 +50,19 @@ function arrowGeometry({ from, to }, player, handOrigin) {
   const length = Math.hypot(end.x - start.x, end.y - start.y);
   if (!length) return;
   const dx = (end.x - start.x) / length, dy = (end.y - start.y) / length;
-  const inset = Math.min(4.5, length / 4);
-  const tip = length - inset * 2;
-  const neck = tip - Math.min(8.5, tip * .4);
-  const scale = Math.min(1, tip / 10);
-  const tail = 3.2 * scale, head = 6 * scale, round = 3 * scale;
-  const point = (along, across) => `${start.x + (along + inset) * dx - across * dy} ${start.y + (along + inset) * dy + across * dx}`;
-  const path = `M ${point(round, -tail)} L ${point(neck, -tail)} ${point(neck, -head)} ${point(tip, 0)} `
-    + `${point(neck, head)} ${point(neck, tail)} ${point(round, tail)} `
-    + `Q ${point(0, tail)} ${point(0, 0)} Q ${point(0, -tail)} ${point(round, -tail)} Z`;
-  return { path, tip: { x: end.x - inset * dx, y: end.y - inset * dy } };
+  const inset = Math.min(2.5, length / 8);
+  const tip = length - inset;
+  const neck = Math.max(inset + 1, tip - Math.min(8, (tip - inset) * .45));
+  const scale = Math.min(1, (tip - inset) / 10);
+  const point = (along, across) => ({ x: start.x + along * dx - across * dy, y: start.y + along * dy + across * dx });
+  const xy = ({ x, y }) => `${+x.toFixed(2)} ${+y.toFixed(2)}`;
+  const shaft = 3.4 * scale, head = 6.6 * scale, dot = 1.4 * scale;
+  const origin = point(inset, 0);
+  const path = `M ${xy(point(inset, -.5))} L ${xy(point(neck, -shaft))} ${xy(point(neck, -head))} ${xy(point(tip, 0))} `
+    + `${xy(point(neck, head))} ${xy(point(neck, shaft))} ${xy(point(inset, .5))} Z `
+    + `M ${xy({ x: origin.x + dot, y: origin.y })} A ${dot} ${dot} 0 1 0 ${xy({ x: origin.x - dot, y: origin.y })} `
+    + `A ${dot} ${dot} 0 1 0 ${xy({ x: origin.x + dot, y: origin.y })} Z`;
+  return { path, tip: point(tip, 0) };
 }
 
 // Tips use the shared SVG's 180 ? 180 coordinates. "held" measures an

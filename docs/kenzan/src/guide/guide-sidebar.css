@@ -163,6 +163,8 @@ html:has(#guide-layout[data-shogi-page]) { overflow: hidden; scroll-padding: 0; 
     z-index: 0;
     pointer-events: none;
   }
+  /* The open search panel covers the top bar, so the drawer button steps aside. */
+  #guide-layout[data-shogi-page]:has(.guide-topbar[data-shogi-search-open]) > .sidebar-dock { display: none; }
   #guide-layout[data-shogi-page] .guide-shogi-rail { display: block; padding: 0; }
   #guide-layout[data-shogi-page] .guide-shogi-rail button { width: 44px; height: 44px; touch-action: manipulation; }
   #guide-layout[data-shogi-page] .guide-shogi-thumb { display: none; }

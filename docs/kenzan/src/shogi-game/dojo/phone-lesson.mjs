@@ -1,11 +1,14 @@
 import ui from './copy/ui.mjs';
 
-export function dojoPhoneLesson(workspace, bar, response) {
+export function dojoLessonCards(workspace, bar, response, watchTaskIdentity) {
   const library = workspace.hasAttribute('data-dojo-library-lesson');
   const title = bar.querySelector('[data-dojo-lesson-heading]');
   const back = bar.querySelector('[data-dojo-action="path"]');
   const desktopBack = back.getAttribute('aria-label');
   const legend = response.querySelector(library ? '[data-dojo-library-legend]' : '[data-dojo-legend]');
+  const progressBox = workspace.querySelector('[data-dojo-search-progress]');
+  const progressElement = progressBox?.querySelector('progress');
+  const progress = progressElement && { box: progressBox, element: progressElement };
 
   function shown(selector) {
     return [...response.querySelectorAll(selector)].find(node => {
@@ -14,21 +17,55 @@ export function dojoPhoneLesson(workspace, bar, response) {
     });
   }
 
-  return {
+  const copyText = node => node?.textContent.trim() || '';
+
+  function readReply() {
+    const feedback = shown('[data-dojo-feedback]');
+    const hint = shown('[data-dojo-hint-history]');
+    const feedbackText = copyText(feedback);
+    const hintText = copyText(hint);
+    if (hintText && (library || !feedbackText)) {
+      return { text: hintText, label: hint.getAttribute('aria-label'), sources: [hint] };
+    }
+
+    if (library) {
+      const heading = shown('[data-dojo-library-feedback-heading]');
+      const headingText = copyText(heading);
+      const sources = [headingText && heading, feedbackText && feedback].filter(Boolean);
+      return {
+        text: feedbackText || headingText, label: feedbackText ? headingText : '', sources,
+        phoneText: [headingText, feedbackText].filter(Boolean).join(' '),
+      };
+    }
+
+    if (feedbackText) {
+      const line = feedback.closest('[data-dojo-feedback-line]') ?? feedback;
+      return { text: feedbackText, sources: [line] };
+    }
+
+    if (watchTaskIdentity?.()) {
+      const note = shown('[data-dojo-note]');
+      const counter = shown('[data-dojo-frame-tally]');
+      return { text: copyText(note), label: copyText(counter), sources: [counter, note].filter(Boolean) };
+    }
+
+    return { text: '' };
+  }
+
+  const phone = {
     title,
     legend,
+    taskIdentity: watchTaskIdentity,
+    autoRead: () => true,
+    progress,
     onLayout(layout) {
       // The Library's Back control continues to name and reach the Library.
       if (library) return;
       back.setAttribute('aria-label', layout?.narrow ? ui.lesson.phoneBackLabel : desktopBack);
     },
     responseText() {
-      const read = selector => shown(selector)?.textContent.trim() || '';
-      const feedback = read('[data-dojo-feedback]');
-      const hint = read('[data-dojo-hint-history]');
-      if (!library) return feedback || hint;
-      const heading = read('[data-dojo-library-feedback-heading]');
-      return hint || [heading, feedback].filter(Boolean).join(' ');
+      const { text, phoneText } = readReply();
+      return phoneText ?? text;
     },
     actions() {
       const primary = shown('[data-dojo-primary]') ?? shown('[data-dojo-action="watch-next"]');
@@ -39,5 +76,6 @@ export function dojoPhoneLesson(workspace, bar, response) {
       return actions;
     },
   };
+  return { phone, taskCard: { reply: readReply, progress } };
 }
 

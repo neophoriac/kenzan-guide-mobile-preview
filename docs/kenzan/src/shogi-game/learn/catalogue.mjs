@@ -34,7 +34,7 @@ const authored = [...pieceLessons, ...openingLessons, ...staticOpenings, ...rang
 export const lessons = Object.keys(categories).flatMap(category =>
   levels.flatMap(level => authored.filter(lesson => lesson.category === category && lesson.level === level)));
 
-export function moveNote(step, usi) {
+function moveNote(step, usi) {
   if (step?.usi === usi) return step;
   return step?.alternatives?.find(move => move.usi === usi);
 }

@@ -1,7 +1,7 @@
 :root { --shogi-mark-teal: #2f6f6b; }
 .shogi-panel {
   --shogi-surface: color-mix(in srgb, var(--paper) 92%, var(--tint));
-  --shogi-board-line: rgb(68 43 24 / .28);
+  --shogi-board-line: rgb(52 31 14 / .5);
   --shogi-mark-dark: rgb(40 26 14 / .72);
   --shogi-mark-red: #9b382c;
   --shogi-mark-edge: #74251e;
@@ -123,86 +123,7 @@
   gap: .2rem;
 }
 .shogi-setup > label:first-child { flex: 1 1 8rem; }
-.shogi-learn-setup { display: contents; }
-.shogi-learn-setup > label:nth-child(2) { flex: 1 1 13rem; }
-.shogi-learn-overview {
-  flex: 1 0 100%;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: .15rem .8rem;
-}
-.shogi-learn-overview .shogi-disposition { flex: 1 1 22rem; }
-.shogi-game .shogi-intro-link {
-  align-self: center;
-  padding: .25rem 0;
-  color: var(--accent);
-  background: none;
-  border: 0;
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-  cursor: pointer;
-}
-.shogi-intro-link:focus-visible { outline: 2px solid var(--accent); outline-offset: .15rem; }
-.shogi-lesson-intro {
-  box-sizing: border-box;
-  position: fixed;
-  inset: auto;
-  left: var(--shogi-intro-x, 50%);
-  top: var(--shogi-intro-y, 50%);
-  translate: -50% -50%;
-  inline-size: min(32rem, var(--shogi-intro-width, calc(100% - 1.5rem)));
-  max-inline-size: none;
-  max-block-size: var(--shogi-intro-height, calc(100% - 1.5rem));
-  margin: 0;
-  padding: clamp(1rem, 4vw, 1.6rem);
-  overflow: auto;
-  overscroll-behavior: contain;
-  color: var(--ink);
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  border: 1px solid var(--line);
-  border-radius: .75rem;
-}
-.shogi-lesson-intro::backdrop { background: transparent; }
-@media screen {
-  :root[data-guide-theme='dark'] .shogi-lesson-intro { background: color-mix(in srgb, var(--guide-raised) 94%, transparent); }
-}
-.shogi-lesson-intro h2 {
-  margin: 0 0 .35rem;
-  font: 500 clamp(1.55rem, 4vw, 2.1rem)/1.18 'Instrument Serif', Georgia, serif;
-}
-.shogi-lesson-intro > p { margin: 0; line-height: 1.45; }
-.shogi-intro-notes {
-  display: grid;
-  gap: .6rem;
-  margin: 1rem 0 0;
-  padding-block-start: .85rem;
-  border-block-start: 1px solid var(--line);
-}
-.shogi-intro-notes dt { font-weight: 700; }
-.shogi-intro-notes dd { margin: .1rem 0 0; color: var(--muted); }
-.shogi-lesson-intro > .shogi-reference { margin-block: .8rem 0; }
-.shogi-lesson-intro > .shogi-actions { justify-content: end; margin-block-start: .75rem; }
-.shogi-lesson-intro .shogi-actions button { min-block-size: 2.75rem; }
-@media (pointer: coarse) {
-  .shogi-game .shogi-intro-link { min-block-size: 2.75rem; }
-}
-.shogi-lesson-review > p > strong, .shogi-lesson-review > p > span { display: block; }
-.shogi-lesson-review strong { color: var(--ink); }
-.shogi-lesson-review ol { padding-inline-start: 1.5rem; }
-.shogi-lesson-review li + li { margin-block-start: .5rem; }
-.shogi-lesson-review li summary { min-block-size: 1.75rem; }
-.shogi-lesson-review li summary[aria-current='step'] { font-weight: 700; }
-.shogi-lesson-review[data-shogi-reviewing] > :is([data-shogi-learn-related], [data-shogi-learn-reply]) { display: none; }
-.shogi-related-lessons ul { margin: .45rem 0 0; padding: 0; list-style: none; }
-.shogi-related-lessons li + li { margin-block-start: .55rem; }
-.shogi-related-lessons .shogi-intro-link { text-align: start; }
-.shogi-related-lessons li p { margin-block: .15rem 0; }
-.shogi-lesson-review li p { margin-block: .3rem .45rem; }
-.shogi-lesson-review li button[data-shogi-review-ply] { min-block-size: 2rem; }
+
 .shogi-disposition { flex: 0 0 100%; margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .shogi-disposition strong { margin-inline-end: .3rem; color: var(--ink); }
 .shogi-setup select {
@@ -561,21 +482,17 @@
 .shogi-guides { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
 .shogi-guides path {
   fill: var(--shogi-mark-teal);
-  fill-opacity: .52;
-  stroke: #fff;
-  stroke-opacity: .8;
-  stroke-width: 1.4;
+  fill-opacity: .9;
+  stroke: rgb(255 250 240 / .75);
+  stroke-width: 1.2;
   stroke-linejoin: round;
   paint-order: stroke fill;
   vector-effect: non-scaling-stroke;
 }
-.shogi-guides :is(.shogi-next-arrow, [data-shogi-arrow-role='move']) { fill-opacity: .72; }
 .shogi-guides [data-shogi-arrow-role='reply'] { fill: var(--shogi-mark-red); }
 .shogi-guides [data-shogi-arrow-role='threat'] {
   fill: var(--shogi-mark-edge);
-  fill-opacity: .88;
   stroke: #fff;
-  stroke-opacity: 1;
   stroke-dasharray: 4 3;
   paint-order: fill stroke;
 }
@@ -626,7 +543,7 @@
 }
 .shogi-hand-empty { font-size: inherit; font-weight: 400; color: inherit; }
 .shogi-move-panel { grid-area: moves; padding: .4rem 0 0; min-width: 0; }
-.shogi-status { display: block; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .89rem; }
+
 .shogi-move-title { display: block; font-size: 1.375rem; line-height: 1.24; margin-top: .22rem; }
 .shogi-move-panel p { margin: .35rem 0 .6rem; color: var(--muted); line-height: 1.4; }
 .shogi-search-report { margin-block: .4rem .65rem; overflow-wrap: anywhere; }
@@ -659,35 +576,7 @@
 }
 .shogi-actions .shogi-primary { background: var(--accent); border-color: var(--accent); color: var(--guide-on-accent, #fff); }
 .shogi-actions button:disabled { opacity: .5; cursor: default; }
-.shogi-actions .shogi-review-action:not([hidden]) {
-  position: relative;
-  display: grid;
-  place-items: center;
-  inline-size: 2.35rem;
-  min-block-size: 2.35rem;
-  padding: 0;
-}
-.shogi-review-action::after {
-  content: attr(aria-label);
-  position: absolute;
-  z-index: 8;
-  inset-block-end: calc(100% + .35rem);
-  inset-inline-end: 0;
-  inline-size: max-content;
-  max-inline-size: 12rem;
-  padding: .24rem .5rem;
-  border-radius: .375rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: .82rem;
-  line-height: 1.3;
-  opacity: 0;
-  pointer-events: none;
-}
-.shogi-review-action:is([data-shogi-review-previous], [data-shogi-review-next], [data-shogi-review-fork])::after { inset-inline: 0 auto; }
-.shogi-review-action:not(:disabled):focus-visible::after { opacity: 1; }
-@media (hover: hover) { .shogi-review-action:not(:disabled):hover::after { opacity: 1; } }
-@media (pointer: coarse) { .shogi-actions .shogi-review-action:not([hidden]) { inline-size: 2.75rem; min-block-size: 2.75rem; } }
+
 .shogi-think-slot { block-size: 1.3rem; margin-inline: calc(var(--shogi-rank-axis) + var(--shogi-board-margin)) var(--shogi-board-margin); }
 .shogi-search-progress { display: flex; align-items: center; gap: .45rem; block-size: 100%; color: var(--muted); font-size: .77rem; }
 .shogi-search-progress progress { display: block; flex: 1; min-inline-size: 2.5rem; height: .65rem; accent-color: var(--accent); }

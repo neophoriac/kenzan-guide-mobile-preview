@@ -827,7 +827,7 @@
 .shogi-page-game [data-dojo-phases] {
   align-items: flex-end;
   gap: .3rem;
-  padding: .3rem .28rem;
+  padding: 0 .28rem .3rem;
 }
 .shogi-page-game [data-dojo-phases] > li + li { padding-inline-start: 1rem; }
 .shogi-page-game [data-dojo-phases] > li + li::before,
@@ -840,7 +840,8 @@
   block-size: 16px;
   color: var(--dojo-step-border);
 }
-.shogi-page-game [data-dojo-practice-group] { display: grid; justify-items: center; gap: .1rem; }
+/* The gap clears the 5px completion badges that sit above the stones. */
+.shogi-page-game [data-dojo-practice-group] { display: grid; justify-items: center; gap: 6px; }
 .shogi-page-game [data-dojo-practice-group] > span {
   margin: 0;
   font-size: .75rem;

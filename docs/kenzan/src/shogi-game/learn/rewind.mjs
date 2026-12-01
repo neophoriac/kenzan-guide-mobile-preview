@@ -1,13 +1,5 @@
 const moveDuration = distance => Math.max(70, Math.min(155, 1500 / distance));
 
-export async function visitLessonPly(from, to, { signal, motion, showPly }) {
-  if (signal.aborted || from === to) return;
-  if (!motion) return showPly(to, 0);
-  const step = Math.sign(to - from);
-  const duration = moveDuration(Math.abs(to - from));
-  for (let ply = from + step; ply !== to + step && !signal.aborted; ply += step) await showPly(ply, duration);
-}
-
 export async function visitLessonPosition(match, prefix, { signal, motion, animateStep }) {
   let shared = 0;
   while (shared < prefix.length && match.moves[shared] === prefix[shared]) shared++;

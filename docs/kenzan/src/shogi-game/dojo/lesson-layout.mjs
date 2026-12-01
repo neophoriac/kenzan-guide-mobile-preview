@@ -1,10 +1,10 @@
-import { dojoPhoneLesson } from './phone-lesson.mjs';
+import { dojoLessonCards } from './phone-lesson.mjs';
 
 export function isShogiGamePage(node) {
   return Boolean(node.closest?.('#shogi-game'));
 }
 
-export function createDojoLessonLayout(workspace, { expand, focusFallback }) {
+export function createDojoLessonLayout(workspace, { expand, focusFallback, watchTaskIdentity }) {
   const instruction = workspace.querySelector('[data-dojo-instruction]');
   const response = workspace.querySelector('[data-dojo-rail]');
   if (isShogiGamePage(workspace)) {
@@ -26,8 +26,8 @@ export function createDojoLessonLayout(workspace, { expand, focusFallback }) {
     supplemental.append(feedback);
     response.prepend(supplemental);
     supplemental.querySelector('[data-dojo-library-goal]')?.setAttribute('hidden', '');
-    const phone = dojoPhoneLesson(workspace, bar, response);
-    return { bar, instruction, response, phone, layoutTargets: [bar, instruction, response], onLayout: phone.onLayout };
+    const { phone, taskCard } = dojoLessonCards(workspace, bar, response, watchTaskIdentity);
+    return { bar, instruction, response, phone, taskCard, layoutTargets: [bar, instruction, response], onLayout: phone.onLayout };
   }
   const document = workspace.ownerDocument;
   const window = document.defaultView;

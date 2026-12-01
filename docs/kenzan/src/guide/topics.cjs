@@ -19,7 +19,8 @@ const tools = [
   topic('turtle-race-planner', 'Race planner', { art: 'race', sub: 'Turtle race simulator',
     parts: ['turtle-race-planner', 'turtle-planner-explained'] }),
   topic('shogi-game', 'Shogi', { art: 'shogi', sub: 'Play, learn and practice', parts: ['shogi-board'], screen: true,
-    lazyAnchors: ['shogi-dojo-library-browse'] }),
+    lazyAnchors: ['shogi-dojo-library-browse'],
+    legacyAnchors: ['learn', 'shogi-learn', 'shogi-intro-title', 'shogi-intro-goal'] }),
   topic('weapon-tools', 'Weapon tools', { art: 'weapons', sub: 'Trees, compare, dual swords',
     parts: ['weapon-tools', 'weapon-share-dialog', 'weapon-tree-expanded'] }),
 ];

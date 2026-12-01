@@ -8,13 +8,17 @@ const art = require('../../data/shogi/board-art.json');
 const shogiStyleFiles = ['src/shogi-game/game.css', 'src/shogi-game/board-layout.css',
   'src/shogi-game/about.css', 'src/shogi-game/dojo/dojo.css', 'src/shogi-game/dojo/library-home.css',
   'src/shogi-game/dojo/library-lesson.css', 'src/shogi-game/game-page.css',
-  'src/shogi-game/dojo/sensei-home.css', 'src/shogi-game/dojo/board-moment.css', 'src/shogi-game/phone-card.css'];
+  'src/shogi-game/dojo/sensei-home.css', 'src/shogi-game/dojo/board-moment.css',
+  'src/shogi-game/progress-line.css', 'src/shogi-game/phone-card.css', 'src/shogi-game/task-card-extras.css'];
 const shogiArtwork = [art.board.file, art.frame.file, ...Object.values(art.pieces).map(({ file }) => file)];
 const shogiLibraryAsset = 'assets/shogi-library.js';
 const shogiNativeClient = 'assets/shogi-native-client.js';
 const shogiNativePayload = 'assets/shogi-native-payload.js';
 const shogiLishogiAssets = ['yaneuraou.k-p.js', 'yaneuraou.k-p.wasm', 'COPYING.txt', 'PROVENANCE.md']
   .map(file => 'assets/shogi-lishogi/' + file);
+const petiteDirectory = 'assets/shogi-petite-996';
+const shogiPetiteAssets = ['worker.js', 'yaneuraou.k-p.js', 'yaneuraou.k-p.wasm', 'COPYING.txt', 'PROVENANCE.md']
+  .map(file => `${petiteDirectory}/${file}`);
 const fairyDirectory = 'assets/shogi-fairy';
 const shogiFairyAssets = ['worker.js', 'fairy-stockfish.js', 'fairy-stockfish.wasm', 'LICENSE']
   .map(file => `${fairyDirectory}/${file}`);
@@ -39,7 +43,7 @@ function writeFairyWorker() {
   writeExecutableAsset(shogiFairyPayload, `document.currentScript.shogiFairyPayload = ${JSON.stringify(source)};\n`);
 }
 
-function writeShogiBoard({ petitePreview = false } = {}) {
+function writeShogiBoard() {
   const esbuild = require(require.resolve('esbuild', { paths: [path.join(root, 'atlas')] }));
   const common = { absWorkingDir: root, bundle: true, write: false, format: 'iife',
     platform: 'browser', target: ['chrome108', 'firefox115', 'safari16.4'], legalComments: 'inline' };
@@ -50,14 +54,14 @@ function writeShogiBoard({ petitePreview = false } = {}) {
   const pieces = Object.fromEntries(Object.entries(art.pieces).map(([name, { file }]) => [name, file]));
   if (!shogiArtwork.every(file => fs.statSync(path.join(root, file)).isFile())) throw new Error('Missing Shogi artwork');
   if (!fs.existsSync(path.join(root, shogiNativePayload))) throw new Error('Build the original Kenzan CPU payload before the guide');
-  if (petitePreview) writeWorker('assets/shogi-petite', 'yaneuraou.k-p', 'petite-worker.js');
+  writeWorker(petiteDirectory, 'yaneuraou.k-p', 'petite-worker.js');
   writeFairyWorker();
   writeExecutableAsset(shogiNativeClient, bundle('src/shogi-game/native/client.mjs'));
   const board = bundle('src/shogi-game/game.mjs', {
     charset: 'utf8', minifySyntax: true, minifyWhitespace: true,
     define: {
       SHOGI_PRACTICE_WORKER: JSON.stringify(worker), SHOGI_PIECE_ART: JSON.stringify(pieces),
-      SHOGI_PETITE_PREVIEW: String(petitePreview),
+      SHOGI_GUIDE_VERSION: JSON.stringify(fs.readFileSync(path.join(root, 'VERSION'), 'utf8').trim()),
     },
   });
   const library = esbuild.buildSync({ ...common, entryPoints: ['src/shogi-game/dojo/library-entry.mjs'],
@@ -71,4 +75,4 @@ function writeShogiBoard({ petitePreview = false } = {}) {
 }
 
 module.exports = { shogiStyleFiles, shogiArtwork, shogiLibraryAsset, shogiNativeClient, shogiNativePayload, shogiLishogiAssets,
-  shogiFairyAssets, shogiFairyPayload, writeShogiBoard };
+  shogiPetiteAssets, shogiFairyAssets, shogiFairyPayload, writeShogiBoard };

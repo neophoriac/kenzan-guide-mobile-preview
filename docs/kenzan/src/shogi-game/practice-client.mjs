@@ -5,13 +5,13 @@ import { createPetiteEngine } from './petite-engine.mjs';
 import { createFairyEngine, supportsFairy } from './fairy-engine.mjs';
 import { createKenzanEngine, supportsKenzan, supportsKenzanPosition } from './kenzan-engine.mjs';
 import { supportsShogiWorker } from './worker-engine.mjs';
+import { BUILT_IN_NAME, FAIRY_NAME, KENZAN_NAME, LISHOGI_NAME, PETITE_NAME } from './engine-names.mjs';
 
-const BUILT_IN = 'Built-in fallback';
-const FAIRY = { id: 'fairy', name: 'Fairy-Stockfish', create: createFairyEngine, supports: supportsFairy };
-const PETITE = { id: 'petite', name: 'Suisho Petite', create: createPetiteEngine, supports: supportsShogiWorker, canResign: true };
-const LISHOGI = { id: 'lishogi', name: 'Lishogi’s YaneuraOu', create: createLishogiEngine, supports: supportsLishogi, canResign: true };
-const KENZAN = { id: 'kenzan', name: 'Kenzan CPU', create: createKenzanEngine, supports: supportsKenzan };
-const ENGINES = [LISHOGI, FAIRY, PETITE, KENZAN];
+const FAIRY = { id: 'fairy', name: FAIRY_NAME, create: createFairyEngine, supports: supportsFairy };
+const PETITE = { id: 'petite', name: PETITE_NAME, create: createPetiteEngine, supports: supportsShogiWorker, canResign: true };
+const LISHOGI = { id: 'lishogi', name: LISHOGI_NAME, create: createLishogiEngine, supports: supportsLishogi, canResign: true };
+const KENZAN = { id: 'kenzan', name: KENZAN_NAME, create: createKenzanEngine, supports: supportsKenzan };
+const ENGINES = [LISHOGI, PETITE, FAIRY, KENZAN];
 
 function runWorker(position, options) {
   const { signal, history = [], onProgress, ...search } = options;
@@ -78,38 +78,33 @@ async function analyzeFallbackPosition(position, options) {
 
 /** Route general practice and hints, retaining the automatic fallback chain. */
 export function createPracticeEngine() {
-  const includePetite = typeof SHOGI_PETITE_PREVIEW !== 'undefined' && SHOGI_PETITE_PREVIEW;
-  const preview = includePetite && new URLSearchParams(globalThis.location?.search).get('shogi-engine') === 'petite';
-  const standard = preview ? PETITE : LISHOGI;
+  const preferPetite = new URLSearchParams(globalThis.location?.search).get('shogi-engine') === 'petite';
+  const standard = preferPetite ? [PETITE, LISHOGI, FAIRY] : [LISHOGI, PETITE, FAIRY];
   const unavailable = new Set();
   let active;
-
-  function supports(engine) {
-    return (engine !== PETITE || includePetite) && engine.supports();
-  }
 
   function engineOptions() {
     return [
       { id: 'auto', label: 'Automatic', available: true },
-      ...ENGINES.map(engine => ({ id: engine.id, label: engine.name, available: supports(engine) })),
-      { id: 'built-in', label: 'Built-in search', available: true },
+      ...ENGINES.map(engine => ({ id: engine.id, label: engine.name, available: engine.supports() })),
+      { id: 'built-in', label: BUILT_IN_NAME, available: true },
     ];
   }
 
   function candidates(position, preference, { start, analysis = false } = {}) {
     if (preference === 'built-in') return [];
-    const automatic = position.capturesToHand ? [standard, FAIRY] : [FAIRY];
+    const automatic = position.capturesToHand ? standard : [FAIRY];
     const selected = ENGINES.find(engine => engine.id === preference);
     const compatible = selected === KENZAN ? !analysis && supportsKenzanPosition(position, start)
       : position.capturesToHand || selected === FAIRY;
     const list = selected && compatible
       ? new Set([selected, ...automatic])
       : automatic;
-    return Array.from(list).filter(engine => !unavailable.has(engine) && supports(engine));
+    return Array.from(list).filter(engine => !unavailable.has(engine) && engine.supports());
   }
 
   function fallbackName(preference) {
-    return preference === 'built-in' ? 'Built-in search' : BUILT_IN;
+    return preference === 'built-in' ? BUILT_IN_NAME : `${BUILT_IN_NAME} (fallback)`;
   }
 
   function preferredEngine(position, preference = 'auto', start) {

@@ -161,8 +161,11 @@ export function mountPathView(root, { onAction, signal, chapterLinks }) {
     const style = pane.ownerDocument.defaultView.getComputedStyle(pane);
     if (style.getPropertyValue('--dojo-path-stacked').trim() !== '1') return false;
     const title = detail.querySelector('h6[data-dojo-chapter-title]');
-    title?.focus();
-    return Boolean(title);
+    if (!title) return false;
+    title.focus({ preventScroll: true });
+    // Bring the chapter's lessons into view, not just its heading.
+    detail.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+    return true;
   }
 
   function render({ parts, location, selectedChapter, continueLabel, canPlace, placementRun, reviewCount,

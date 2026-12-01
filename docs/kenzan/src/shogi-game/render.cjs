@@ -7,7 +7,6 @@ const { renderGuideAppearance } = require('../guide/render-appearance.cjs');
 
 const shogiBoardAsset = 'assets/shogi-board.js';
 const icon = path => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
-const reviewIcon = (name, label, path) => `<button type="button" class="shogi-review-action" aria-label="${label}" data-shogi-review-${name} hidden>${icon(path)}</button>`;
 const moveIcons = {
   play: 'm8 5 12 7-12 7z',
   different: 'M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4',
@@ -87,13 +86,13 @@ function renderShogiTools() {
             <option value="top">On top</option>
             <option value="beside">Beside the board</option>
           </select></label>
-          <label><span>Color-code pieces</span><input type="checkbox" data-shogi-preference="colorPieces"></label>
-          <label><span>English names on hover</span><input type="checkbox" data-shogi-preference="pieceNames"></label>
-          <label><span>Show last-move arrow</span><input type="checkbox" data-shogi-preference="showLastMove"></label>
-          <label><span>Animate moves</span><input type="checkbox" data-shogi-preference="animateMoves"></label>
-          <label><span>Allow Undo in Free Play</span><input type="checkbox" data-shogi-preference="allowUndo"></label>
-          <label><span>Hints in ranked Free Play</span><input type="checkbox" data-shogi-preference="rankedHints"></label>
-          <label><span>Show engine search details</span><input type="checkbox" data-shogi-preference="showSearchDetails"></label>
+          <label><span>Color-code pieces</span><input type="checkbox" role="switch" data-shogi-preference="colorPieces"></label>
+          <label><span>English names on hover</span><input type="checkbox" role="switch" data-shogi-preference="pieceNames"></label>
+          <label><span>Show last-move arrow</span><input type="checkbox" role="switch" data-shogi-preference="showLastMove"></label>
+          <label><span>Animate moves</span><input type="checkbox" role="switch" data-shogi-preference="animateMoves"></label>
+          <label><span>Allow Undo in Free Play</span><input type="checkbox" role="switch" data-shogi-preference="allowUndo"></label>
+          <label><span>Hints in ranked Free Play</span><input type="checkbox" role="switch" data-shogi-preference="rankedHints"></label>
+          <label><span>Show engine search details</span><input type="checkbox" role="switch" data-shogi-preference="showSearchDetails"></label>
         </fieldset>
         <fieldset class="shogi-engine-preferences">
           <legend>Engines</legend>
@@ -135,7 +134,6 @@ function renderShogiBoard() {
         <button type="button" data-shogi-mode="challenge">Challenge routes</button>
         <button type="button" data-shogi-mode="ranked">Ranked routes</button>
         <button type="button" data-shogi-mode="practice">Free play</button>
-        <button type="button" data-shogi-mode="learn">Learn</button>
         <button type="button" data-shogi-mode="dojo">${dojoCopy.about.title}</button>
       </div>
       <div class="shogi-phone-mode">
@@ -153,12 +151,10 @@ function renderShogiBoard() {
       <aside class="shogi-move-panel" aria-label="Controls">
         <div data-shogi-responses aria-live="polite" aria-atomic="true">
           <div class="shogi-page-instruction-meta">
-            <span class="shogi-status" data-shogi-status></span>
             <p class="shogi-engine" data-shogi-engine></p>
           </div>
           <strong class="shogi-move-title" data-shogi-message></strong>
           <p data-shogi-help></p>
-          <p data-shogi-follow-up hidden></p>
           <p class="shogi-last" data-shogi-last hidden></p>
           <div class="shogi-search-progress" data-shogi-search-progress hidden>
             <progress aria-label="Shogi search progress"></progress>
@@ -171,20 +167,6 @@ function renderShogiBoard() {
         </div>
       <div class="shogi-setup" data-shogi-setup>
         <label data-shogi-match-row><span data-shogi-match-label>Challenge</span><select data-shogi-match></select></label>
-        <div class="shogi-learn-setup" data-shogi-learn-setup hidden>
-          <label>Lesson category<select data-shogi-learn-category></select></label>
-          <label>Lesson<select data-shogi-learn-lesson></select></label>
-          <label data-shogi-learn-variation-row hidden>Practice example<select data-shogi-learn-variation></select></label>
-          <label data-shogi-learn-opponent-reply-row hidden>Opponent reply<select data-shogi-learn-opponent-reply></select></label>
-          <div class="shogi-learn-overview">
-            <p class="shogi-disposition" data-shogi-learn-goal></p>
-            <button type="button" class="shogi-intro-link" data-shogi-learn-intro-open aria-haspopup="dialog" hidden>Lesson intro</button>
-          </div>
-          <div class="shogi-disposition" data-shogi-learn-source hidden>
-            <span data-shogi-learn-event></span>
-            <details><summary>Game sources</summary><ul data-shogi-learn-links></ul></details>
-          </div>
-        </div>
         <label data-shogi-start-label>First move<select data-shogi-start></select></label>
         <label class="shogi-difficulty" data-shogi-level-label hidden>Difficulty <output data-shogi-level-value>5 / 10</output>
           <input type="range" min="1" max="10" step="1" value="5" data-shogi-level></label>
@@ -209,48 +191,17 @@ function renderShogiBoard() {
           <button type="button" data-shogi-alternate hidden>${icon(moveIcons.different)}Different CPU reply</button>
           <button type="button" data-shogi-back>${icon(moveIcons.back)}<span data-shogi-back-label>Back</span></button>
           <button type="button" data-shogi-restart>${icon(moveIcons.restart)}Restart</button>
-          ${reviewIcon('previous', 'Previous position', 'm14 6-6 6 6 6')}
-          ${reviewIcon('next', 'Next position', 'm10 6 6 6-6 6')}
-          ${reviewIcon('fork', 'Try from here', 'M6 20V4m0 12 11-11m-6 0h6v6')}
-          ${reviewIcon('return', 'Return to latest', 'm5 6 6 6-6 6m6-12 6 6-6 6m8-12v12')}
-          ${reviewIcon('switch', 'Switch to original line', 'M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4')}
-          ${reviewIcon('restart', 'Restart lesson', 'M4 11a8 8 0 1 1 2 6M4 5v6h6')}
         </div>
         ${renderShogiSaves()}
         <label class="shogi-page-finished" data-shogi-finished><input type="checkbox" disabled>Finished</label>
         ${renderBoardTools()}
-        <div class="shogi-lesson-review" data-shogi-learn-review hidden>
-          <p data-shogi-learn-reply hidden><strong></strong><span></span></p>
-          <details class="shogi-reference shogi-related-lessons" data-shogi-learn-related hidden>
-            <summary>Related lessons</summary><ul></ul>
-          </details>
-          <details class="shogi-reference" data-shogi-learn-history hidden>
-            <summary>Review moves played</summary><ol></ol>
-          </details>
-        </div>
         <details class="shogi-reference"><summary>Board help</summary>
-          <div data-shogi-learn-basics hidden>
-            <p>Your side plays from the bottom. <strong>Show move</strong> reveals the lesson move and why it works. <strong>Practice example</strong> loads another script, which can begin from a different board. <strong>Opponent reply</strong> returns to a choice in the current example and plays the reply you select. At the end of an example, the board offers an unplayed reply or the next example when one is available.</p>
-            <p>Open a move under <strong>Review moves played</strong> to read why it was played or visit the board after it. Use <strong>Try from here</strong> on your turn to explore that position. The original line stays available through <strong>Switch to original line</strong>.</p>
-            <p>If you try a move outside the lesson, the opponent replies. Some replies play out a short example before the board pauses. <strong>Return to your move</strong> restores the position before your choice. A <strong>drop</strong> places a piece from your hand on an empty square. A <strong>check</strong> attacks the king and must be answered immediately.</p>
-          </div>
-          <p>The numbers and letters around the board identify each square. Hover, focus, or tap a square named in the lesson to highlight it. Drag a piece to a highlighted square, or select the piece and then its destination. Hold an opponent’s piece to inspect its possible moves. You can use the arrow keys and Enter on the board.</p>
+          <p>The numbers and letters around the board identify each square. Hover, focus, or tap a square reference to highlight it. Drag a piece to a highlighted square, or select the piece and then its destination. Hold an opponent’s piece to inspect its possible moves. You can use the arrow keys and Enter on the board.</p>
           <p>Show attacks uses teal dots for your attacks and red dots for your opponent’s. A square attacked by both sides shows the two dots side by side.</p>
           <p>Routes show verified winning examples. Match the CPU reply to your game. If it differs, enter the actual move to keep following your board.</p>
         </details>
       </aside>
     </div>
-    <dialog class="shogi-lesson-intro" data-shogi-learn-intro aria-labelledby="shogi-intro-title" aria-describedby="shogi-intro-goal">
-      <h2 id="shogi-intro-title" data-shogi-intro-title></h2>
-      <p id="shogi-intro-goal" data-shogi-intro-goal></p>
-      <dl class="shogi-intro-notes">
-        <div><dt>Why it helps</dt><dd data-shogi-intro-benefit></dd></div>
-        <div><dt>What to watch for</dt><dd data-shogi-intro-watch></dd></div>
-        <div><dt>Study note</dt><dd data-shogi-intro-insight></dd></div>
-      </dl>
-      <details class="shogi-reference"><summary>Sources</summary><ul data-shogi-intro-links></ul></details>
-      <div class="shogi-actions"><button type="button" class="shogi-primary" data-shogi-intro-start autofocus>Start lesson</button></div>
-    </dialog>
     ${renderDojo()}
     ${renderShogiGlossary()}
     ${renderShogiAbout(icon)}

@@ -1,0 +1,77 @@
+.shogi-page-game [data-shogi-task-card-extras] {
+  position: relative;
+  --shogi-task-card-rule: rgb(42 36 33 / .14);
+}
+:root[data-guide-theme='dark'] .shogi-page-game [data-shogi-task-card-extras] {
+  --shogi-task-card-rule: rgb(245 239 232 / .14);
+}
+.shogi-page-game [data-shogi-task-reply-placement] {
+  display: grid;
+  overflow: hidden;
+}
+.shogi-page-game [data-shogi-task-reply-placement='side'] {
+  grid-template-columns: minmax(0, var(--shogi-task-card-column)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.1rem;
+}
+.shogi-page-game [data-shogi-task-reply-placement='below'] {
+  align-content: start;
+  row-gap: 2px;
+}
+[data-shogi-task-reply-placement='side'] [data-shogi-task-card-reply-slot] {
+  display: grid;
+  align-content: center;
+  block-size: 100%;
+  min-inline-size: 0;
+  border-inline-start: 1px solid var(--shogi-task-card-rule);
+  padding-inline-start: 1.1rem;
+}
+[data-shogi-task-card-reply] {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 24px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+[data-shogi-task-card-reply] strong { color: var(--ink); font-weight: 650; }
+[data-shogi-task-card-reply-slot] [data-shogi-task-card-reply] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--shogi-task-card-reply-lines);
+  overflow: hidden;
+}
+[data-shogi-task-card-reply-measure] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  contain: strict;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Original response nodes remain available to live regions and assistive
+   technology. Show controls such as square references on keyboard focus. */
+.shogi-page-game :is(
+  [data-shogi-task-reply-mirrored],
+  :is([data-shogi-responses], [data-dojo-feedback-panel]):has(> [data-shogi-task-reply-mirrored]):not(:has(> :not([hidden], [data-shogi-task-reply-mirrored])))
+):not(:focus-within) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (forced-colors: active) {
+  [data-shogi-task-reply-placement='side'] [data-shogi-task-card-reply-slot] {
+    border-inline-start-color: CanvasText;
+  }
+}

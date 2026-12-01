@@ -23,7 +23,7 @@ function loadShogiBoard(source) {
   return shogiBoardLoad;
 }
 
-function mountShogiPage(layout, chrome, signal, state) {
+function mountShogiPage(layout, chrome, signal, state, legacyAnchors) {
   const panel = layout.querySelector('[data-shogi-board]');
   const game = panel.querySelector('[data-shogi-game]');
   const status = panel.querySelector('[data-shogi-load]');
@@ -106,6 +106,7 @@ function mountShogiPage(layout, chrome, signal, state) {
     sync(show, query, anchor) {
       closeSearch();
       const params = new URLSearchParams(query);
+      if (legacyAnchors.includes(anchor)) params.set('shogi', 'dojo');
       if (anchor === 'shogi-dojo-library-browse' && !params.has('dojo-library')) params.set('dojo-library', '');
       search = params.toString();
       if (show !== active) {

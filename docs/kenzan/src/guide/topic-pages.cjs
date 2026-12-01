@@ -244,7 +244,9 @@ function topicAnchors(markup, sources, registry) {
   }
   add(mapTopic, mapTopic);
   scan(parseGuide(markup));
-  for (const tool of registry.tools) for (const id of tool.lazyAnchors ?? []) add(id, tool.id);
+  for (const tool of registry.tools) {
+    for (const id of [...(tool.lazyAnchors ?? []), ...(tool.legacyAnchors ?? [])]) add(id, tool.id);
+  }
   for (const { topics } of registry.groups) for (const topic of topics) {
     assert.equal(anchors[topic.id], topic.id, `Missing route #${topic.id}`);
     for (const { id } of topic.sections ?? []) assert.equal(anchors[id], topic.id, `Missing section #${id} in ${topic.id}`);

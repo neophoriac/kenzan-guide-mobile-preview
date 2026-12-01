@@ -77,6 +77,7 @@ export function mountDojo(root, { state, signal, getSettings, openMode, observeG
   const bezel = table.querySelector('.shogi-board-bezel');
   const workspaceNodes = { workspace, table, bezel, instructionTasks, ...createDojoLessonLayout(workspace, {
     expand: expandButton, focusFallback: lesson.focusFallback,
+    watchTaskIdentity: () => run?.phase === 'idea' ? skillCopy(run.skillId).idea[0].caption : undefined,
   }),
     grid: table.querySelector('[data-dojo-grid]'), cpuHand: table.querySelector('.shogi-hand') };
   const moments = mountCourseMoments(workspace, {

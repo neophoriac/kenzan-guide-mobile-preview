@@ -80,8 +80,106 @@
   color: var(--ink);
 }
 .shogi-page-game .shogi-preference-panel {
-  inline-size: min(19rem, 85vw);
+  inline-size: min(20rem, 85vw);
   max-block-size: max(0px, calc(var(--shogi-preferences-room, 100dvh - 4rem) - max(.75rem, env(safe-area-inset-bottom))));
+  padding: .35rem .35rem .55rem;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(0 0 0 / .25);
+}
+:root[data-guide-theme='dark'] .shogi-page-game .shogi-preference-panel { box-shadow: 0 8px 22px rgb(0 0 0 / .42); }
+/* Section titles lead; field labels below them stay muted. */
+.shogi-page-game .shogi-preference-panel legend {
+  padding: .55rem .65rem .2rem;
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.shogi-page-game .shogi-preference-panel fieldset + fieldset { margin-block-start: .45rem; padding-block-start: 0; }
+/* Toggles are full-width 44px rows, like the panel's buttons. */
+.shogi-page-game .shogi-preference-panel label:has(input[type='checkbox']) {
+  gap: .75rem;
+  min-block-size: 44px;
+  padding-inline: .65rem;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.shogi-page-game .shogi-preference-panel label:has(input[type='checkbox']):hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.shogi-page-game .shogi-preference-panel label:has(input[type='checkbox']:focus-visible) {
+  outline: 2px solid var(--shogi-page-accent);
+  outline-offset: -2px;
+}
+.shogi-page-game .shogi-preference-panel input[type='checkbox'] {
+  --switch-off: color-mix(in srgb, var(--ink) 22%, transparent);
+  position: relative;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--switch-off);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+/* Thumb */
+.shogi-page-game .shogi-preference-panel input[type='checkbox']::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: calc(1.5rem - 6px);
+  block-size: calc(1.5rem - 6px);
+  border-radius: 50%;
+  background: #fffdf9;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  transition: translate 160ms cubic-bezier(.32, .72, 0, 1);
+}
+.shogi-page-game .shogi-preference-panel input[type='checkbox']:checked { background: var(--shogi-page-accent); }
+.shogi-page-game .shogi-preference-panel input[type='checkbox']:checked::before { translate: 1rem 0; }
+:root[data-guide-theme='dark'] .shogi-page-game .shogi-preference-panel input[type='checkbox']:checked::before { background: var(--shogi-page-accent-ink); }
+.shogi-page-game .shogi-preference-panel input[type='checkbox']:focus-visible { outline: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .shogi-page-game .shogi-preference-panel input[type='checkbox'],
+  .shogi-page-game .shogi-preference-panel input[type='checkbox']::before { transition: none; }
+}
+/* Choices stack their label over a full-width field, matching the panel's pickers. */
+.shogi-page-game .shogi-preference-panel label:has(select) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: .3rem;
+  margin: 0;
+  padding: .2rem .65rem .35rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.shogi-page-game .shogi-preference-panel select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: .6rem;
+  border-radius: 10px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.shogi-page-game .shogi-preference-panel select:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 1px; }
+/* On a phone the task always lives in the card, so the placement choice does nothing. */
+@media (max-width: 700px) {
+  .shogi-page-game .shogi-preference-panel label:has([data-shogi-preference='instructions']) { display: none; }
+}
+@media (forced-colors: active) {
+  .shogi-page-game .shogi-preference-panel { border: 1px solid CanvasText; }
+  .shogi-page-game .shogi-preference-panel label:has(input[type='checkbox']:focus-visible) { outline-color: Highlight; }
+  .shogi-page-game .shogi-preference-panel input[type='checkbox'] { forced-color-adjust: none; border: 1px solid CanvasText; background: Canvas; }
+  .shogi-page-game .shogi-preference-panel input[type='checkbox']::before { background: CanvasText; box-shadow: none; }
+  .shogi-page-game .shogi-preference-panel input[type='checkbox']:checked { background: Highlight; border-color: Highlight; }
+  .shogi-page-game .shogi-preference-panel input[type='checkbox']:checked::before { background: HighlightText; }
 }
 
 .shogi-page-game .shogi-workspace {
@@ -273,7 +371,16 @@
   overscroll-behavior: contain;
 }
 .shogi-page-game .shogi-setup { display: grid; align-items: stretch; padding: 0; border: 0; }
-.shogi-page-game .shogi-setup select { background: var(--shogi-page-field); }
+/* Side panel pickers share the Board settings field: 44px, 10px corners, native border. */
+.shogi-page-game :is(.shogi-move-panel, [data-dojo-rail]) select {
+  min-block-size: 44px;
+  padding-inline: .6rem;
+  border-radius: 10px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.shogi-page-game :is(.shogi-move-panel, [data-dojo-rail]) select:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 1px; }
 .shogi-page-game .shogi-setup .shogi-kenzan-setup { grid-template-columns: 1fr; }
 .shogi-page-game .shogi-setup .shogi-kenzan-settings { grid-template-columns: 1fr; }
 .shogi-page-game .shogi-move-panel > .shogi-actions { display: grid; gap: .5rem; }

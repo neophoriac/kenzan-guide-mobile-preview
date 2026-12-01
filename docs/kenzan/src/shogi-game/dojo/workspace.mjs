@@ -11,7 +11,7 @@ import { playDojoAnimation } from './motion.mjs';
 import { moveLabel, NAMES, pieceName } from '../board-view.mjs';
 import { ShogiMatch } from '../match.mjs';
 import { createPracticeEngine } from '../practice-client.mjs';
-import { visitLessonPly, waitForLessonReply } from '../learn/rewind.mjs';
+import { waitForLessonReply } from '../learn/rewind.mjs';
 import { relatedLessonsFor } from '../learn/related-lessons.mjs';
 import { createCourseLibraryLinks } from './course-library-links.mjs';
 import { libraryLoadCopy } from './copy/library/ui.mjs';
@@ -22,7 +22,7 @@ import { getDojoProgressStore } from './progress-store.mjs';
 
 const shared = { ShogiMatch, dojoUi, moveLabel, NAMES, pieceName, attackMarks, markCopy, moveOrigin,
   createDojoBoard, createLessonInput, focusLessonOrigin, mountDojoLessonChrome, createDojoLessonLayout,
-  createPracticeEngine, playDojoAnimation, visitLessonPly, waitForLessonReply };
+  createPracticeEngine, playDojoAnimation, waitForLessonReply };
 
 export function mountDojoWorkspace(root, { state, signal, libraryData, glossary, ...host }) {
   state.area ??= 'course';

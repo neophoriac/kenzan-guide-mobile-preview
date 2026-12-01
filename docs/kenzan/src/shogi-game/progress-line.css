@@ -1,0 +1,31 @@
+:is([data-shogi-phone-card-progress], [data-shogi-task-card-progress]) {
+  position: absolute;
+  z-index: 2;
+  block-size: 3px;
+  overflow: hidden;
+  color: var(--shogi-page-accent);
+  background: color-mix(in srgb, currentColor 23%, transparent);
+  pointer-events: none;
+}
+:is([data-shogi-phone-card-progress], [data-shogi-task-card-progress])::after {
+  content: '';
+  display: block;
+  inline-size: var(--shogi-phone-progress);
+  block-size: 100%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-shogi-phone-card-progress], [data-shogi-task-card-progress])[data-indeterminate]::after {
+    animation: shogi-phone-search 1.3s ease-in-out infinite;
+  }
+  @keyframes shogi-phone-search {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(315%); }
+  }
+}
+
+[data-shogi-phone-card-progress] { inset: 0 0 auto; }
+[data-shogi-task-card-progress] { inset: auto 0 0; }
+@media (forced-colors: active) {
+  :is([data-shogi-phone-card-progress], [data-shogi-task-card-progress]) { forced-color-adjust: none; background: CanvasText; color: Highlight; }
+}

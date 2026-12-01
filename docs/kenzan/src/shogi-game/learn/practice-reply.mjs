@@ -1,5 +1,3 @@
-import { isInCheck, legalCandidates, parseUsi, pieceAt, squareAt, squareIndex } from '../rules.mjs';
-import { NAMES } from '../board-view.mjs';
 import { historicalReplies } from './history-counters.mjs';
 import { openingCounterexamples } from './opening-counterexamples.mjs';
 import { pieceCounterexamples } from './piece-counterexamples.mjs';
@@ -65,36 +63,4 @@ export function lookupReply(lessonId, moves, index) {
 export function practiceStep(record, offset) {
   if (!record || offset < 0) return undefined;
   return offset === 0 ? { move: record.reply, why: record.why } : record.continuation?.[offset - 1];
-}
-
-export function reviewedPractice(lessonId, moves, branch) {
-  const record = lookupReply(lessonId, moves, branch);
-  if (!record) return undefined;
-  const replies = moves.slice(branch + 1);
-  if (!replies.every((move, index) => practiceStep(record, index)?.move === move)) return undefined;
-  return { record, next: practiceStep(record, replies.length) };
-}
-
-export function describeConsequence(before, usi, after, outcome) {
-  const { to, promote } = parseUsi(usi);
-  const captured = pieceAt(before, to);
-  const parts = [];
-  if (captured) parts.push(`Your opponent captures your ${captured.promoted ? 'promoted ' : ''}${NAMES[captured.type].toLowerCase()} on ${to}.`);
-  if (outcome?.reason === 'checkmate') return [...parts, 'That gives checkmate. Your king has no legal escape or defense.'].join(' ');
-  if (isInCheck(after)) parts.push('Your king is in check. In a game, your next move would have to get the king out of danger.');
-  else if (isInCheck(before)) parts.push('This move gets the opposing king out of check.');
-  else if (promote) parts.push('The piece promotes, changing the squares it can attack from here.');
-  if (parts.length) return parts.join(' ');
-  // Describe a concrete threat if the learner passes, without assuming a
-  // threatened piece is lost or attributing a score to the learner's move.
-  const from = squareIndex(to);
-  const attacker = after.board[from];
-  const name = NAMES[attacker.type].toLowerCase();
-  for (const candidate of legalCandidates({ ...after, turn: before.turn })) {
-    const target = after.board[candidate.to];
-    if (candidate.from === from && target) {
-      return `The ${attacker.promoted ? 'promoted ' : ''}${name} on ${to} could capture your ${NAMES[target.type].toLowerCase()} on ${squareAt(candidate.to)} next turn.`;
-    }
-  }
-  return '';
 }

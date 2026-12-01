@@ -1,4 +1,5 @@
 import { DEFAULT_KENZAN_TUNING, KENZAN_TUNING_RANGES } from './kenzan-engine.mjs';
+import { resolveShogiMode } from './mode.mjs';
 
 export const SHOGI_PREFERENCES_KEY = 'kenzan-guide:shogi:preferences';
 export const KENZAN_PREFERENCE_FIELDS = Object.freeze({
@@ -67,27 +68,29 @@ function readPreferences(getStorage) {
       // Older builds saved all defaults even when only unrelated settings changed.
       Object.assign(normalized, kenzanDefaults, { kenzanLevel: defaults.kenzanLevel });
     }
-    return Object.freeze(normalized);
+    return { settings: Object.freeze(normalized), startingMode: resolveShogiMode(saved?.mode ?? saved?.tab) };
   } catch {
-    return defaults;
+    return { settings: defaults };
   }
 }
 
 export function createShogiPreferences({
   getStorage = () => globalThis.kenzanStorage ?? globalThis.localStorage,
 } = {}) {
-  let preferences = readPreferences(getStorage);
+  const { settings, startingMode } = readPreferences(getStorage);
+  let preferences = settings;
 
   function set(field, value) {
     if (!Object.hasOwn(defaults, field) || !isValid(field, value)) return preferences;
     if (preferences[field] !== value) preferences = Object.freeze({ ...preferences, [field]: value });
     try {
-      getStorage().setItem(SHOGI_PREFERENCES_KEY, JSON.stringify(preferences));
+      const saved = startingMode ? { ...preferences, mode: startingMode } : preferences;
+      getStorage().setItem(SHOGI_PREFERENCES_KEY, JSON.stringify(saved));
     } catch {
       // Embedded guides without the storage facade can still use this tab's settings.
     }
     return preferences;
   }
 
-  return { get: () => preferences, set };
+  return { get: () => preferences, set, startingMode };
 }
