@@ -1,0 +1,84 @@
+.shogi-tools .shogi-about-link {
+  min-block-size: 2.35rem;
+  padding: .25rem .5rem;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: .4rem;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+.shogi-about-link:hover { background: var(--tint); }
+.shogi-about {
+  box-sizing: border-box;
+  inline-size: min(46rem, calc(100% - 1.5rem));
+  max-inline-size: none;
+  block-size: min(44rem, calc(100% - 1.5rem));
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.shogi-about[open] { display: flex; flex-direction: column; }
+.shogi-about::backdrop { background: rgb(20 23 22 / .45); }
+@media screen {
+  :root[data-guide-theme='dark'] .shogi-about { background: var(--guide-raised); }
+  :root[data-guide-theme='dark'] .shogi-about::backdrop { background: rgb(0 0 0 / .62); }
+}
+.shogi-about-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: .75rem 1rem .5rem;
+}
+.shogi-about-header h2 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.shogi-about-tabs {
+  display: flex;
+  gap: .25rem;
+  padding-inline: .75rem;
+  border-block-end: 1px solid var(--line);
+}
+.shogi-about-tabs button {
+  min-block-size: 2.75rem;
+  padding: .5rem .75rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.shogi-about-tabs button:hover { background: var(--tint); }
+.shogi-about-tabs button[aria-selected='true'] { color: var(--ink); border-block-end-color: var(--accent); }
+.shogi-about-panel {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: 1rem clamp(1rem, 4vw, 2rem) 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+.shogi-about-panel:focus-visible { outline-offset: -3px; }
+.shogi-about-panel > * { max-inline-size: 66ch; }
+.shogi-about-panel h3 { font-size: 1.25rem; line-height: 1.25; margin: 0 0 .75rem; }
+.shogi-about-panel h4 { font-size: 1rem; line-height: 1.25; margin: 1.25rem 0 .5rem; }
+.shogi-about-panel :is(p, ul, ol, dl) { margin-block: 0 .75rem; }
+.shogi-about-panel :is(ul, ol) { padding-inline-start: 1.4rem; }
+.shogi-about-panel li + li { margin-block-start: .5rem; }
+@media (max-width: 36rem) {
+  .shogi-tools .shogi-about-link, .shogi-about-header > button { min-block-size: 2.75rem; }
+  .shogi-about-header > button { min-inline-size: 2.75rem; }
+  .shogi-about-tabs button { flex: 1; padding-inline: .25rem; font-size: .875rem; }
+}

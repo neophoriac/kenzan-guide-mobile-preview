@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Like a Dragon: Kenzan! Substories &amp; Side Content Guide</title>
+  <meta name="description" content="Walkthroughs for all 140 Like a Dragon: Kenzan! substories, plus an interactive map, locker key locations, Revelations, and checklists for the English patch.">
+  <link rel="canonical" href="https://neophoriac.github.io/kenzan-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Like a Dragon: Kenzan! Side Content Guide">
+  <meta property="og:title" content="Like a Dragon: Kenzan! Substories &amp; Side Content Guide">
+  <meta property="og:description" content="Walkthroughs for all 140 Like a Dragon: Kenzan! substories, plus an interactive map, locker key locations, Revelations, and checklists for the English patch.">
+  <meta property="og:url" content="https://neophoriac.github.io/kenzan-guide/">
+  <meta property="og:image" content="https://neophoriac.github.io/kenzan-guide/assets/kenzan-readme-hero.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1824">
+  <meta property="og:image:height" content="590">
+  <meta property="og:image:alt" content="Like a Dragon: Kenzan! Side Content Guide banner with Musashi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'self' blob:; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'">
+  <script id="shogi-isolation-bootstrap" src="assets/shogi-isolation-bootstrap.1e49b1677ec55dc4.js"></script>
+  <script src="assets/guide-appearance.c26046cf191b067d.js"></script>
+  <script defer src="assets/guide-config.1dd8224b8ca9e8c7.js"></script>
+  <script defer src="assets/guide-shell.8f0a36ee32439721.js"></script>
+  <link rel="stylesheet" href="assets/site.f4a75579f7849884.css">
+  <style>:root {
+  color-scheme: light;
+  --paper: #fbf8f2;
+  --ink: #252820;
+  --muted: #56594c;
+  --line: #ded9cc;
+  --ui-accent: #35646e;
+  --accent: var(--ui-accent);
+  --tint: #f0e9dc;
+  --sidebar: #f4efe5;
+  --primary-button-bg: #a5d9d1;
+  --primary-button-hover: #c3ebe4;
+  --primary-button-text: #15302c;
+  scrollbar-color: #8c806c transparent;
+}
+
+@media screen {
+  :root[data-guide-theme='dark'] {
+    color-scheme: dark;
+    --paper: #1a1819;
+    --sidebar: #211f20;
+    --tint: #292526;
+    --guide-raised: #312c2a;
+    --guide-overlay: #3b3330;
+    --guide-hover: #35302e;
+    --guide-selected: #473831;
+    --ink: #f5efe8;
+    --muted: #cdbeb3;
+    --line: #504541;
+    --guide-control-border: #9b8170;
+    --ui-accent: #efb582;
+    --guide-on-accent: #302219;
+    --guide-action-hover: #f6c69e;
+    --guide-success: #abd3a8;
+    --guide-warning: #ebc58e;
+    --guide-danger: #f2a4ae;
+    --guide-shadow: rgb(0 0 0 / .55);
+    scrollbar-color: var(--guide-control-border) transparent;
+  }
+}
+
+body { background: var(--paper); color: var(--ink); }
+
+
+
+/* A persistent, in-flow warning; it never competes with the mobile tracker dock. */
+#browser-storage-notice {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+  padding: .6rem max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left));
+  border-block-end: 1px solid var(--guide-control-border, #aaa391);
+  background: var(--tint, #f0e9dc);
+  color: var(--ink, #252820);
+  font: .875rem/1.45 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+#browser-storage-notice[hidden] { display: none !important; }
+#browser-storage-notice p { max-inline-size: 75ch; margin: 0; }
+#browser-storage-notice button {
+  flex: none;
+  min-block-size: 2.75rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--ui-accent, #35646e);
+  border-radius: .3rem;
+  background: var(--paper, #fbf8f2);
+  color: var(--ui-accent, #35646e);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+#browser-storage-notice button:hover { background: var(--guide-hover, #fbf8f2); text-decoration: underline; text-underline-offset: .18em; }
+#browser-storage-notice button:focus-visible { outline: 2px solid var(--ui-accent, #35646e); outline-offset: 3px; }
+html[data-kenzan-storage-notice] { scroll-padding-top: calc(var(--storage-notice-height, 0px) + 1.5rem); }
+html[data-kenzan-storage-notice] .layout > .sidebar-dock {
+  top: var(--storage-notice-height, 0px);
+  max-height: calc(100dvh - var(--storage-notice-height, 0px));
+}
+html[data-kenzan-storage-notice] .atlas-shell { --atlas-height: calc(100dvh - var(--storage-notice-height, 0px)); }
+html[data-kenzan-storage-notice] #completion-compact:not([data-in-drawer]) {
+  max-block-size: calc(100dvh - var(--storage-notice-height, 0px) - var(--compact-bottom) - max(.75rem, env(safe-area-inset-top)));
+}
+html[data-kenzan-storage-notice] .skip,
+html[data-kenzan-storage-notice] .atlas-skip { top: calc(var(--storage-notice-height, 0px) + .5rem); }
+@media (max-width: 32rem) {
+  #browser-storage-notice { align-items: start; }
+  #browser-storage-notice button { padding-inline: .5rem; }
+}
+
+  body { margin: 0; } [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  #view-status { margin: 1rem; font: 1rem system-ui; }</style>
+</head>
+<body>
+<aside id="browser-storage-notice" hidden aria-label="Browser storage"><p role="status" aria-live="polite" data-storage-status></p><button type="button" data-storage-retry>Retry saving</button></aside>
+<p id="view-status" role="status" hidden></p>
+<p id="story-follow-announcement" class="sr-only" role="status" aria-atomic="true"></p>
+<noscript><p>This guide requires JavaScript. <a href="map.html">Open the standalone map</a>.</p></noscript>
+<div id="guide-view" hidden></div>
+<section id="quest-map" aria-label="Interactive map" data-integrated hidden></section>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "source": "bin/pausepar/pause.par",
+  "texture": "face.dds",
+  "textureSha256": "d42f9d6af677aca0979ccd077183004a32a174beb53102893f648679fcfdc2aa",
+  "roster": "tougijyo.bin",
+  "rosterSha256": "ac27245eaa8f7ea672db728c836b060a132a2aa974b7b012a0c28827a9e33393",
+  "nativeSize": 128,
+  "portraits": [
+    {
+      "fighterId": 1,
+      "name": "Kurokawa Hannya"
+    },
+    {
+      "fighterId": 2,
+      "name": "Komaki Sozaemon"
+    },
+    {
+      "fighterId": 3,
+      "name": "Kisaragi Shigure"
+    },
+    {
+      "fighterId": 4,
+      "name": "Hozoin Inshun"
+    },
+    {
+      "fighterId": 5,
+      "name": "Hanakage"
+    },
+    {
+      "fighterId": 6,
+      "name": "Muso Gonnosuke"
+    },
+    {
+      "fighterId": 7,
+      "name": "Raido the Shugenja"
+    },
+    {
+      "fighterId": 8,
+      "name": "Onigashima"
+    },
+    {
+      "fighterId": 9,
+      "name": "Gonjii"
+    },
+    {
+      "fighterId": 10,
+      "name": "Black Yaksha"
+    },
+    {
+      "fighterId": 11,
+      "name": "Tsujikaze"
+    },
+    {
+      "fighterId": 12,
+      "name": "Oseto Hayato"
+    },
+    {
+      "fighterId": 13,
+      "name": "Tokage"
+    },
+    {
+      "fighterId": 14,
+      "name": "High Priest Ryuzen"
+    },
+    {
+      "fighterId": 15,
+      "name": "Shadow Tengu"
+    },
+    {
+      "fighterId": 16,
+      "name": "Munemasa Kanemaru"
+    },
+    {
+      "fighterId": 17,
+      "name": "Matsushita Tomonoshin"
+    },
+    {
+      "fighterId": 18,
+      "name": "Toraiwa Onryo"
+    },
+    {
+      "fighterId": 19,
+      "name": "Sakura Hanamaru"
+    },
+    {
+      "fighterId": 20,
+      "name": "Aoitsubaki"
+    },
+    {
+      "fighterId": 21,
+      "name": "Benizakura"
+    },
+    {
+      "fighterId": 22,
+      "name": "Giami"
+    },
+    {
+      "fighterId": 23,
+      "name": "Utsusemi"
+    },
+    {
+      "fighterId": 24,
+      "name": "Ujiie Hironojo"
+    },
+    {
+      "fighterId": 25,
+      "name": "Hozoin In'ei"
+    },
+    {
+      "fighterId": 26,
+      "name": "Kumomaru"
+    },
+    {
+      "fighterId": 27,
+      "name": "Genbu Ganichi"
+    },
+    {
+      "fighterId": 28,
+      "name": "Ikusa Kiriemon"
+    },
+    {
+      "fighterId": 29,
+      "name": "Jack Gabriel"
+    },
+    {
+      "fighterId": 30,
+      "name": "Adanohana"
+    },
+    {
+      "fighterId": 31,
+      "name": "Taifumaru"
+    },
+    {
+      "fighterId": 32,
+      "name": "Rekka"
+    },
+    {
+      "fighterId": 33,
+      "name": "Yamatobo Gonzen"
+    },
+    {
+      "fighterId": 34,
+      "name": "Tachibana Benimaru"
+    },
+    {
+      "fighterId": 35,
+      "name": "Kodo Eizaburo"
+    },
+    {
+      "fighterId": 36,
+      "name": "Ryuma Yotaro"
+    },
+    {
+      "fighterId": 37,
+      "name": "Gaian"
+    },
+    {
+      "fighterId": 38,
+      "name": "Kamiya Sotaro"
+    },
+    {
+      "fighterId": 39,
+      "name": "Urushibara Mantayu"
+    },
+    {
+      "fighterId": 40,
+      "name": "Hagakure Shinobu"
+    },
+    {
+      "fighterId": 41,
+      "name": "Tairen"
+    },
+    {
+      "fighterId": 42,
+      "name": "Kotobuki Fukukichi"
+    },
+    {
+      "fighterId": 43,
+      "name": "Kazekiri Hayate"
+    },
+    {
+      "fighterId": 44,
+      "name": "Doctor Yabuta"
+    },
+    {
+      "fighterId": 45,
+      "name": "Yonemaru"
+    },
+    {
+      "fighterId": 46,
+      "name": "Kawase Ryubei"
+    },
+    {
+      "fighterId": 47,
+      "name": "Strongarm Kumagoro"
+    },
+    {
+      "fighterId": 48,
+      "name": "Wada Yuzo"
+    },
+    {
+      "fighterId": 49,
+      "name": "Hase Takujiro"
+    },
+    {
+      "fighterId": 50,
+      "name": "Palanquin Bearer Sakichi"
+    }
+  ]
+}

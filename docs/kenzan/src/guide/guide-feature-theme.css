@@ -1,0 +1,126 @@
+/* Preserve the terrain and status distinctions in the turtle sections. */
+:root[data-guide-theme='dark'] :is(
+  .turtle-save-badge[data-ready='true'],
+  .turtle-replacement-milestones :is([data-stage='available'], [data-stage='collected']) .turtle-milestone-step
+) {
+  background: #213329;
+  color: var(--guide-success);
+}
+
+:root[data-guide-theme='dark'] :is(
+  .turtle-save-balance,
+  .turtle-replacement-milestones [data-stage='missed'] .turtle-milestone-step
+) {
+  background: #35291f;
+  color: var(--guide-warning);
+}
+
+:root[data-guide-theme='dark'] .turtle-card-warning:not([hidden]) {
+  color: var(--guide-warning);
+}
+
+:root[data-guide-theme='dark'] .turtle-stat-tooltip {
+  border: 1px solid var(--guide-control-border);
+  background: var(--guide-overlay);
+  color: var(--ink);
+  box-shadow: none;
+  scrollbar-color: var(--muted) transparent;
+}
+
+:root[data-guide-theme='dark'] .turtle-stat[data-turtle-stat='stamina'] { --turtle-gauge: #c9ac57; }
+:root[data-guide-theme='dark'] .turtle-stat[data-turtle-stat='legPower'] { --turtle-gauge: #75b4ce; }
+:root[data-guide-theme='dark'] .turtle-stat[data-turtle-stat='fullness'] { --turtle-gauge: #dc946a; }
+:root[data-guide-theme='dark'] .turtle-stat meter { background: var(--guide-overlay); }
+:root[data-guide-theme='dark'] .turtle-stat meter::-webkit-meter-bar { background: var(--guide-overlay); }
+
+:root[data-guide-theme='dark'] .turtle-terrain div { background: #343027; }
+:root[data-guide-theme='dark'] .turtle-terrain div:first-child { background: #20363b; }
+:root[data-guide-theme='dark'] .turtle-terrain div:last-child { background: #392b29; }
+
+:root[data-guide-theme='dark'] .turtle-race-planner {
+  --race-green: var(--guide-success);
+  --race-selected: #25372c;
+}
+
+:root[data-guide-theme='dark'] .turtle-race-planner ::selection {
+  color: var(--guide-on-accent);
+  background: var(--race-green);
+}
+
+:root[data-guide-theme='dark'] :is(.turtle-planner-controls select, .turtle-planner-layouts .turtle-planner-option) {
+  border-color: var(--guide-control-border);
+}
+
+:root[data-guide-theme='dark'] .turtle-planner-option:hover:not(:has(:checked)) {
+  background: var(--guide-hover);
+}
+
+:root[data-guide-theme='dark'] :is(.turtle-planner-controls select:hover, .turtle-planner-option:has(:checked)) {
+  border-color: var(--race-green);
+}
+
+:root[data-guide-theme='dark'] .turtle-planner-feedback[data-state='error'] {
+  background: #3b2227;
+  color: var(--guide-danger);
+}
+
+:root[data-guide-theme='dark'] .turtle-race-planner :is(.turtle-planner-connect, [data-planner-retry]) {
+  color: var(--guide-on-accent);
+}
+
+:root[data-guide-theme='dark'] .turtle-race-planner :is(.turtle-planner-connect, [data-planner-retry]):hover {
+  background: color-mix(in srgb, var(--race-green) 75%, var(--ink));
+}
+
+/* The Yūjo portraits and rose-toned progress markers retain their own palette. */
+:root[data-guide-theme='dark'] .yujo-progress {
+  --yujo-rose: #e7a1bf;
+  --yujo-pink: #ee94b9;
+  --yujo-wine: #f2c6d7;
+  --yujo-muted-rose: #d9acbf;
+  --yujo-track: #785264;
+  --yujo-surface: #2b2127;
+  --yujo-accent-surface: #503142;
+  --yujo-inactive-mark: #be93a7;
+  border-color: var(--yujo-track);
+  background: var(--yujo-surface);
+}
+
+:root[data-guide-theme='dark'] .yujo-progress:has(> .yujo-saved-progress:not([hidden]))::before {
+  opacity: .14;
+}
+
+:root[data-guide-theme='dark'] .yujo-milestone-dot {
+  border-color: var(--yujo-inactive-mark);
+  background: var(--yujo-surface);
+  color: var(--yujo-surface);
+}
+
+:root[data-guide-theme='dark'] .yujo-milestones [data-status='done'] .yujo-milestone-dot {
+  border-color: var(--yujo-rose);
+  background: var(--yujo-rose);
+}
+
+:root[data-guide-theme='dark'] .yujo-milestones [data-status='next'] .yujo-milestone-dot {
+  border-color: var(--yujo-rose);
+  box-shadow: 0 0 0 3px var(--yujo-accent-surface);
+}
+
+:root[data-guide-theme='dark'] .yujo-milestones [data-status='next'] .yujo-milestone-state {
+  background: var(--yujo-accent-surface);
+}
+
+:root[data-guide-theme='dark'] .yujo-gain { color: var(--guide-success); }
+:root[data-guide-theme='dark'] .yujo-loss { color: var(--guide-danger); }
+
+@media (forced-colors: none) {
+  :root[data-guide-theme='dark'] .turtle-hearts span {
+    background-image: linear-gradient(90deg, #e98ab0 var(--heart-fill, 0%), #948784 var(--heart-fill, 0%));
+  }
+
+  :root[data-guide-theme='dark'] .yujo-hearts [data-yujo-heart] {
+    background-image: linear-gradient(90deg, var(--yujo-pink) var(--heart-fill, 0%), var(--yujo-inactive-mark) var(--heart-fill, 0%));
+  }
+
+  :root[data-guide-theme='dark'] .yujo-hearts [data-locked] { color: var(--yujo-inactive-mark); }
+}

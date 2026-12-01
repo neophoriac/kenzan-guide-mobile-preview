@@ -1,0 +1,136 @@
+#shogi-game [data-shogi-phone-options][open] {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  gap: .75rem;
+  inline-size: min(100%, 34rem);
+  max-inline-size: 100%;
+  max-block-size: min(72dvh, 32rem);
+  margin: 0 auto;
+  padding: .8rem 1rem max(1rem, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--shogi-page-washi);
+  color: var(--ink);
+  box-shadow: 0 -12px 40px rgb(0 0 0 / .28);
+}
+#shogi-game [data-shogi-phone-options]::backdrop { background: rgb(14 11 10 / .55); }
+#shogi-game [data-shogi-phone-options] > header {
+  position: sticky;
+  inset-block-start: -.8rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: .4rem;
+  background: var(--shogi-page-washi);
+}
+#shogi-game [data-shogi-phone-options] > header h4 {
+  margin: 0;
+  font: 400 1.65rem/1.1 'Instrument Serif', Georgia, serif;
+}
+#shogi-game [data-shogi-phone-options] :is(header, [data-shogi-phone-tools]) button,
+#shogi-game [data-shogi-phone-more] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-inline-size: 48px;
+  min-block-size: 44px;
+  padding: .45rem .7rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-weight: 650;
+}
+#shogi-game [data-shogi-phone-tools] { display: flex; flex-wrap: wrap; gap: .5rem; }
+#shogi-game [data-shogi-phone-options] > :is(.shogi-move-panel, [data-dojo-rail]) {
+  grid-area: auto;
+  position: static;
+  min-block-size: 0;
+  max-block-size: none;
+  padding: 0;
+  overflow: visible;
+}
+#shogi-game [data-shogi-phone-dock] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: stretch;
+  align-items: stretch;
+  block-size: var(--shogi-phone-dock-height);
+  min-block-size: 0;
+  gap: .5rem;
+}
+#shogi-game [data-shogi-phone-dock] > :is(.shogi-move-panel, [data-dojo-rail]) {
+  grid-area: auto;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-block-size: 0;
+  max-block-size: none;
+  padding: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#shogi-game [data-shogi-phone-dock] :is([data-shogi-responses], [data-shogi-task-card]) {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#shogi-game [data-shogi-phone-dock] :is(.shogi-actions, .shogi-choices, [data-dojo-feedback-actions], [data-dojo-choices], [data-dojo-library-playback]) {
+  flex-shrink: 0;
+}
+#shogi-game [data-shogi-phone-dock] .shogi-move-panel > :not(.shogi-actions, .shogi-choices, [data-shogi-responses], [data-shogi-task-card]),
+#shogi-game [data-shogi-phone-dock] .shogi-actions > :not([data-shogi-advance]),
+#shogi-game [data-shogi-phone-dock] [data-dojo-rail] > :not([data-dojo-feedback-actions], [data-dojo-choices], [data-dojo-library-playback], [data-dojo-lesson-live], [data-shogi-responses], [data-shogi-task-card]),
+#shogi-game [data-shogi-phone-dock] [data-dojo-feedback-actions] > :not([data-dojo-actions], [data-dojo-frame-tools]),
+#shogi-game [data-shogi-phone-dock] :is([data-dojo-frame-tools], [data-dojo-actions]) button:not([data-dojo-primary], [data-dojo-action='hint']),
+#shogi-game [data-shogi-phone-dock] [data-dojo-library-playback] :is([data-dojo-library-modes], [data-dojo-library-watch] > :not([data-dojo-action='watch-next'])) {
+  display: none;
+}
+#shogi-game .shogi-page-game[data-shogi-mode-current='practice'] [data-shogi-phone-dock] .shogi-actions > [data-shogi-restart] {
+  display: flex;
+}
+#shogi-game [data-shogi-phone-dock] :is([data-dojo-leading-actions], [data-dojo-trailing-actions]) { display: contents; }
+#shogi-game [data-shogi-phone-dock] :is(.shogi-choices, [data-dojo-choices]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0 0 .45rem;
+}
+#shogi-game [data-shogi-phone-dock] :is(.shogi-actions, [data-dojo-feedback-actions], [data-dojo-actions], [data-dojo-frame-tools], [data-dojo-library-watch]) {
+  display: flex;
+  align-items: stretch;
+  gap: .5rem;
+  margin: 0;
+}
+#shogi-game [data-shogi-phone-dock] :is(.shogi-actions, [data-dojo-actions], [data-dojo-frame-tools], [data-dojo-library-watch]) { flex: 1 1 0; }
+#shogi-game [data-shogi-phone-dock] button:is([data-dojo-primary], [data-dojo-action='watch-next'], .shogi-primary, [data-shogi-restart]) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 3.25rem;
+  padding: .4rem .55rem;
+  line-height: 1.15;
+}
+#shogi-game [data-shogi-phone-dock] [data-dojo-actions] button[data-dojo-action='hint']:not([data-dojo-primary]) { inline-size: auto; }
+#shogi-game [data-shogi-phone-dock] [data-dojo-library-watch] [data-dojo-action='watch-next'] {
+  border: 0;
+  border-radius: 10px;
+  background: var(--shogi-page-accent);
+  color: var(--shogi-page-accent-ink);
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+#shogi-game [data-shogi-phone-more] { align-self: end; min-block-size: 3.25rem; }
+#shogi-game [data-shogi-phone-options] button:focus-visible,
+#shogi-game [data-shogi-phone-more]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (forced-colors: active) {
+  #shogi-game [data-shogi-phone-options][open],
+  #shogi-game [data-shogi-phone-more] { border: 1px solid CanvasText; }
+}

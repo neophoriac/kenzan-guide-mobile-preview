@@ -1,0 +1,276 @@
+[data-dojo-header] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .75rem;
+  padding-block: .45rem;
+  border-block-end: 1px solid var(--line);
+}
+[data-dojo-header] [role='group'] { display: flex; gap: .25rem; }
+[data-dojo-library] > [data-dojo-library-status] { padding: .75rem .375rem; color: var(--muted); }
+[data-dojo-course-library] { margin-block-start: .75rem; border-block-start: 1px solid var(--line); }
+[data-dojo-course-library] summary { padding-block: .55rem; color: var(--accent); cursor: pointer; }
+[data-dojo-course-library] ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+[data-dojo-course-library] p:empty { display: none; }
+
+[data-dojo-library-home]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  block-size: max(12rem, var(--dojo-reference-height));
+}
+[data-dojo-library-header] {
+  padding: .75rem .375rem;
+  border-block-end: 1px solid var(--line);
+}
+[data-dojo-library-lead] {
+  margin: .45rem 0 .75rem;
+  color: var(--muted);
+}
+[data-dojo-library-actions],
+[data-dojo-library-search] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .5rem;
+}
+[data-dojo-library-search] {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+[data-dojo-library-search] label {
+  display: grid;
+  gap: .2rem;
+  flex: 1 1 14rem;
+  max-inline-size: 30rem;
+  min-inline-size: 0;
+  font-size: .9rem;
+  font-weight: 600;
+}
+[data-dojo-library-input] {
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  padding: .35rem .65rem;
+  border: 1px solid var(--dojo-control-border);
+  border-radius: var(--dojo-control-radius);
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  font-size: max(1rem, 16px);
+  font-weight: 400;
+}
+[data-dojo-library-input]::placeholder { color: var(--muted); }
+[data-dojo-library-input]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[data-dojo-library-input]::-webkit-search-cancel-button { appearance: none; }
+[data-dojo-library-browse-groups] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .375rem;
+  padding: .5rem .375rem;
+  border-block-end: 1px solid var(--line);
+}
+[data-shogi-dojo] [data-dojo-library-browse-groups] button {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[data-dojo-library-pickers] { display: none; }
+[data-dojo-library-picker] {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding: .35rem .5rem;
+  border: 1px solid var(--dojo-control-border);
+  border-radius: var(--dojo-control-radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+[data-dojo-library-picker]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[data-dojo-library-searching] :is([data-dojo-library-navigation], [data-dojo-library-pickers]) { display: none; }
+[data-dojo-library-searching] [data-dojo-library-panes],
+[data-dojo-library-panes]:has([data-dojo-library-detail][hidden]) { grid-template-columns: minmax(0, 1fr); }
+[data-dojo-library-panes] {
+  display: grid;
+  grid-template-columns: minmax(13rem, 4fr) minmax(0, 6fr);
+  flex: 1;
+  min-block-size: 0;
+}
+[data-dojo-library-navigation],
+[data-dojo-library-detail] {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  padding: .75rem;
+  scroll-padding: .75rem;
+  scrollbar-color: var(--guide-control-border, #aaa391) var(--paper);
+  scrollbar-width: thin;
+}
+[data-dojo-library-navigation] {
+  padding-inline-start: 0;
+  border-inline-end: 1px solid var(--line);
+}
+[data-dojo-library-panes]:has([data-dojo-library-detail][hidden]) [data-dojo-library-navigation] {
+  border-inline-end: 0;
+}
+[data-dojo-library-panes]:has([data-dojo-library-detail][hidden]) [data-dojo-library-group-items]:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: .5rem;
+}
+[data-shogi-dojo] button[data-dojo-library-choice] {
+  inline-size: 100%;
+  padding-inline: .4rem;
+  border-color: transparent;
+  border-inline-start-width: 1px;
+  background: transparent;
+}
+[data-shogi-dojo] button[data-dojo-library-choice][aria-current] {
+  border-inline-start-color: var(--accent);
+  background: var(--guide-selected, var(--tint));
+}
+[data-shogi-dojo] button[data-dojo-library-choice]:focus-visible,
+[data-shogi-dojo] button[data-dojo-library-row]:focus-visible {
+  outline-offset: -2px;
+}
+[data-dojo-library-detail-title] {
+  margin: 0 0 .45rem;
+  font: 500 clamp(1.5rem, 3.5cqi, 2.1rem)/1.15 'Instrument Serif', Georgia, serif;
+  overflow-wrap: anywhere;
+}
+[data-dojo-library-detail-title]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[data-dojo-library-intro] {
+  margin: 0 0 .5rem;
+  color: var(--muted);
+}
+[data-shogi-dojo] button[data-dojo-library-row] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .35rem .65rem;
+  inline-size: 100%;
+  padding: .55rem .35rem;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+[data-dojo-library-summary],
+[data-dojo-library-row-name] {
+  display: block;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-dojo-library-metadata] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .5rem;
+  margin-block-start: .18rem;
+  color: var(--muted);
+  font-size: .825rem;
+  font-weight: 400;
+}
+[data-dojo-library-outcome-help] {
+  display: block;
+  margin-block-start: .2rem;
+  color: var(--muted);
+  font-size: .825rem;
+  font-weight: 400;
+}
+[data-dojo-library-type] {
+  padding: .05rem .3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--dojo-control-radius);
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-dojo-library-status] {
+  color: var(--muted);
+  font-size: .825rem;
+  font-weight: 550;
+}
+[data-dojo-library-status='played'],
+[data-dojo-library-status='explored'] {
+  color: var(--accent);
+}
+@container shogi-game (width < 46rem) {
+  [data-dojo-library-home]:not([hidden]) {
+    --dojo-library-home-stacked: 1;
+    block-size: auto;
+  }
+  [data-dojo-library-browse-groups] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-dojo-library-panes] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-dojo-library-navigation] { display: none; }
+  [data-dojo-library-home]:not([data-dojo-library-searching]) [data-dojo-library-pickers] {
+    display: block;
+    padding: .5rem .375rem 0;
+  }
+  [data-dojo-library-detail] { overflow: visible; padding-inline: .375rem; }
+}
+@media (forced-colors: active) {
+  [data-shogi-dojo] button[data-dojo-library-choice][aria-current] {
+    border-inline-start-color: Highlight;
+  }
+  [data-dojo-library-type] { border-color: ButtonText; }
+}
+
+[data-dojo-library-plan-summary], [data-dojo-library-group-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .75rem;
+  margin-block: .65rem;
+}
+[data-dojo-library-plan-progress] { color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-dojo-library-study-list], [data-dojo-library-evidence] {
+  margin: .35rem 0 .75rem;
+  padding: 0;
+  list-style: none;
+}
+[data-dojo-library-study] { margin: 0; }
+[data-dojo-library-bridge], [data-dojo-library-tag-note], [data-dojo-library-group-note] {
+  margin: .45rem .35rem;
+  color: var(--muted);
+  font-size: .925rem;
+}
+[data-dojo-library-optional] {
+  margin: .75rem .35rem .5rem;
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--line);
+}
+[data-dojo-library-section] + [data-dojo-library-section] { margin-block-start: 1rem; }
+[data-dojo-library-section-heading] {
+  margin: .65rem 0 .3rem;
+  color: var(--ink);
+  font: 650 1rem/1.3 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+[data-dojo-library-tag] { margin-block-end: .5rem; }
+[data-dojo-library-tag-move] { display: block; margin-block-start: .2rem; font-size: .85rem; }
+[data-dojo-library-claim] { margin-block: .6rem; }
+[data-dojo-library-claim] p { margin-block: .15rem 0; }
+[data-dojo-library-evidence-label] { color: var(--accent); font-size: .9rem; }
+[data-shogi-dojo] button[data-dojo-action='library-course-link'] {
+  display: block;
+  inline-size: 100%;
+  padding-inline: .35rem;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+[data-shogi-dojo] button[data-dojo-action='library-course-link'] { color: var(--accent); }

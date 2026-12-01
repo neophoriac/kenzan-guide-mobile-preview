@@ -1,0 +1,176 @@
+/* Option A from the approved navigation preview. */
+#guide-layout {
+  --guide-nav-panel: #f3ede3;
+  --guide-nav-hover: #ebe3d6;
+  --guide-nav-field: #fffdf9;
+  --guide-nav-ink: #2a2421;
+  --guide-nav-muted: #5d524b;
+  --guide-nav-line: #ddd2c2;
+  --guide-nav-accent: #2f6f6b;
+  --guide-nav-current: color-mix(in srgb, var(--guide-nav-accent) 14%, transparent);
+}
+:root[data-guide-theme="dark"] #guide-layout {
+  --guide-nav-panel: #211f20;
+  --guide-nav-hover: #292526;
+  --guide-nav-field: #312c2a;
+  --guide-nav-ink: #f5efe8;
+  --guide-nav-muted: #cdbeb3;
+  --guide-nav-line: #504541;
+  --guide-nav-accent: #efb582;
+}
+
+#guide-layout > .sidebar-dock { background: var(--guide-nav-panel); border: 0; }
+#guide-layout .sidebar { width: 100%; overflow: auto; overscroll-behavior: contain; color: var(--guide-nav-ink);
+  scrollbar-color: var(--guide-nav-line) transparent; scrollbar-width: thin; line-height: 1.5; }
+.guide-nav-icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+#guide-layout .sidebar :focus-visible { outline: 3px solid var(--guide-nav-accent); outline-offset: 2px; }
+.guide-group-icon { color: var(--guide-nav-muted); }
+.guide-group-heading[aria-expanded="true"] .guide-group-icon { color: var(--guide-nav-accent); }
+.guide-tool:hover, .guide-nav-link:hover { text-decoration: none; }
+.guide-tool:hover .guide-tool-art { scale: 1.04; }
+.guide-tool-art { transition: scale .35s cubic-bezier(.16,1,.3,1); }
+
+.guide-brand { padding: 1.1rem 1.1rem .9rem; font: 400 1.5rem/1.1 'Instrument Serif', Georgia, serif; }
+.guide-brand small { display: block; margin-top: .2rem; font: 600 .78rem/1.2 'Source Sans 3', sans-serif; color: var(--guide-nav-muted); letter-spacing: .02em; }
+
+/* Tools: unique things, always visible, one per row, each dressed in its own guide art */
+.guide-tools { display: grid; gap: .45rem; padding: 0 .75rem .75rem; }
+.guide-tool { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 58px; padding: .55rem .9rem; border: 0; border-radius: 10px; overflow: hidden;
+  cursor: pointer; text-align: left; color: #fff8ef; font-weight: 700; font-size: 1rem; line-height: 1.1; text-shadow: 0 1px 2px rgb(0 0 0 / .55); isolation: isolate; text-decoration: none; }
+.guide-tool small { display: block; margin-top: .15rem; font-weight: 600; font-size: .78rem; opacity: .85; }
+.guide-tool::before { content: ''; position: absolute; inset: 0; z-index: -1; transition: transform .35s cubic-bezier(.16,1,.3,1), filter .2s; }
+.guide-tool:hover::before { transform: scale(1.04); filter: brightness(1.08); }
+.guide-tool[aria-current='page'] { outline: 2px solid var(--guide-nav-accent); outline-offset: 2px; }
+.guide-tool .guide-tool-art { position: absolute; pointer-events: none; z-index: -1; }
+/* map: the real Gion street map, framed on the shrine */
+.guide-tool-map::before { background: linear-gradient(90deg, rgb(24 34 44 / .92) 0 38%, rgb(24 34 44 / .2) 75%), url('maps/assets/medium/st_gion.webp') 78% 52% / 210% auto no-repeat, #6f8796; }
+/* tracker: Kenzan Classic steel, gold tomoe, progress */
+.guide-tool-tracker::before { background: linear-gradient(180deg, #2a2e33, #16181b); }
+.guide-tool-tracker .guide-tool-emblem { width: 34px; height: 34px; flex: none; background: url('assets/kenzan-classic-ui/selection.webp') center / contain no-repeat; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .6)); }
+.guide-tool-tracker .guide-tool-meter { margin-left: auto; display: grid; justify-items: end; gap: .25rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.guide-tool-tracker .guide-tool-meter i { display: block; width: 4.5rem; height: 5px; border-radius: 3px; background: rgb(255 255 255 / .18); overflow: hidden; }
+.guide-tool-tracker .guide-tool-meter i::after { content: ''; display: block; width: var(--guide-goal-progress, 0%); height: 100%; background: #d8b663; }
+/* race planner: the four terrain tiles as a track, a pond turtle running */
+.guide-tool-race::before { background: linear-gradient(90deg, rgb(28 40 26 / .9) 0 45%, rgb(28 40 26 / .15) 80%),
+  url('assets/turtle-track/normal.webp') 58% 50% / auto 100% no-repeat, url('assets/turtle-track/water.webp') 71% 50% / auto 100% no-repeat,
+  url('assets/turtle-track/sand.webp') 84% 50% / auto 100% no-repeat, url('assets/turtle-track/mud.webp') 97% 50% / auto 100% no-repeat, #3e5a34; }
+.guide-tool-race .guide-tool-art { right: 7.4rem; bottom: 2px; width: 46px; height: 46px; background: url('assets/turtle-portraits/japanese-pond-turtle.webp') center / contain no-repeat; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .5)); }
+/* shogi: the Kenzan board's wood and grid, a king */
+.guide-tool-shogi { color: #2a170c; text-shadow: none; }
+.guide-tool-shogi::before { background: linear-gradient(90deg, rgb(225 180 120 / .78) 0 40%, transparent 75%),
+  linear-gradient(rgb(60 35 15 / .5) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, rgb(60 35 15 / .5) 1px, transparent 1px) 0 0 / 22px 22px,
+  url('assets/shogi/board-frame.webp') center / 150% auto, #c39258; }
+.guide-tool-shogi .guide-tool-art { right: 1.1rem; top: 50%; translate: 0 -50%; width: 38px; height: 44px; background: url('assets/shogi/king.webp') center / contain no-repeat; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .4)); }
+/* weapon tools: the Masamune laid across the row */
+.guide-tool-weapons::before { background: radial-gradient(ellipse at 80% 50%, #3a2c26, #1b1412 70%); }
+.guide-tool-weapons .guide-tool-art { right: -1.2rem; top: 50%; width: 9.5rem; height: 9.5rem; translate: 0 -50%; rotate: -38deg; background: url('assets/weapon-artwork/masamune.webp') center / contain no-repeat; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .6)); }
+
+/* Groups */
+.guide-groups { padding: .5rem .5rem 1rem; }
+.guide-group-heading { display: grid; grid-template-columns: 30px 1fr 20px; align-items: center; gap: .65rem; width: 100%; min-height: 46px; padding: .4rem .5rem; border: 0;
+  border-radius: 8px; background: transparent; cursor: pointer; text-align: left; color: var(--guide-nav-ink); font: 650 1rem/1.2 'Source Sans 3', sans-serif; }
+.guide-group-heading:hover { background: var(--guide-nav-hover); }
+.guide-group-heading .guide-group-chevron { display: grid; place-items: center; width: 20px; height: 20px; color: var(--guide-nav-muted); transition: rotate .15s; }
+.guide-group-heading .guide-group-chevron .guide-nav-icon { width: 16px; height: 16px; }
+.guide-nav-group:has(> .guide-group-heading[aria-expanded='true']) .guide-group-heading { color: var(--guide-nav-accent); }
+.guide-nav-group:has(> .guide-group-heading[aria-expanded='true']) .guide-group-heading .guide-group-chevron { rotate: 90deg; color: var(--guide-nav-accent); }
+.guide-group-icon { display: grid; place-items: center; width: 30px; height: 30px; }
+.guide-nav-topics { padding: .35rem 0 .6rem; }
+.guide-nav-link { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 36px; padding: .35rem .6rem .35rem 3.1rem; border: 0; border-radius: 8px;
+  background: transparent; color: var(--guide-nav-ink); cursor: pointer; text-align: left; font-size: .95rem; }
+.guide-nav-link:hover { background: var(--guide-nav-hover); }
+.guide-nav-link[aria-current='page'] { background: var(--guide-nav-current); color: var(--guide-nav-ink); font-weight: 650; }
+.guide-nav-link .guide-topic-count { margin-left: auto; font-size: .8rem; color: inherit; opacity: .75; font-variant-numeric: tabular-nums; display: grid; place-items: center; }
+.guide-nav-link .guide-topic-count .guide-nav-icon { width: 15px; height: 15px; }
+.guide-nav-sections { margin: .1rem 0 .4rem 3.1rem; }
+.guide-nav-sections .guide-nav-link { min-height: 30px; padding: .15rem .55rem; font-size: .875rem; color: var(--guide-nav-muted); }
+.guide-nav-sections .guide-nav-link[aria-current='location'] { background: var(--guide-nav-current); color: var(--guide-nav-ink); font-weight: 650; }
+
+.guide-shogi-rail { display: none; }
+html:has(#guide-layout[data-shogi-page]) { overflow: hidden; scroll-padding: 0; }
+#guide-layout[data-shogi-page] {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: calc(100dvh - var(--storage-notice-height, 0px));
+  min-height: 0;
+}
+#guide-layout[data-shogi-page] > .sidebar-dock {
+  position: relative; top: 0; height: 100%; max-height: none; display: block; z-index: 45;
+}
+#guide-layout[data-shogi-page] .guide-shogi-rail {
+  display: grid; align-content: start; justify-items: center; gap: .5rem; padding: .75rem 0;
+}
+.guide-shogi-rail button {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 10px; background: transparent; color: var(--guide-nav-muted); cursor: pointer;
+}
+.guide-shogi-rail button:hover { background: var(--guide-nav-hover); color: var(--guide-nav-ink); }
+.guide-shogi-thumb {
+  width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px var(--guide-nav-accent);
+  background: url('assets/shogi/board-frame.webp') center / 160% auto;
+}
+#guide-layout[data-shogi-page] > .sidebar-dock > :is(.sidebar-toggle, .sidebar-resize) { display: none; }
+#guide-layout[data-shogi-page] > .sidebar-dock > .sidebar-panel { display: none; }
+#guide-layout[data-shogi-page][data-shogi-sidebar-open] > .sidebar-dock > .sidebar-panel {
+  display: grid; position: absolute; inset: 0 auto 0 100%; width: min(19rem, calc(100vw - 3.5rem));
+  visibility: visible; background: var(--guide-nav-panel); box-shadow: 0 .4rem 1.5rem #0005;
+}
+#guide-layout[data-shogi-page] :is(#guide, #shogi-game, #shogi-board) { width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; }
+#guide-layout[data-shogi-page] #guide { overflow: hidden; }
+#guide-layout[data-shogi-page] :is(.guide-topbar:not([data-shogi-search-open]), #shogi-board > summary, #completion-compact) { display: none; }
+#guide-layout[data-shogi-page] .guide-topbar[data-shogi-search-open] {
+  position: absolute; inset: .6rem 1.25rem auto auto; z-index: 43; padding: .5rem;
+  border-radius: 12px; background: var(--guide-nav-panel); box-shadow: 0 .4rem 1.5rem #0005;
+}
+#guide-layout[data-shogi-page] #shogi-board { border: 0; border-radius: 0; background: var(--paper); }
+
+@media (width > 48rem) {
+  #guide-layout > .sidebar-dock { height: calc(100dvh - var(--storage-notice-height, 0px)); grid-template-rows: minmax(0, 1fr); }
+  #guide-layout > .sidebar-dock > :is(.sidebar-toggle, .sidebar-resize) { display: none; }
+}
+
+@media (max-width: 48rem) {
+  #guide-layout > .sidebar-dock > .sidebar-toggle {
+    position: static;
+    justify-content: space-between;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding-inline: var(--guide-page-gutter);
+    border: 0;
+    background: var(--guide-nav-panel);
+    color: var(--guide-nav-ink);
+  }
+  #guide-layout .sidebar-toggle-label { display: inline; }
+  #guide-layout .sidebar { max-block-size: calc(80dvh - 2.75rem); }
+}
+
+@media (max-width: 700px) {
+  #guide-layout[data-shogi-page] { position: relative; grid-template-columns: minmax(0, 1fr); overscroll-behavior: none; }
+  #guide-layout[data-shogi-page] > .sidebar-dock {
+    position: absolute;
+    inset-block-start: max(.5rem, env(safe-area-inset-top));
+    inset-inline-start: max(.75rem, env(safe-area-inset-left));
+    width: 44px;
+    height: 44px;
+    background: transparent;
+  }
+  #guide-layout[data-shogi-page] .guide-shogi-rail { display: block; padding: 0; }
+  #guide-layout[data-shogi-page] .guide-shogi-rail button { width: 44px; height: 44px; touch-action: manipulation; }
+  #guide-layout[data-shogi-page] .guide-shogi-thumb { display: none; }
+  #guide-layout[data-shogi-page][data-shogi-sidebar-open] > .sidebar-dock > .sidebar-panel {
+    inset: calc(100% + .35rem) auto auto 0;
+    width: min(19rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - var(--storage-notice-height, 0px) - 4.5rem);
+    border-radius: 12px;
+  }
+  #guide-layout[data-shogi-page] .guide-topbar[data-shogi-search-open] { inset-inline: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-tool::before, .guide-tool-art, .guide-group-heading .guide-group-chevron { transition: none; }
+  .guide-tool:hover::before { transform: none; }
+  .guide-tool:hover .guide-tool-art { scale: none; }
+}

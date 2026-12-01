@@ -1,0 +1,18 @@
+.equipment-catalog .equipment-toolbar { justify-content: space-between; color: var(--muted); font-size: .85rem; }
+.equipment-item-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.equipment-values { min-width: 0; }
+.equipment-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem 1rem; margin: 0; }
+.equipment-stats > div { min-width: 0; }
+.equipment-stats dt { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.equipment-stats dd { margin: .15rem 0 0; font-size: 1.15rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.equipment-effects { margin-top: 1.3rem; }
+.equipment-effects ul { list-style: none; margin: 0; padding: 0; }
+.equipment-effects li + li { margin-top: 1rem; }
+.equipment-effects p { margin: .2rem 0 0; max-width: 68ch; font-size: .95rem; overflow-wrap: anywhere; }
+.equipment-effects .equipment-effect-note { color: var(--muted); font-size: .85rem; }
+@media (max-width: 760px) {
+  .equipment-item-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .equipment-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

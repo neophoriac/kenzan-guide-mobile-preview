@@ -1,0 +1,3026 @@
+{
+  "schemaVersion": 1,
+  "sources": {
+    "itemTable": {
+      "file": "bin/pausepar/pause.par::item.bin",
+      "sha256": "83aec44a4815b3917a8ac10354180bda889d8eb2b868234a6ce7cbe656eaac27"
+    },
+    "icons": {
+      "file": "bin/pausepar/pause.par",
+      "mapping": "item.bin column 23 maps each item ID to its native DDS texture."
+    },
+    "identity": "item.bin column 0 is the native item key. Armor/accessories do not use the weapon-model mapping in column 24."
+  },
+  "scope": "Every native item.bin BODY and ACCESSORY record. This category coverage does not itself establish acquisition routes or normal obtainability.",
+  "statDefinitions": [
+    {
+      "id": "impact",
+      "label": "Impact defense",
+      "nativeColumn": 27,
+      "nativeHeader": "衝撃",
+      "default": 0,
+      "unit": "points"
+    },
+    {
+      "id": "blade",
+      "label": "Blade defense",
+      "nativeColumn": 28,
+      "nativeHeader": "刃物",
+      "default": 0,
+      "unit": "points"
+    },
+    {
+      "id": "bullet",
+      "label": "Bullet defense",
+      "nativeColumn": 29,
+      "nativeHeader": "銃弾",
+      "default": 0,
+      "unit": "points"
+    },
+    {
+      "id": "fire",
+      "label": "Fire defense",
+      "nativeColumn": 30,
+      "nativeHeader": "火炎",
+      "default": 0,
+      "unit": "points"
+    }
+  ],
+  "statQualification": "These are each item's four native base defense scores, not percentages or final damage reduction. Negative values are retained.",
+  "rawSetQualification": "Set equipment references and set-stat columns are raw source fields. They are not applied to base stats and do not by themselves verify a working combination or bonus.",
+  "counts": {
+    "armor": 20,
+    "accessories": 33,
+    "total": 53,
+    "uniqueTextures": 53,
+    "newImages": 53,
+    "reusedImages": 0
+  },
+  "items": [
+    {
+      "itemId": 212,
+      "nativeId": "deer_netsuke",
+      "name": "Deer Antler Netsuke",
+      "kind": "accessory",
+      "description": "A gift from Osaki's boyfriend, Kisuke.\nIt's a netsuke made from deer antler.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_deer_netsuke",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": []
+      },
+      "image": {
+        "src": "assets/equipment-reference/deer_netsuke.webp",
+        "texture": "2d_yk_deer_netsuke.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "89eba7e65f3d72671e64011952fffa9ee0df8d011d7ef73c859aa8ed4830a563",
+        "rgbaSha256": "d1449ec1c269a3deb568ec3daee482ac815f77ed7ffc57e30bc75f5c32a831e1",
+        "webpSha256": "23ef2baca8eeaa45aaa3477ebc7f1c32e6c7c00674b32ec09bf3b2494700ced4"
+      }
+    },
+    {
+      "itemId": 246,
+      "nativeId": "y_dragon_inrou",
+      "name": "Rising Dragon Inro",
+      "kind": "accessory",
+      "description": "This inro features a beautiful engraving of a dragon soaring upwards.\nIt makes you more stylish among the ladies, and it's also slightly protective.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 1,
+        "blade": 1,
+        "bullet": 1,
+        "fire": 1
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yky_dragon_inrou",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/y_dragon_inrou.webp",
+        "texture": "2d_yky_dragon_inrou.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "8d34d10816ae9e9aba83458221b7e59f74befc7e0ea3fcb05e3a5300adddc527",
+        "rgbaSha256": "88e59018778cf8b3cff5a948086284f51b3194fed1776450089851497fff912b",
+        "webpSha256": "23d496a2e33601cf5d38309e9451d7fc064149fabf0d32d5c71cc0fe0890223b"
+      }
+    },
+    {
+      "itemId": 249,
+      "nativeId": "y_nanban_nioi",
+      "name": "Foreign Cologne Sachet",
+      "kind": "accessory",
+      "description": "A scented sachet for men imported from a foreign country.\nWearing this may make you more popular with the ladies.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_y_nanban_nioi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/y_nanban_nioi.webp",
+        "texture": "2d_yk_y_nanban_nioi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "7c46d0f3ef3e9d6b34fecd1c42b3ad491ce7ead46384d4e4dca1778f35a5b188",
+        "rgbaSha256": "bbbeaa2d226f14de606b3521606b55884a42574fd07d88adc8328c1f23e852dd",
+        "webpSha256": "5bae6fde5edad51350f345042d0e63730e82147b83e424ae94f4e8ed7b7b8d94"
+      }
+    },
+    {
+      "itemId": 250,
+      "nativeId": "y_kyo_nioi",
+      "name": "Kyoto Perfume Sachet",
+      "kind": "accessory",
+      "description": "A scented sachet made in Kyoto, exuding an elegant fragrance with a calming effect.\nIt's very popular among women on the street.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_y_kyo_nioi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/y_kyo_nioi.webp",
+        "texture": "2d_yk_y_kyo_nioi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "9bb39e45421bdb0aa36762e70259c15658b3ca296b1b2c99cd135d161efce770",
+        "rgbaSha256": "f7218331ead8a81c4fce4c43fdeaadef9d5b43b04f4019e2b599c24ca78a93f7",
+        "webpSha256": "1743ed9880e8a5ef5f67e7782a06886f3efc39b9efee104f18aa96962c1871e3"
+      }
+    },
+    {
+      "itemId": 251,
+      "nativeId": "y_edo_nioi",
+      "name": "Edo Perfume Sachet",
+      "kind": "accessory",
+      "description": "A scented sachet made in Edo.\nIt exudes a sweet fragrance reminiscent of love and springtime, even in autumn.\nIt's not popular amongst the women of Kyo.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_y_edo_nioi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/y_edo_nioi.webp",
+        "texture": "2d_yk_y_edo_nioi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "8edb73fb5c663fdaf4dcbe58bc43447bf0ac354a4162df443503ce923474bc4c",
+        "rgbaSha256": "2cb1020d5a014c0c4a32bca0f5a2ffd4761d6881d6526c0f41a3cd16847fd467",
+        "webpSha256": "3a1ea23779f1116c29fd5b38d63c50014f3451389decf63b7bbd0aeb18482ca1"
+      }
+    },
+    {
+      "itemId": 265,
+      "nativeId": "Sarashi",
+      "name": "Binding",
+      "kind": "armor",
+      "description": "A cloth binding that protects the stomach.\nLight attacks won't hurt you as much when you wear it.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 3,
+        "blade": 3,
+        "bullet": 3,
+        "fire": 3
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_Sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": 30,
+          "blade": 0,
+          "bullet": 20,
+          "fire": 50
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/sarashi.webp",
+        "texture": "2d_yk_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "4eb717bc964fe302761e6e538e78d18b0baaacb54f62bf84265439033d3d36be",
+        "rgbaSha256": "2e9f3c7ed53e55d9292c3845921567addc31a2226984936c35ee207e1a3730d0",
+        "webpSha256": "8cd2618267a3569d2f88dd50f980d499d531f239d711b1227a244d94ebf21544"
+      }
+    },
+    {
+      "itemId": 266,
+      "nativeId": "kenka_sarashi",
+      "name": "Fighter's Binding",
+      "kind": "armor",
+      "description": "A binding for fighters.\nIt's made from fairly durable fabric.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 5,
+        "bullet": 5,
+        "fire": 5
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_kenka_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kenka_sarashi.webp",
+        "texture": "2d_yk_kenka_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "2ef6dc36815d0249d3f802e4a391dba931be684b2bf7d8857a10bd7bc6c7db11",
+        "rgbaSha256": "eb354969d76576322773ff9f7f7c92e24d2146ee9b9395a76bc3b5234075abc6",
+        "webpSha256": "92769db3e17b10cb18c9e5c06535c123ad9ae6f6f05721661f2ba2dd80b90769"
+      }
+    },
+    {
+      "itemId": 267,
+      "nativeId": "otoko_sarashi",
+      "name": "Macho Binding",
+      "kind": "armor",
+      "description": "A manly binding.\nApparently gangsters wear it for when they get into fights, as it's quite strong.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 7,
+        "blade": 7,
+        "bullet": 7,
+        "fire": 7
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_otoko_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/otoko_sarashi.webp",
+        "texture": "2d_yk_otoko_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "0f3a915bad5cd4963600bbfe7bed23d2931732e217289b22ba66c5727b611706",
+        "rgbaSha256": "bc28fb47e39d60bcf58e08e94b3d4ae2060f0cf6e5a7ce339ccd6e8761ae48f3",
+        "webpSha256": "2207c2bbaf231f3fe06b893f53a03f80420d965faac461c0bced3f7c3aa83448"
+      }
+    },
+    {
+      "itemId": 268,
+      "nativeId": "oni_sarashi",
+      "name": "Oni Binding",
+      "kind": "armor",
+      "description": "A demonic binding containing sewn-in steel plates.\nIt's effectively real armor.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 10,
+        "blade": 10,
+        "bullet": 10,
+        "fire": 10
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_oni_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/oni_sarashi.webp",
+        "texture": "2d_yk_oni_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "660355358e5bee4703ddade29c1e4b37aa4e22ad4f1ab18326f830b79b505eb5",
+        "rgbaSha256": "6c7bda4b3e50bc23475420f9882d3693e2ea5d57eafb5e991e4d4f06a36afb37",
+        "webpSha256": "487b2624e3860e874dc25aea7f9bff8c2aea95d9cb65d16b29dc35406aba1054"
+      }
+    },
+    {
+      "itemId": 269,
+      "nativeId": "ryu_sarashi",
+      "name": "Dragon Binding",
+      "kind": "armor",
+      "description": "A binding adorned with a striking dragon design, boasting unrivaled durability.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 15,
+        "blade": 15,
+        "bullet": 15,
+        "fire": 15
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_ryu_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": "Accessory3",
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ryu_sarashi.webp",
+        "texture": "2d_yk_ryu_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "1689c64fa59a097149723a0682cf6d8883dea7b7a6e96b3c12863c35c2ba552b",
+        "rgbaSha256": "072e9ad605cff268d31dd87dc551721926336d5636ce11edd4aee230d512bac0",
+        "webpSha256": "01ffb5fd7b6398c53b5e755ec1073e572947848863c5e4d4d4f0451bde0e3b81"
+      }
+    },
+    {
+      "itemId": 270,
+      "nativeId": "chizome_sarashi",
+      "name": "Bloody Binding",
+      "kind": "armor",
+      "description": "A binding stained dark with blood.\nI don't know how it got this way, but it's a bad omen...",
+      "equipSlot": "body",
+      "stats": {
+        "impact": -30,
+        "blade": -30,
+        "bullet": -30,
+        "fire": -30
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_chizome_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/chizome_sarashi.webp",
+        "texture": "2d_yk_chizome_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "67c7ab6f63c1e5cba8ff91c54d1054629c2ff724e537ed113bb6fbb4e652d5a2",
+        "rgbaSha256": "5fedd3afdfe650e550ede4a887006958c24ef32d20885c8b58512985105082f3",
+        "webpSha256": "f8dcdf1efd4f2c2334fbe45c0abab809abf5ef228979fde28096f5eb43f0a956"
+      }
+    },
+    {
+      "itemId": 271,
+      "nativeId": "Hichifukujin_sarashi",
+      "name": "Lucky Binding",
+      "kind": "armor",
+      "description": "A binding that embodies the Seven Lucky Gods.\nIt offers no protection whatsoever, but it's said that wearing it brings\ngood fortune little by little with each step you take.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_Hichifukujin_sarashi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": "Accessory23",
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/hichifukujin_sarashi.webp",
+        "texture": "2d_yk_hichifukujin_sarashi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "b771ee8d5daaa5e0c4d2df4e6f135eb7967e5c89a82233cdb37a418526a6b927",
+        "rgbaSha256": "193e91a91d951cd0937d7ee646c57581539f73e17b60e887f22df83fb66ba8b4",
+        "webpSha256": "5c70f4d23a4c79cbd3ca6c662cda74a5b257c1e8390e4d50e63fb57a18ca73ec"
+      }
+    },
+    {
+      "itemId": 272,
+      "nativeId": "kenka_katabira",
+      "name": "Fighter's Kimono",
+      "kind": "armor",
+      "description": "A kimono designed for fighting.\nIt looks ordinary at first glance, but it actually has iron mail sewn in.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 10,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_kenka_katabira",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kenka_katabira.webp",
+        "texture": "2d_yk_kenka_katabira.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "519fad9571619907bd45bbb4c815dd2fbbe8baaed22950d873accb051a4aca07",
+        "rgbaSha256": "ef1400b6c402ea24cee1e76fa46ad2955f6ca8649da0deb192b001015c21c13c",
+        "webpSha256": "7dad67eb6c6e0425acde204109670182d84dc6bb8792f59d640dc61cc10105b6"
+      }
+    },
+    {
+      "itemId": 273,
+      "nativeId": "kusari_katabira",
+      "name": "Chain Mail",
+      "kind": "armor",
+      "description": "This chain mail armor is an essential for protecting oneself on the battlefield.\nIt's constructed to be light and comfortable to wear.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 15,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_kusari_katabira",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kusari_katabira.webp",
+        "texture": "2d_yk_kusari_katabira.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "d433b09edd7a74a42a7eac50d650ed1a0c619d6b615158e5cda1a34ec6df366b",
+        "rgbaSha256": "a354572f00d64f9cef9438192060a421f2c81073f040c0426aedb645c75cee50",
+        "webpSha256": "0196a7de42c861f92501cf1b7dcd2147edcc501246f608e20547a83b87ae20b7"
+      }
+    },
+    {
+      "itemId": 274,
+      "nativeId": "hagane_katabira",
+      "name": "Steel Mail",
+      "kind": "armor",
+      "description": "This reinforced chain mail was made by weaving steel threads into chain mail.\nIt's not clear how exactly they did it.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 25,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_hagane_katabira",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/hagane_katabira.webp",
+        "texture": "2d_yk_hagane_katabira.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "356b7a57d98cd6ce9e487027e787176488c0a341d434d613b62dedb56d903da5",
+        "rgbaSha256": "c9f36514badef3e60d8e56cdbcf5bc4200be7bcbf46d98c2d3fb594bd1392a75",
+        "webpSha256": "fc0d9c8304e27604f61074ff9f707df4442d3670b2b610f39dd4fd6b29479389"
+      }
+    },
+    {
+      "itemId": 275,
+      "nativeId": "ryu_katabira",
+      "name": "Dragon Mail",
+      "kind": "armor",
+      "description": "This incredible mail features a distinctive dragon motif.\nIt's armor of the utmost quality.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 30,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_ryu_katabira",
+        "accessoryEffectLabel": null,
+        "setEquipment1": "Accessory3",
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ryu_katabira.webp",
+        "texture": "2d_yk_ryu_katabira.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "c1bbbbb845f933d9fa2a91568fe1d60a0bae0c7e1378477613d888b95261943b",
+        "rgbaSha256": "78357c34dc1148c7f1d0c4f087c66ac78948d353a563b5ca67d70abc5076476f",
+        "webpSha256": "7a6d30787d50615d8b5e1781816ffe79cdbdaa954b31e719e87c848740867aac"
+      }
+    },
+    {
+      "itemId": 276,
+      "nativeId": "ki_dou_yoroi",
+      "name": "Wooden Armor",
+      "kind": "armor",
+      "description": "This is wooden body armor mainly used for training.\nIt's still strong enough to be useful in real combat.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 7,
+        "blade": 5,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_ki_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ki_yoroi.webp",
+        "texture": "2d_yk_ki_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "2e808cffe3ac53b218ae3a53decbd887460e8dc1d319612b9a947a93e0de0482",
+        "rgbaSha256": "9938f95ee34b9d966cf2ee56c933b04c838a574a4558028f90e076e71c1dc535",
+        "webpSha256": "f0f1c04e0e596d3a404677cbb7ec899a0b41e5049d157b57047b5d7d651fbb76"
+      }
+    },
+    {
+      "itemId": 277,
+      "nativeId": "tetu_dou_yoroi",
+      "name": "Iron Armor",
+      "kind": "armor",
+      "description": "This is iron body armor, the epitome of light battlefield armor.\nIt's highly durable, but if it were any heavier, long-distance travel would\nbecome impractical.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 10,
+        "blade": 5,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_tetu_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/tetu_yoroi.webp",
+        "texture": "2d_yk_tetu_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "aa74752ec220e6f1fc4ebc6bedeffd57c8f752920af0a74e666c49869947170c",
+        "rgbaSha256": "a8ee191abfa2038a08b76d43dadcfa81ea73f8f0864538a851ad82c99ada8760",
+        "webpSha256": "631cb1cfa5ad2cf3a214684a21762bd8e336f5d4f2f8c1ea3867f8c4b8bfb7cd"
+      }
+    },
+    {
+      "itemId": 278,
+      "nativeId": "hagane_dou_yoroi",
+      "name": "Steel Armor",
+      "kind": "armor",
+      "description": "This is steel body armor, a high-quality armor rarely seen on the battlefield.\nIt's both light and durable, making it a flawless piece of armor.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 15,
+        "blade": 10,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_hagane_dyoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/hagane_dyoroi.webp",
+        "texture": "2d_yk_hagane_dyoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "e67d22cdb2f98a2db34caaecd307472a9927e1de4944ae573a0cf4443a1d2ef5",
+        "rgbaSha256": "ac73712feb18fc2ac5e27e380b2c9ed27bc9a4c65585f86762e4cd17c6bfc81b",
+        "webpSha256": "095ff6f40862c7de5590e5cadd2b30493eb8be7f0c8d5778d267fd554f2279c3"
+      }
+    },
+    {
+      "itemId": 279,
+      "nativeId": "sinjyu_dou_yoroi",
+      "name": "Sacred Tree Armor",
+      "kind": "armor",
+      "description": "Body armor said to have been carved from the wood of a sacred tree\nplanted at a shrine.\nIt's miraculously strong armor.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 15,
+        "blade": 15,
+        "bullet": 25,
+        "fire": -10
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_sinjyu_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": "Accessory11",
+        "setEquipment2": "Accessory12",
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/sinjyu_yoroi.webp",
+        "texture": "2d_yk_sinjyu_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "297f0822090f66d8f674ebcd889bc7af9357fa877bc4c626beddd601a0596ce9",
+        "rgbaSha256": "0c08ee2206cffb99925568fd9d9712fc54b8002ede17afdbbe8e0e97fb62293d",
+        "webpSha256": "d08ca851b02c34ae7e6f3e0cea970e77d52bbc03b9447694fa4abf909bc6342a"
+      }
+    },
+    {
+      "itemId": 280,
+      "nativeId": "kodai_dou_yoroi",
+      "name": "Ancient Armor",
+      "kind": "armor",
+      "description": "An ancient piece of body armor.\nIt seems to have been made using techniques now lost to time, as it's\nincomprehensibly light yet strong.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 25,
+        "blade": 20,
+        "bullet": 0,
+        "fire": 1
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_kodai_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kodai_yoroi.webp",
+        "texture": "2d_yk_kodai_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "fc041ce29955587b01344667c229ae39bda445c94ac43d6db79e8a6356663c26",
+        "rgbaSha256": "d708057b8e23574c263d70447dc2652bcd2ce933ba44d65e1e7cf13b05d97522",
+        "webpSha256": "062e198932e9be1d83019ee1f15d5a4c6ad83b10cf9aff6154e1c51c9f443095"
+      }
+    },
+    {
+      "itemId": 281,
+      "nativeId": "ryu_dou_yoroi",
+      "name": "Dragon Armor",
+      "kind": "armor",
+      "description": "This body armor looks like it's decorated solely with an engraving of\nthe character for \"dragon.\"\nHowever, it seems to possess the highest possible durability.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 25,
+        "blade": 25,
+        "bullet": 20,
+        "fire": 25
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_ryu_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": "Accessory3",
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ryu_yoroi.webp",
+        "texture": "2d_yk_ryu_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "ae11beb6ed1516c5f0cd917240b381f61df05de6bff9872868765ae64a75291b",
+        "rgbaSha256": "e7e652eb817ad7047fbc9e223b81c1b45e3a335d8e8c7c817edfdd22b3bdeecd",
+        "webpSha256": "048082f1186bede70a46a21b4c1a4551047cf43255c7b083806bb3f55b3afd8a"
+      }
+    },
+    {
+      "itemId": 282,
+      "nativeId": "Kengou_yousei_katabira",
+      "name": "Swordsman Training Mail",
+      "kind": "armor",
+      "description": "This armor features all sorts of protrusions that get in the way of swinging a sword.\nWhat's the point of this...?",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_yousei_katabira",
+        "accessoryEffectLabel": "経験倍",
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/yousei_katabira.webp",
+        "texture": "2d_yk_yousei_katabira.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "0f76f76ba83a10e0945a8b26ae08462e2d52d4cbe4e824f9782d291f405c0ed7",
+        "rgbaSha256": "52a0547283bfb6fce321885c1f07fa0f69466294b44e45997ffa9cad46f13bdf",
+        "webpSha256": "a62f9b227c75f08a971e27a086a22cdc77f27bd171b766853f5cf5e9a84afc66"
+      }
+    },
+    {
+      "itemId": 283,
+      "nativeId": "muhou_no_hagoromo",
+      "name": "Seamless Hagoromo",
+      "kind": "armor",
+      "description": "A featherlike cloak devoid of seams or stitching.\nIt seems as though some unfathomable power is imbued within...",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 5,
+        "blade": 5,
+        "bullet": 5,
+        "fire": 5
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_muhou_hagoromo",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/muhou_hagoromo.webp",
+        "texture": "2d_yk_muhou_hagoromo.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "0d4d0a7908c000bc335f7656ad48909adc6f7b1290f8dbef8f65b7c1c29a9b06",
+        "rgbaSha256": "81fd140f9bbee6e7ad2988942eef0c97d8ce400a9a3aea0c3dca34db865a3987",
+        "webpSha256": "7367b3d7f9bb3b504fb0f0b2509b44f3ff866dbf612d95308749d942efa51302"
+      }
+    },
+    {
+      "itemId": 284,
+      "nativeId": "normal_yoroi",
+      "name": "Eastern Army Armor",
+      "kind": "armor",
+      "description": "Red body armor representing the Eastern Army.\nIt was provisioned to me by Marume.\nIt's not the highest quality, but it's still lightweight and durable.",
+      "equipSlot": "body",
+      "stats": {
+        "impact": 10,
+        "blade": 20,
+        "bullet": 0,
+        "fire": 3
+      },
+      "native": {
+        "categoryIndex": 5,
+        "equipmentSlotIndex": 2,
+        "iconStem": "2d_yk_normal_yoroi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/normal_yoroi.webp",
+        "texture": "2d_yk_normal_yoroi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "f02bbd08c6e5b2be117631053fb8d7c21c2c7d28aa6f6920c7b61baac01b5d04",
+        "rgbaSha256": "e8039fb3b41c23b995cd93f0f5e966acce69a78d670cb7caad0c6e55a39ab87d",
+        "webpSha256": "5e61aac1cd1b5691d89295d45d2cfbcbbbc87755ea48de27dfaa94cb4dd21280"
+      }
+    },
+    {
+      "itemId": 285,
+      "nativeId": "Omamori",
+      "name": "Amulet",
+      "kind": "accessory",
+      "description": "An ordinary, nondescript amulet.\nI don't even know what benefits it's supposed to provide.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 3,
+        "blade": 0,
+        "bullet": 3,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_Omamori",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/omamori.webp",
+        "texture": "2d_yk_omamori.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "b307de714d0700e1238d05d20625c69ac749603fb374d5f7d158ea8d358d1e20",
+        "rgbaSha256": "215af819630289fd11b922a0402b0da30046378f0c5144d7aff74e27169646d5",
+        "webpSha256": "459c77e0325b8bde0384ea3094cb5bcd676c59247991c39dbc43ebbba25279b7"
+      }
+    },
+    {
+      "itemId": 286,
+      "nativeId": "kisibosin_no_omamori",
+      "name": "Hariti's Amulet",
+      "kind": "accessory",
+      "description": "An amulet dedicated to Hariti.\nIt's said that blessings from Hariti ease conflicts.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_kisibosin_omamori",
+        "accessoryEffectLabel": "足速",
+        "setEquipment1": "Accessory4",
+        "setEquipment2": null,
+        "setStats": {
+          "impact": 5,
+          "blade": 50,
+          "bullet": 0,
+          "fire": 0
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kisibosin_omamori.webp",
+        "texture": "2d_yk_kisibosin_omamori.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "5ad4cb65b047e7fa5f3a5292a06bd65335fc4eced17eeb0aba548e23210694bc",
+        "rgbaSha256": "51053075e540eeba589d73b4f3cd3f3e462358057d4ed06873d8da8d57763276",
+        "webpSha256": "7bd218e0fa8e77a26526724501b148b04b4c425c173ea682ba9f8253fc679030"
+      }
+    },
+    {
+      "itemId": 287,
+      "nativeId": "yomigaeri_no_magatama",
+      "name": "Resurrection Magatama",
+      "kind": "accessory",
+      "description": "Legend has it that this jewel will save you from death, but only once.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_yomigaeri_magatama",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/yomigaeri_magatama.webp",
+        "texture": "2d_yk_yomigaeri_magatama.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "fcb1b2809d683400a4388beebc61c639fde314e23d4c902c30ac63b7911b4b95",
+        "rgbaSha256": "cd1b3dfb6a063a8a1b09b523f578078db535c87b79f62833f9822b91e8ba22e1",
+        "webpSha256": "69cca3c8531524287f6bdd9f38833d6e790582b18303660fc50978b1f592c571"
+      }
+    },
+    {
+      "itemId": 288,
+      "nativeId": "ryugan_no_jyuzu",
+      "name": "Dragon Eye Beads",
+      "kind": "accessory",
+      "description": "Large beads said to be made from dragons' eyes.\nIt's not clear how they function, but they seemingly allow you to\nroll out of danger more easily.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_ryugan_jyuzu",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ryugan_jyuzu.webp",
+        "texture": "2d_yk_ryugan_jyuzu.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "d9a34353e08be03d3763fbade1752e4db00ae5a2af53ed93042e715dc901b7cc",
+        "rgbaSha256": "eb8b4a1c6fe850c0fcf4846434413cba34806882934a2ef12116c85070abe2c3",
+        "webpSha256": "a763dac0235d9dc4b6fe67707c8ebfdbb244e94df2bcaf825a3b33346e76c931"
+      }
+    },
+    {
+      "itemId": 289,
+      "nativeId": "daiou_no_magatama",
+      "name": "Emperor Magatama",
+      "kind": "accessory",
+      "description": "A jewel from a great king.\nIt's said that if you wear it, you will die in battle.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 5
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_daiou_magatama",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/daiou_magatama.webp",
+        "texture": "2d_yk_daiou_magatama.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "6270a0d77795f98a468b700ff96868877cbcb67440d3c6c4d4ae8e78ef4c9a6f",
+        "rgbaSha256": "ea1836a52642939a7c9852ef227666b8b8dbb1584588ac700ba8f059d0f830ad",
+        "webpSha256": "393e5ff3f016be67806d546507dc3c6eaf3d9f9bfbd804584673522e168d0114"
+      }
+    },
+    {
+      "itemId": 290,
+      "nativeId": "zessei_bijyo_no_shunga",
+      "name": "Coveted Shunga",
+      "kind": "accessory",
+      "description": "A racy woodblock print depicting a beautiful woman.\nI think it has some strange power that attracts people...",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_zessei_shunga",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/zessei_shunga.webp",
+        "texture": "2d_yk_zessei_shunga.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "d1b77825a7220ba686dbc0ad322e690dab1ca88af2bf04f8d8e7da87ba24da56",
+        "rgbaSha256": "e02e4fa7d3a9570a1d3f7a95830b2cb3256d91e297f9bd557a82ac350375ec45",
+        "webpSha256": "004bfabf31a84beda2d25cc4bb8528076dc8939ac4ee787078cf6bc14917ef4b"
+      }
+    },
+    {
+      "itemId": 291,
+      "nativeId": "iyashi_no_jyuzu",
+      "name": "Healing Beads",
+      "kind": "accessory",
+      "description": "\"Stay tranquil and wait for your time to heal\"...\nThat's what the accompanying note says.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_iyashi_jyuzu",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/iyashi_jyuzu.webp",
+        "texture": "2d_yk_iyashi_jyuzu.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "8f9a207d9d14df2c629f0091f5c97cb9760a34d493f68d147c7bdac7d3badb74",
+        "rgbaSha256": "06e329d14bafb363e8c1c2d04646e350021ae9ebf5f27dae57d2cc0a201a8de4",
+        "webpSha256": "69d5017701b7bd3a6f35ced34a44714975000c42e730338eda135990d5ccee94"
+      }
+    },
+    {
+      "itemId": 292,
+      "nativeId": "ikari_no_gofu",
+      "name": "Anger Charm",
+      "kind": "accessory",
+      "description": "A talisman depicting a wrathful deity with an angry expression.\nI feel like I will gain more fighting spirit while wearing it...",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_ikari_gofu",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/ikari_gofu.webp",
+        "texture": "2d_yk_ikari_gofu.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "bd007240b808c9777e43ce6044b044d7e5853a08f7fd2407b94f521843f31772",
+        "rgbaSha256": "34109e106855bf5a913e2490b0ff4388240cb5c569bbfe059cf0c54d533f22da",
+        "webpSha256": "724fbf6a5659753a1431517309b80abf7c04ebfa20eb69cb7b6b4f43f0a541da"
+      }
+    },
+    {
+      "itemId": 293,
+      "nativeId": "kaiun_no_jyuzu",
+      "name": "Lucky Beads",
+      "kind": "accessory",
+      "description": "These beads have the power to ward off unexpected calamities.\nPerhaps they can also be used to avoid pointless battles.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 5
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_kaiun_jyuzu",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kaiun_jyuzu.webp",
+        "texture": "2d_yk_kaiun_jyuzu.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "662cbc7422c0911aa28033c41f88644e24be9d45a2670eca6f3329b3d39f8adf",
+        "rgbaSha256": "6f6c513722ed90e7b35660242fe49be20da79ab7296f1282b96ec6065e608df4",
+        "webpSha256": "3e7f58dd41f93b52248a35511e5144d9dba8fc6a3880109b84cacd084c7402f3"
+      }
+    },
+    {
+      "itemId": 294,
+      "nativeId": "tamashii_sui_no_jyuzu",
+      "name": "Soul-Stealing Beads",
+      "kind": "accessory",
+      "description": "\"The souls of defeated opponents are carved off and become my own\" is\ncarved in script into these beads.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 3,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_tamashii_sui_jyuzu",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/tamashii_sui_jyuzu.webp",
+        "texture": "2d_yk_tamashii_sui_jyuzu.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "eeebf032c3eaeeb8313ab8f743c0942069ee27bca0327944724edd274e96637c",
+        "rgbaSha256": "2bd956fdb7293067eacd7b5676787b6a4d818ec7d3051e257aa00239e1d4de1d",
+        "webpSha256": "ece9b58dac068f715926df7d2b74cfff130d5248529a5fd514f4cdb985410b4d"
+      }
+    },
+    {
+      "itemId": 295,
+      "nativeId": "mudabone_no_magatama",
+      "name": "Fruitless Magatama",
+      "kind": "accessory",
+      "description": "A jewel with an ominous aura.\nIt seems to have the power to prevent the accumulation of experience.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 3,
+        "bullet": 0,
+        "fire": 10
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_mudabone_magatama",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/mudabone_magatama.webp",
+        "texture": "2d_yk_mudabone_magatama.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "a8c5b396b906d9db8ee53b0f95e52abe5eb622724ac66e17a096ddccafef3233",
+        "rgbaSha256": "97822ed132339de43d998e1084d9fb649cf9e4e1de09ec68d6f08f0760901429",
+        "webpSha256": "9c44bec85e0be5c50c5b434a87eff4a7fa2c8b92ad5ac9eb21f18b3e98f60faf"
+      }
+    },
+    {
+      "itemId": 296,
+      "nativeId": "yasakajinja_no_ofuda",
+      "name": "Yasaka Shrine Talisman",
+      "kind": "accessory",
+      "description": "A charm sold at Yasaka Shrine.\nIt's said to grant physical protection.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 0,
+        "bullet": 3,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_yasakajinja_ofuda",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/yasakajinja_ofuda.webp",
+        "texture": "2d_yk_yasakajinja_ofuda.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "c3ca6feffa8bcdae96b10fb5fd828990f5095d81cb03dacba9747c13235438fb",
+        "rgbaSha256": "a806f94bb55b8a934f37c882f7df96a48dc1bc61ee967e731373e42d82a16022",
+        "webpSha256": "872d816faaa8508d1918ce8e788d9877181b96bdf9aea6c66e4868622ea915a1"
+      }
+    },
+    {
+      "itemId": 297,
+      "nativeId": "gioninari_no_ofuda",
+      "name": "Inari Shrine Talisman",
+      "kind": "accessory",
+      "description": "A charm from Gion Inari Shrine.\nIt's said to grant physical protection.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 3,
+        "fire": 10
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_gioninari_ofuda",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/gioninari_ofuda.webp",
+        "texture": "2d_yk_gioninari_ofuda.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "271c48ddf2345cb9cce4b2db85a4072d9164d4504e725c118c0beaf73e9ca0de",
+        "rgbaSha256": "f6e1ff608dc1a2b48c6256710d3131064474440736ac879adcec60ff0f703ccd",
+        "webpSha256": "831e6085ad2a06ac124a5ac3b4d8ce6592573abb8a5e78a03b3196708868e0c8"
+      }
+    },
+    {
+      "itemId": 298,
+      "nativeId": "shouki_no_onuno",
+      "name": "Smelly Cloth",
+      "kind": "accessory",
+      "description": "A piece of cloth that emanates a strange odor.\nWearing it will make your opponents reluctant to approach you.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_shouki_onuno",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/shouki_onuno.webp",
+        "texture": "2d_yk_shouki_onuno.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "4b671af08b845788c00f78a04071360d9c3a3313b93009ace18d777ad83f3aa1",
+        "rgbaSha256": "ee4bf69026409a84677e82145a87871ef1e90b6a9b811058bc8ad20201977923",
+        "webpSha256": "07abed9c087bafd1bf18733b433c8a171361b4f943ce31831e982deadb5768e1"
+      }
+    },
+    {
+      "itemId": 299,
+      "nativeId": "fudoumyouou_no_obi",
+      "name": "Acala's Belt",
+      "kind": "accessory",
+      "description": "A belt imbued with the power of the god Acala.\nIt's said that wearing it will enable you to easily throw heavy opponents.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 10
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_fudoumyouou_obi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/fudoumyouou_obi.webp",
+        "texture": "2d_yk_fudoumyouou_obi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "ea244d67da8a05a9365c4f4948bffe79025fa00aa412f737f1eff562bf17e2b6",
+        "rgbaSha256": "caad95319127216f3dc11ca913834faaa32ce0b6d374abd703fc07d3abbd3d82",
+        "webpSha256": "92031d90ad1d5ccb743c3a0eb5207e6ba6297bfc4dbecbb775f69feb3e607d63"
+      }
+    },
+    {
+      "itemId": 300,
+      "nativeId": "Bikenzan",
+      "name": "Ass Quills",
+      "kind": "accessory",
+      "description": "One of Gyotensai's inventions.\nYou'll get right back up when knocked down, at the cost of a little pain.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 0,
+        "bullet": 3,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_bikenzan",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/bikenzan.webp",
+        "texture": "2d_yk_bikenzan.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "b6110edfdbeab580528e3a69a69f5b0f1c0c0fbc12c5a678e0d5175157f6b629",
+        "rgbaSha256": "bac023604056c51019f2727946e96c98f07f09ab423f9e5b58bb71ef7b797651",
+        "webpSha256": "03534b1537e518ebf8963fee2f52d71ee433691685ef829eee51fe677b286a8d"
+      }
+    },
+    {
+      "itemId": 301,
+      "nativeId": "yoichi_no_ofuda",
+      "name": "Yoichi Talisman",
+      "kind": "accessory",
+      "description": "A talisman said to bring good luck from Nasu no Yoichi.\nOn the back it says, \"Blessed are lead bullets.\"",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 15,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_yoichi_ofuda",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/yoichi_ofuda.webp",
+        "texture": "2d_yk_yoichi_ofuda.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "a5d7908e868b02215ee0317d6f2b80c2bc77a6d8d39cec17c23fd36619884399",
+        "rgbaSha256": "92d179528b11336709e243723593becd0d6237de033f0669c1d8a54cd388f955",
+        "webpSha256": "ef19f8a1aae5eb4a9e7c4c2a0f542493284bb35fca9ecd29467059aba8533f13"
+      }
+    },
+    {
+      "itemId": 302,
+      "nativeId": "toragawa_no_obi",
+      "name": "Tigerskin Belt",
+      "kind": "accessory",
+      "description": "A very stylish and sturdy belt made from tigerskin.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 3,
+        "blade": 3,
+        "bullet": 3,
+        "fire": 3
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_toragawa_obi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/toragawa_obi.webp",
+        "texture": "2d_yk_toragawa_obi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "f31c1c1a83c1c49317287526ef01f97b6d13967af5a0907d24fc57126b2715a8",
+        "rgbaSha256": "d4a423cedaf9161b0cd306da20ea22dbc13b4a6e28113326d9658de63d142df6",
+        "webpSha256": "e13a80265a2e3f78e158a33ffad345599a8bfcf02668ace5444ac30c2d4ac04d"
+      }
+    },
+    {
+      "itemId": 303,
+      "nativeId": "daitengu_no_ougi",
+      "name": "Great Tengu Fan",
+      "kind": "accessory",
+      "description": "A large fan, similar to the magic fans used by Tengu.\n\"Self-Defense Fan\" is written on the back.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 3,
+        "blade": 3,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_daitengu_ougi",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/daitengu_ougi.webp",
+        "texture": "2d_yk_daitengu_ougi.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "32601b00087ee8819377e6504d61aeed5925b2bbc60ca3879425183491225031",
+        "rgbaSha256": "9abc41cda9a3a4643a41fe707b6b6e1fe8cf9b6e92167802d081c7d46f2c59e1",
+        "webpSha256": "b152a395c8d3c9051981f9658d2548e1fc3dd51d48aec497b5bb33651fa3aae0"
+      }
+    },
+    {
+      "itemId": 304,
+      "nativeId": "kaitou_no_netuke",
+      "name": "Thief's Netsuke",
+      "kind": "accessory",
+      "description": "A netsuke of a phantom thief, and seemingly a gadget used to steal.\nAn engraving on it reads, \"Grab them from behind.\"",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 3,
+        "fire": 3
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_kaitou_netuke",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kaitou_netuke.webp",
+        "texture": "2d_yk_kaitou_netuke.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "e4729e2c2d11e788e7a9fe44d6ff958946561475b50fe34ca22bacb43c25800a",
+        "rgbaSha256": "7dd8d662aba040744fcea01f71528fa0bd6b58a3ae6a69ca6a857de6f8976d9b",
+        "webpSha256": "7881abf9b093c30a149cadced5c05c1a890e4aac920cee80c93e49fa3cacf13e"
+      }
+    },
+    {
+      "itemId": 305,
+      "nativeId": "idaten_no_zouri",
+      "name": "Skanda Sandals",
+      "kind": "accessory",
+      "description": "These sandals apparently allow you to sprint like the swift deity, Skanda.\nHowever, it's impossible to run like that in a kimono.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 2,
+        "bullet": 0,
+        "fire": 10
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_idaten_zouri",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/idaten_zouri.webp",
+        "texture": "2d_yk_idaten_zouri.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "4d84efe55f3dce57e6d9c3c16bffc7a64a13f00245529dedf4f98f1769c571e0",
+        "rgbaSha256": "120a7b8440206064e8a31c239386b6f8545cf46ef71bfe755ced35fce2d18325",
+        "webpSha256": "b7576a355d37629c4840ade0b88876ab6589b1357f9a155a42fa8a4f8e6ff8d2"
+      }
+    },
+    {
+      "itemId": 306,
+      "nativeId": "kusari_jitate_no_habaki",
+      "name": "Chain Shinguards",
+      "kind": "accessory",
+      "description": "Chain mail shinguards made of iron.\nThey're effective at defending against leg sweep attacks.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 5,
+        "blade": 0,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_kusari_habaki",
+        "accessoryEffectLabel": "足遅",
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/kusari_habaki.webp",
+        "texture": "2d_yk_kusari_habaki.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "e4825dd26a70fd622cb0bc6b6bd778068f9f1a68889f611a813a7cf68c394c16",
+        "rgbaSha256": "9f68c573524ae847cf9dcf6b93fc0b1b25a4d70017adaa54f059432891746579",
+        "webpSha256": "90e297419a63e5a143a86fc0c5a7129e4d6e53c322fa05b029b1dd6b890f764a"
+      }
+    },
+    {
+      "itemId": 307,
+      "nativeId": "otonashi_no_zouri",
+      "name": "Silent Sandals",
+      "kind": "accessory",
+      "description": "These sandals silence your footsteps.\nWhat are they made of...?",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 3,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_otonashi_zouri",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/otonashi_zouri.webp",
+        "texture": "2d_yk_otonashi_zouri.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "7e9b7226eba2e126965fd2667e3b781713d82d09804850815020caed40a63b50",
+        "rgbaSha256": "a3d303ba5de8a44dae35e3a72c2b29e338890362252c47f74fe1a6b809739765",
+        "webpSha256": "644e1c58730e29a97b0db6a4bdc151a1c4e9010ca6cc0374c2d4d64c832229c2"
+      }
+    },
+    {
+      "itemId": 308,
+      "nativeId": "noisy_zouri",
+      "name": "Mew Sandals",
+      "kind": "accessory",
+      "description": "These sandals are supposedly Gyotensai's masterpiece.\nI don't know if they'll be useful, though.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_noisy_zouri",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/noisy_zouri.webp",
+        "texture": "2d_yk_noisy_zouri.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "ccdbbebdc5453c4a231c6da41b76c52c4053690e210b1b55768cefa1ee6b9206",
+        "rgbaSha256": "1856bc25f80dc58cbfd121b259999af2d754e33ebc4928d689e16673bac90825",
+        "webpSha256": "3d0da1e6a8378eec1860191b4cfafe52998760a96f7871afd7fc05f1d38ebaf5"
+      }
+    },
+    {
+      "itemId": 309,
+      "nativeId": "mubyousokusai_no_zouri",
+      "name": "Healthy Sandals",
+      "kind": "accessory",
+      "description": "These sandals seem to improve your health if you walk in battle while wearing them.\nIt's crucial to walk calmly and refrain from running or sprinting.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_mubyousokusai_zouri",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/mubyousokusai_zouri.webp",
+        "texture": "2d_yk_mubyousokusai_zouri.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "c4569f5e32361894b7d16e41696b7abf4f517ba4e38e743ce2cc715a4ea81bbe",
+        "rgbaSha256": "ec6804d10ed35395857bcb48cb7f2f634527045157fbb2f6a7cdef676a22d109",
+        "webpSha256": "28b4999159bc10ac867870203a00eebf49e36c1bbf6ced57777f848ed5b6552b"
+      }
+    },
+    {
+      "itemId": 310,
+      "nativeId": "heat_master",
+      "name": "True War God Amulet",
+      "kind": "accessory",
+      "description": "An amulet said to summon the war god.\nIt reads, \"Wear this to learn all special techniques.\"",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 5,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_heat_master",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/heat_master.webp",
+        "texture": "2d_yk_heat_master.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "d08e41a399c0558f462eea82da3c25c679167cc59c42c37f832b31cb3857a21a",
+        "rgbaSha256": "f3963ca4714eac7e2582f737c476138a36cfa1a5ec8bbcf4367246423f241a64",
+        "webpSha256": "6bee174681151120e2c7edfe6f4f3cf716e7c6042de09205aea6e5ba83fc4245"
+      }
+    },
+    {
+      "itemId": 311,
+      "nativeId": "hact_master",
+      "name": "War God Amulet",
+      "kind": "accessory",
+      "description": "An amulet said to channel the power of the war god.\nIt reads, \"Wear this, and your fighting spirit will be endless.\"",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 0,
+        "bullet": 10,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_hact_master",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/hact_master.webp",
+        "texture": "2d_yk_hact_master.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "b8e88f86ddb330fd1f0401965c9025521b738c43c42c65a127afa01e7838a1a1",
+        "rgbaSha256": "4afce5a8360f96bffddae7684d994eae1f87b3edad87cb0c3eee9c4944b08efc",
+        "webpSha256": "1673171d8cb864ee128eb2f0dd6f3dfa313d2cc28889bbb978e5aafc1f60051b"
+      }
+    },
+    {
+      "itemId": 312,
+      "nativeId": "uguisu_sandal",
+      "name": "Nightingale Sandals",
+      "kind": "accessory",
+      "description": "These sandals, inspired by the Japanese bush warbler, were given to me by Gyotensai...\nThey could either be amazing or ridiculous.",
+      "equipSlot": "accessory",
+      "stats": {
+        "impact": 0,
+        "blade": 5,
+        "bullet": 0,
+        "fire": 0
+      },
+      "native": {
+        "categoryIndex": 4,
+        "equipmentSlotIndex": 1,
+        "iconStem": "2d_yk_uguisu_sandal",
+        "accessoryEffectLabel": null,
+        "setEquipment1": null,
+        "setEquipment2": null,
+        "setStats": {
+          "impact": null,
+          "blade": null,
+          "bullet": null,
+          "fire": null
+        },
+        "statColumnsPresent": [
+          27,
+          28,
+          29,
+          30
+        ]
+      },
+      "image": {
+        "src": "assets/equipment-reference/uguisu_sandal.webp",
+        "texture": "2d_yk_uguisu_sandal.dds",
+        "width": 128,
+        "height": 128,
+        "ddsSha256": "b327b7b74021afda63eb7ab786b42fce1c663b17d3d193da5f9dd8b6b1a1fea3",
+        "rgbaSha256": "4d622abaf84859ccf285ea3fe5dc995bb7804c89cab302a860c1098595c02f42",
+        "webpSha256": "84cb7168639612c2c80dd8f23e51c646c58657ec2dba101309a28bce9cde4237"
+      }
+    }
+  ],
+  "artworks": [
+    {
+      "src": "assets/equipment-reference/bikenzan.webp",
+      "texture": "2d_yk_bikenzan.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "b6110edfdbeab580528e3a69a69f5b0f1c0c0fbc12c5a678e0d5175157f6b629",
+      "rgbaSha256": "bac023604056c51019f2727946e96c98f07f09ab423f9e5b58bb71ef7b797651",
+      "webpSha256": "03534b1537e518ebf8963fee2f52d71ee433691685ef829eee51fe677b286a8d",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        300
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/chizome_sarashi.webp",
+      "texture": "2d_yk_chizome_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "67c7ab6f63c1e5cba8ff91c54d1054629c2ff724e537ed113bb6fbb4e652d5a2",
+      "rgbaSha256": "5fedd3afdfe650e550ede4a887006958c24ef32d20885c8b58512985105082f3",
+      "webpSha256": "f8dcdf1efd4f2c2334fbe45c0abab809abf5ef228979fde28096f5eb43f0a956",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        270
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/daiou_magatama.webp",
+      "texture": "2d_yk_daiou_magatama.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "6270a0d77795f98a468b700ff96868877cbcb67440d3c6c4d4ae8e78ef4c9a6f",
+      "rgbaSha256": "ea1836a52642939a7c9852ef227666b8b8dbb1584588ac700ba8f059d0f830ad",
+      "webpSha256": "393e5ff3f016be67806d546507dc3c6eaf3d9f9bfbd804584673522e168d0114",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        289
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/daitengu_ougi.webp",
+      "texture": "2d_yk_daitengu_ougi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "32601b00087ee8819377e6504d61aeed5925b2bbc60ca3879425183491225031",
+      "rgbaSha256": "9abc41cda9a3a4643a41fe707b6b6e1fe8cf9b6e92167802d081c7d46f2c59e1",
+      "webpSha256": "b152a395c8d3c9051981f9658d2548e1fc3dd51d48aec497b5bb33651fa3aae0",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        303
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/deer_netsuke.webp",
+      "texture": "2d_yk_deer_netsuke.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "89eba7e65f3d72671e64011952fffa9ee0df8d011d7ef73c859aa8ed4830a563",
+      "rgbaSha256": "d1449ec1c269a3deb568ec3daee482ac815f77ed7ffc57e30bc75f5c32a831e1",
+      "webpSha256": "23ef2baca8eeaa45aaa3477ebc7f1c32e6c7c00674b32ec09bf3b2494700ced4",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        212
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/fudoumyouou_obi.webp",
+      "texture": "2d_yk_fudoumyouou_obi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "ea244d67da8a05a9365c4f4948bffe79025fa00aa412f737f1eff562bf17e2b6",
+      "rgbaSha256": "caad95319127216f3dc11ca913834faaa32ce0b6d374abd703fc07d3abbd3d82",
+      "webpSha256": "92031d90ad1d5ccb743c3a0eb5207e6ba6297bfc4dbecbb775f69feb3e607d63",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        299
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/gioninari_ofuda.webp",
+      "texture": "2d_yk_gioninari_ofuda.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "271c48ddf2345cb9cce4b2db85a4072d9164d4504e725c118c0beaf73e9ca0de",
+      "rgbaSha256": "f6e1ff608dc1a2b48c6256710d3131064474440736ac879adcec60ff0f703ccd",
+      "webpSha256": "831e6085ad2a06ac124a5ac3b4d8ce6592573abb8a5e78a03b3196708868e0c8",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        297
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/hact_master.webp",
+      "texture": "2d_yk_hact_master.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "b8e88f86ddb330fd1f0401965c9025521b738c43c42c65a127afa01e7838a1a1",
+      "rgbaSha256": "4afce5a8360f96bffddae7684d994eae1f87b3edad87cb0c3eee9c4944b08efc",
+      "webpSha256": "1673171d8cb864ee128eb2f0dd6f3dfa313d2cc28889bbb978e5aafc1f60051b",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        311
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/hagane_dyoroi.webp",
+      "texture": "2d_yk_hagane_dyoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "e67d22cdb2f98a2db34caaecd307472a9927e1de4944ae573a0cf4443a1d2ef5",
+      "rgbaSha256": "ac73712feb18fc2ac5e27e380b2c9ed27bc9a4c65585f86762e4cd17c6bfc81b",
+      "webpSha256": "095ff6f40862c7de5590e5cadd2b30493eb8be7f0c8d5778d267fd554f2279c3",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        278
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/hagane_katabira.webp",
+      "texture": "2d_yk_hagane_katabira.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "356b7a57d98cd6ce9e487027e787176488c0a341d434d613b62dedb56d903da5",
+      "rgbaSha256": "c9f36514badef3e60d8e56cdbcf5bc4200be7bcbf46d98c2d3fb594bd1392a75",
+      "webpSha256": "fc0d9c8304e27604f61074ff9f707df4442d3670b2b610f39dd4fd6b29479389",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        274
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/heat_master.webp",
+      "texture": "2d_yk_heat_master.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "d08e41a399c0558f462eea82da3c25c679167cc59c42c37f832b31cb3857a21a",
+      "rgbaSha256": "f3963ca4714eac7e2582f737c476138a36cfa1a5ec8bbcf4367246423f241a64",
+      "webpSha256": "6bee174681151120e2c7edfe6f4f3cf716e7c6042de09205aea6e5ba83fc4245",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        310
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/hichifukujin_sarashi.webp",
+      "texture": "2d_yk_hichifukujin_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "b771ee8d5daaa5e0c4d2df4e6f135eb7967e5c89a82233cdb37a418526a6b927",
+      "rgbaSha256": "193e91a91d951cd0937d7ee646c57581539f73e17b60e887f22df83fb66ba8b4",
+      "webpSha256": "5c70f4d23a4c79cbd3ca6c662cda74a5b257c1e8390e4d50e63fb57a18ca73ec",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        271
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/idaten_zouri.webp",
+      "texture": "2d_yk_idaten_zouri.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "4d84efe55f3dce57e6d9c3c16bffc7a64a13f00245529dedf4f98f1769c571e0",
+      "rgbaSha256": "120a7b8440206064e8a31c239386b6f8545cf46ef71bfe755ced35fce2d18325",
+      "webpSha256": "b7576a355d37629c4840ade0b88876ab6589b1357f9a155a42fa8a4f8e6ff8d2",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        305
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ikari_gofu.webp",
+      "texture": "2d_yk_ikari_gofu.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "bd007240b808c9777e43ce6044b044d7e5853a08f7fd2407b94f521843f31772",
+      "rgbaSha256": "34109e106855bf5a913e2490b0ff4388240cb5c569bbfe059cf0c54d533f22da",
+      "webpSha256": "724fbf6a5659753a1431517309b80abf7c04ebfa20eb69cb7b6b4f43f0a541da",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        292
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/iyashi_jyuzu.webp",
+      "texture": "2d_yk_iyashi_jyuzu.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "8f9a207d9d14df2c629f0091f5c97cb9760a34d493f68d147c7bdac7d3badb74",
+      "rgbaSha256": "06e329d14bafb363e8c1c2d04646e350021ae9ebf5f27dae57d2cc0a201a8de4",
+      "webpSha256": "69d5017701b7bd3a6f35ced34a44714975000c42e730338eda135990d5ccee94",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        291
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kaitou_netuke.webp",
+      "texture": "2d_yk_kaitou_netuke.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "e4729e2c2d11e788e7a9fe44d6ff958946561475b50fe34ca22bacb43c25800a",
+      "rgbaSha256": "7dd8d662aba040744fcea01f71528fa0bd6b58a3ae6a69ca6a857de6f8976d9b",
+      "webpSha256": "7881abf9b093c30a149cadced5c05c1a890e4aac920cee80c93e49fa3cacf13e",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        304
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kaiun_jyuzu.webp",
+      "texture": "2d_yk_kaiun_jyuzu.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "662cbc7422c0911aa28033c41f88644e24be9d45a2670eca6f3329b3d39f8adf",
+      "rgbaSha256": "6f6c513722ed90e7b35660242fe49be20da79ab7296f1282b96ec6065e608df4",
+      "webpSha256": "3e7f58dd41f93b52248a35511e5144d9dba8fc6a3880109b84cacd084c7402f3",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        293
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kenka_katabira.webp",
+      "texture": "2d_yk_kenka_katabira.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "519fad9571619907bd45bbb4c815dd2fbbe8baaed22950d873accb051a4aca07",
+      "rgbaSha256": "ef1400b6c402ea24cee1e76fa46ad2955f6ca8649da0deb192b001015c21c13c",
+      "webpSha256": "7dad67eb6c6e0425acde204109670182d84dc6bb8792f59d640dc61cc10105b6",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        272
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kenka_sarashi.webp",
+      "texture": "2d_yk_kenka_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "2ef6dc36815d0249d3f802e4a391dba931be684b2bf7d8857a10bd7bc6c7db11",
+      "rgbaSha256": "eb354969d76576322773ff9f7f7c92e24d2146ee9b9395a76bc3b5234075abc6",
+      "webpSha256": "92769db3e17b10cb18c9e5c06535c123ad9ae6f6f05721661f2ba2dd80b90769",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        266
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ki_yoroi.webp",
+      "texture": "2d_yk_ki_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "2e808cffe3ac53b218ae3a53decbd887460e8dc1d319612b9a947a93e0de0482",
+      "rgbaSha256": "9938f95ee34b9d966cf2ee56c933b04c838a574a4558028f90e076e71c1dc535",
+      "webpSha256": "f0f1c04e0e596d3a404677cbb7ec899a0b41e5049d157b57047b5d7d651fbb76",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        276
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kisibosin_omamori.webp",
+      "texture": "2d_yk_kisibosin_omamori.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "5ad4cb65b047e7fa5f3a5292a06bd65335fc4eced17eeb0aba548e23210694bc",
+      "rgbaSha256": "51053075e540eeba589d73b4f3cd3f3e462358057d4ed06873d8da8d57763276",
+      "webpSha256": "7bd218e0fa8e77a26526724501b148b04b4c425c173ea682ba9f8253fc679030",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        286
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kodai_yoroi.webp",
+      "texture": "2d_yk_kodai_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "fc041ce29955587b01344667c229ae39bda445c94ac43d6db79e8a6356663c26",
+      "rgbaSha256": "d708057b8e23574c263d70447dc2652bcd2ce933ba44d65e1e7cf13b05d97522",
+      "webpSha256": "062e198932e9be1d83019ee1f15d5a4c6ad83b10cf9aff6154e1c51c9f443095",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        280
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kusari_habaki.webp",
+      "texture": "2d_yk_kusari_habaki.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "e4825dd26a70fd622cb0bc6b6bd778068f9f1a68889f611a813a7cf68c394c16",
+      "rgbaSha256": "9f68c573524ae847cf9dcf6b93fc0b1b25a4d70017adaa54f059432891746579",
+      "webpSha256": "90e297419a63e5a143a86fc0c5a7129e4d6e53c322fa05b029b1dd6b890f764a",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        306
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/kusari_katabira.webp",
+      "texture": "2d_yk_kusari_katabira.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "d433b09edd7a74a42a7eac50d650ed1a0c619d6b615158e5cda1a34ec6df366b",
+      "rgbaSha256": "a354572f00d64f9cef9438192060a421f2c81073f040c0426aedb645c75cee50",
+      "webpSha256": "0196a7de42c861f92501cf1b7dcd2147edcc501246f608e20547a83b87ae20b7",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        273
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/mubyousokusai_zouri.webp",
+      "texture": "2d_yk_mubyousokusai_zouri.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "c4569f5e32361894b7d16e41696b7abf4f517ba4e38e743ce2cc715a4ea81bbe",
+      "rgbaSha256": "ec6804d10ed35395857bcb48cb7f2f634527045157fbb2f6a7cdef676a22d109",
+      "webpSha256": "28b4999159bc10ac867870203a00eebf49e36c1bbf6ced57777f848ed5b6552b",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        309
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/mudabone_magatama.webp",
+      "texture": "2d_yk_mudabone_magatama.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "a8c5b396b906d9db8ee53b0f95e52abe5eb622724ac66e17a096ddccafef3233",
+      "rgbaSha256": "97822ed132339de43d998e1084d9fb649cf9e4e1de09ec68d6f08f0760901429",
+      "webpSha256": "9c44bec85e0be5c50c5b434a87eff4a7fa2c8b92ad5ac9eb21f18b3e98f60faf",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        295
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/muhou_hagoromo.webp",
+      "texture": "2d_yk_muhou_hagoromo.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "0d4d0a7908c000bc335f7656ad48909adc6f7b1290f8dbef8f65b7c1c29a9b06",
+      "rgbaSha256": "81fd140f9bbee6e7ad2988942eef0c97d8ce400a9a3aea0c3dca34db865a3987",
+      "webpSha256": "7367b3d7f9bb3b504fb0f0b2509b44f3ff866dbf612d95308749d942efa51302",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        283
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/noisy_zouri.webp",
+      "texture": "2d_yk_noisy_zouri.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "ccdbbebdc5453c4a231c6da41b76c52c4053690e210b1b55768cefa1ee6b9206",
+      "rgbaSha256": "1856bc25f80dc58cbfd121b259999af2d754e33ebc4928d689e16673bac90825",
+      "webpSha256": "3d0da1e6a8378eec1860191b4cfafe52998760a96f7871afd7fc05f1d38ebaf5",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        308
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/normal_yoroi.webp",
+      "texture": "2d_yk_normal_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "f02bbd08c6e5b2be117631053fb8d7c21c2c7d28aa6f6920c7b61baac01b5d04",
+      "rgbaSha256": "e8039fb3b41c23b995cd93f0f5e966acce69a78d670cb7caad0c6e55a39ab87d",
+      "webpSha256": "5e61aac1cd1b5691d89295d45d2cfbcbbbc87755ea48de27dfaa94cb4dd21280",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        284
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/omamori.webp",
+      "texture": "2d_yk_omamori.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "b307de714d0700e1238d05d20625c69ac749603fb374d5f7d158ea8d358d1e20",
+      "rgbaSha256": "215af819630289fd11b922a0402b0da30046378f0c5144d7aff74e27169646d5",
+      "webpSha256": "459c77e0325b8bde0384ea3094cb5bcd676c59247991c39dbc43ebbba25279b7",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        285
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/oni_sarashi.webp",
+      "texture": "2d_yk_oni_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "660355358e5bee4703ddade29c1e4b37aa4e22ad4f1ab18326f830b79b505eb5",
+      "rgbaSha256": "6c7bda4b3e50bc23475420f9882d3693e2ea5d57eafb5e991e4d4f06a36afb37",
+      "webpSha256": "487b2624e3860e874dc25aea7f9bff8c2aea95d9cb65d16b29dc35406aba1054",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        268
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/otoko_sarashi.webp",
+      "texture": "2d_yk_otoko_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "0f3a915bad5cd4963600bbfe7bed23d2931732e217289b22ba66c5727b611706",
+      "rgbaSha256": "bc28fb47e39d60bcf58e08e94b3d4ae2060f0cf6e5a7ce339ccd6e8761ae48f3",
+      "webpSha256": "2207c2bbaf231f3fe06b893f53a03f80420d965faac461c0bced3f7c3aa83448",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        267
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/otonashi_zouri.webp",
+      "texture": "2d_yk_otonashi_zouri.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "7e9b7226eba2e126965fd2667e3b781713d82d09804850815020caed40a63b50",
+      "rgbaSha256": "a3d303ba5de8a44dae35e3a72c2b29e338890362252c47f74fe1a6b809739765",
+      "webpSha256": "644e1c58730e29a97b0db6a4bdc151a1c4e9010ca6cc0374c2d4d64c832229c2",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        307
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ryu_katabira.webp",
+      "texture": "2d_yk_ryu_katabira.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "c1bbbbb845f933d9fa2a91568fe1d60a0bae0c7e1378477613d888b95261943b",
+      "rgbaSha256": "78357c34dc1148c7f1d0c4f087c66ac78948d353a563b5ca67d70abc5076476f",
+      "webpSha256": "7a6d30787d50615d8b5e1781816ffe79cdbdaa954b31e719e87c848740867aac",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        275
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ryu_sarashi.webp",
+      "texture": "2d_yk_ryu_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "1689c64fa59a097149723a0682cf6d8883dea7b7a6e96b3c12863c35c2ba552b",
+      "rgbaSha256": "072e9ad605cff268d31dd87dc551721926336d5636ce11edd4aee230d512bac0",
+      "webpSha256": "01ffb5fd7b6398c53b5e755ec1073e572947848863c5e4d4d4f0451bde0e3b81",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        269
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ryu_yoroi.webp",
+      "texture": "2d_yk_ryu_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "ae11beb6ed1516c5f0cd917240b381f61df05de6bff9872868765ae64a75291b",
+      "rgbaSha256": "e7e652eb817ad7047fbc9e223b81c1b45e3a335d8e8c7c817edfdd22b3bdeecd",
+      "webpSha256": "048082f1186bede70a46a21b4c1a4551047cf43255c7b083806bb3f55b3afd8a",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        281
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/ryugan_jyuzu.webp",
+      "texture": "2d_yk_ryugan_jyuzu.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "d9a34353e08be03d3763fbade1752e4db00ae5a2af53ed93042e715dc901b7cc",
+      "rgbaSha256": "eb8b4a1c6fe850c0fcf4846434413cba34806882934a2ef12116c85070abe2c3",
+      "webpSha256": "a763dac0235d9dc4b6fe67707c8ebfdbb244e94df2bcaf825a3b33346e76c931",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        288
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/sarashi.webp",
+      "texture": "2d_yk_sarashi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "4eb717bc964fe302761e6e538e78d18b0baaacb54f62bf84265439033d3d36be",
+      "rgbaSha256": "2e9f3c7ed53e55d9292c3845921567addc31a2226984936c35ee207e1a3730d0",
+      "webpSha256": "8cd2618267a3569d2f88dd50f980d499d531f239d711b1227a244d94ebf21544",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        265
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/shouki_onuno.webp",
+      "texture": "2d_yk_shouki_onuno.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "4b671af08b845788c00f78a04071360d9c3a3313b93009ace18d777ad83f3aa1",
+      "rgbaSha256": "ee4bf69026409a84677e82145a87871ef1e90b6a9b811058bc8ad20201977923",
+      "webpSha256": "07abed9c087bafd1bf18733b433c8a171361b4f943ce31831e982deadb5768e1",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        298
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/sinjyu_yoroi.webp",
+      "texture": "2d_yk_sinjyu_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "297f0822090f66d8f674ebcd889bc7af9357fa877bc4c626beddd601a0596ce9",
+      "rgbaSha256": "0c08ee2206cffb99925568fd9d9712fc54b8002ede17afdbbe8e0e97fb62293d",
+      "webpSha256": "d08ca851b02c34ae7e6f3e0cea970e77d52bbc03b9447694fa4abf909bc6342a",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        279
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/tamashii_sui_jyuzu.webp",
+      "texture": "2d_yk_tamashii_sui_jyuzu.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "eeebf032c3eaeeb8313ab8f743c0942069ee27bca0327944724edd274e96637c",
+      "rgbaSha256": "2bd956fdb7293067eacd7b5676787b6a4d818ec7d3051e257aa00239e1d4de1d",
+      "webpSha256": "ece9b58dac068f715926df7d2b74cfff130d5248529a5fd514f4cdb985410b4d",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        294
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/tetu_yoroi.webp",
+      "texture": "2d_yk_tetu_yoroi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "aa74752ec220e6f1fc4ebc6bedeffd57c8f752920af0a74e666c49869947170c",
+      "rgbaSha256": "a8ee191abfa2038a08b76d43dadcfa81ea73f8f0864538a851ad82c99ada8760",
+      "webpSha256": "631cb1cfa5ad2cf3a214684a21762bd8e336f5d4f2f8c1ea3867f8c4b8bfb7cd",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        277
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/toragawa_obi.webp",
+      "texture": "2d_yk_toragawa_obi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "f31c1c1a83c1c49317287526ef01f97b6d13967af5a0907d24fc57126b2715a8",
+      "rgbaSha256": "d4a423cedaf9161b0cd306da20ea22dbc13b4a6e28113326d9658de63d142df6",
+      "webpSha256": "e13a80265a2e3f78e158a33ffad345599a8bfcf02668ace5444ac30c2d4ac04d",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        302
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/uguisu_sandal.webp",
+      "texture": "2d_yk_uguisu_sandal.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "b327b7b74021afda63eb7ab786b42fce1c663b17d3d193da5f9dd8b6b1a1fea3",
+      "rgbaSha256": "4d622abaf84859ccf285ea3fe5dc995bb7804c89cab302a860c1098595c02f42",
+      "webpSha256": "84cb7168639612c2c80dd8f23e51c646c58657ec2dba101309a28bce9cde4237",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        312
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/y_edo_nioi.webp",
+      "texture": "2d_yk_y_edo_nioi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "8edb73fb5c663fdaf4dcbe58bc43447bf0ac354a4162df443503ce923474bc4c",
+      "rgbaSha256": "2cb1020d5a014c0c4a32bca0f5a2ffd4761d6881d6526c0f41a3cd16847fd467",
+      "webpSha256": "3a1ea23779f1116c29fd5b38d63c50014f3451389decf63b7bbd0aeb18482ca1",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        251
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/y_kyo_nioi.webp",
+      "texture": "2d_yk_y_kyo_nioi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "9bb39e45421bdb0aa36762e70259c15658b3ca296b1b2c99cd135d161efce770",
+      "rgbaSha256": "f7218331ead8a81c4fce4c43fdeaadef9d5b43b04f4019e2b599c24ca78a93f7",
+      "webpSha256": "1743ed9880e8a5ef5f67e7782a06886f3efc39b9efee104f18aa96962c1871e3",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        250
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/y_nanban_nioi.webp",
+      "texture": "2d_yk_y_nanban_nioi.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "7c46d0f3ef3e9d6b34fecd1c42b3ad491ce7ead46384d4e4dca1778f35a5b188",
+      "rgbaSha256": "bbbeaa2d226f14de606b3521606b55884a42574fd07d88adc8328c1f23e852dd",
+      "webpSha256": "5bae6fde5edad51350f345042d0e63730e82147b83e424ae94f4e8ed7b7b8d94",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        249
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/yasakajinja_ofuda.webp",
+      "texture": "2d_yk_yasakajinja_ofuda.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "c3ca6feffa8bcdae96b10fb5fd828990f5095d81cb03dacba9747c13235438fb",
+      "rgbaSha256": "a806f94bb55b8a934f37c882f7df96a48dc1bc61ee967e731373e42d82a16022",
+      "webpSha256": "872d816faaa8508d1918ce8e788d9877181b96bdf9aea6c66e4868622ea915a1",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        296
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/yoichi_ofuda.webp",
+      "texture": "2d_yk_yoichi_ofuda.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "a5d7908e868b02215ee0317d6f2b80c2bc77a6d8d39cec17c23fd36619884399",
+      "rgbaSha256": "92d179528b11336709e243723593becd0d6237de033f0669c1d8a54cd388f955",
+      "webpSha256": "ef19f8a1aae5eb4a9e7c4c2a0f542493284bb35fca9ecd29467059aba8533f13",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        301
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/yomigaeri_magatama.webp",
+      "texture": "2d_yk_yomigaeri_magatama.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "fcb1b2809d683400a4388beebc61c639fde314e23d4c902c30ac63b7911b4b95",
+      "rgbaSha256": "cd1b3dfb6a063a8a1b09b523f578078db535c87b79f62833f9822b91e8ba22e1",
+      "webpSha256": "69cca3c8531524287f6bdd9f38833d6e790582b18303660fc50978b1f592c571",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        287
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/yousei_katabira.webp",
+      "texture": "2d_yk_yousei_katabira.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "0f76f76ba83a10e0945a8b26ae08462e2d52d4cbe4e824f9782d291f405c0ed7",
+      "rgbaSha256": "52a0547283bfb6fce321885c1f07fa0f69466294b44e45997ffa9cad46f13bdf",
+      "webpSha256": "a62f9b227c75f08a971e27a086a22cdc77f27bd171b766853f5cf5e9a84afc66",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        282
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/zessei_shunga.webp",
+      "texture": "2d_yk_zessei_shunga.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "d1b77825a7220ba686dbc0ad322e690dab1ca88af2bf04f8d8e7da87ba24da56",
+      "rgbaSha256": "e02e4fa7d3a9570a1d3f7a95830b2cb3256d91e297f9bd557a82ac350375ec45",
+      "webpSha256": "004bfabf31a84beda2d25cc4bb8528076dc8939ac4ee787078cf6bc14917ef4b",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        290
+      ]
+    },
+    {
+      "src": "assets/equipment-reference/y_dragon_inrou.webp",
+      "texture": "2d_yky_dragon_inrou.dds",
+      "width": 128,
+      "height": 128,
+      "ddsSha256": "8d34d10816ae9e9aba83458221b7e59f74befc7e0ea3fcb05e3a5300adddc527",
+      "rgbaSha256": "88e59018778cf8b3cff5a948086284f51b3194fed1776450089851497fff912b",
+      "webpSha256": "23d496a2e33601cf5d38309e9451d7fc064149fabf0d32d5c71cc0fe0890223b",
+      "reusedExistingAsset": false,
+      "itemIds": [
+        246
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+[data-dojo-library-lesson] { --dojo-library-stacked: 1; }
+[data-dojo-library-below-board]:empty, [data-dojo-library-earlier-hints] { display: none; }
+@container shogi-game (min-width: 50.75rem) {
+  [data-dojo-library-lesson] { --dojo-library-stacked: 0; }
+}
+.shogi-game[data-shogi-side-rail] [data-dojo-library-lesson] { --dojo-library-stacked: 0; }
+@container shogi-game (width < 50.75rem) {
+  .shogi-game:not(.shogi-page-game, [data-shogi-side-rail]) [data-dojo-library-lesson] {
+    grid-template-areas: 'bar' 'instruction' 'board' 'disclosures' 'response';
+  }
+  [data-dojo-library-lesson] [data-dojo-instruction] { gap: .35rem; padding-block: .5rem; }
+  [data-dojo-library-below-board] {
+    grid-area: disclosures;
+    box-sizing: border-box;
+    inline-size: min(100%, var(--shogi-table-width));
+    justify-self: center;
+    padding-inline: .75rem;
+  }
+  [data-dojo-library-lesson] [data-dojo-lesson-bar] {
+    padding-block-end: .5rem;
+    scroll-margin-block-start: .5rem;
+  }
+}
+[data-dojo-library-lesson][data-dojo-sticky] [data-dojo-feedback-actions]:has([data-dojo-action='hint']):not(:has([data-dojo-hint-history]:not([hidden]))) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+[data-dojo-library-lesson][data-dojo-sticky] [data-dojo-hint-history] li:not(:last-child) { display: none; }
+[data-dojo-library-lesson][data-dojo-sticky] [data-dojo-library-earlier-hints]:has(details:not([hidden])) { display: block; }
+[data-dojo-library-earlier-hints] summary {
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding-block: .65rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+[data-dojo-library-earlier-hints] p { margin: 0 0 .5rem; }
+
+[data-dojo-library-lesson] [data-dojo-title] { white-space: normal; }
+[data-dojo-library-stepper] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .1875rem;
+  max-inline-size: min(100%, 26rem);
+  min-inline-size: 0;
+}
+[data-dojo-library-segments] { display: flex; gap: .1875rem; }
+[data-shogi-dojo] [data-dojo-library-stepper] button {
+  padding-inline: .5rem;
+  white-space: nowrap;
+  text-align: center;
+}
+[data-shogi-dojo] [data-dojo-library-stepper] button[data-dojo-action='library-more'],
+[data-shogi-dojo] [data-dojo-library-stepper][data-dojo-library-named] button {
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+[data-dojo-library-stepper][data-dojo-library-named] { flex-basis: 100%; }
+[data-dojo-lesson-bar]:has([data-dojo-library-named]) [data-dojo-library-duplicate-context] { display: none; }
+[data-shogi-dojo] [data-dojo-library-stepper] button[data-dojo-action='library-more'] {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+[data-dojo-action='library-more']::after {
+  content: '';
+  flex: none;
+  inline-size: .4rem;
+  block-size: .4rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: 45deg;
+}
+[data-dojo-action='library-more'][aria-expanded='true']::after { rotate: 225deg; }
+[data-shogi-dojo] [data-dojo-library-stepper] button:is([aria-current='true'], [aria-checked='true']),
+[data-shogi-dojo] [data-dojo-library-timeline] button[aria-current='step'] {
+  border-color: var(--accent);
+  background: var(--guide-selected, var(--tint));
+}
+[data-dojo-library-line-menu] {
+  position: absolute;
+  inset-block-start: calc(100% + .25rem);
+  inset-inline-end: 0;
+  z-index: 12;
+  box-sizing: border-box;
+  inline-size: min(20rem, calc(100cqi - 2rem));
+  max-block-size: min(23rem, 60dvh);
+  overflow: auto;
+  display: grid;
+  gap: .25rem;
+  padding: .375rem;
+  border: 1px solid var(--dojo-control-border);
+  border-radius: var(--dojo-control-radius);
+  background: var(--guide-overlay, var(--paper));
+}
+[data-shogi-dojo] [data-dojo-library-line-menu] button {
+  white-space: normal;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+[data-dojo-library-lesson] button[data-dojo-action][aria-disabled='true'] { opacity: .68; cursor: default; }
+[data-dojo-library-lesson] [data-dojo-actions]:has([data-dojo-action='hint']:not([hidden])) { grid-row: auto; }
+
+[data-dojo-library-meta] { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem; }
+[data-dojo-library-line-type], [data-dojo-library-watch-position] { color: var(--muted); font-size: .9rem; }
+[data-dojo-library-proof] {
+  padding: .06rem .35rem;
+  border: 1px solid var(--dojo-control-border);
+  border-radius: var(--dojo-control-radius);
+  font-size: .825rem;
+  font-weight: 650;
+}
+[data-dojo-library-lesson] :is([data-dojo-instruction], [data-dojo-feedback-panel], [data-dojo-library-done]) p { margin: 0; }
+[data-dojo-library-goal] { display: grid; gap: .2rem; }
+[data-dojo-library-disclosures] { min-inline-size: 0; }
+[data-dojo-library-disclosures] details { padding-block-end: .45rem; border-block-start: 1px solid var(--line); }
+[data-dojo-library-disclosures] summary {
+  min-block-size: 2.75rem;
+  box-sizing: border-box;
+  padding: .65rem .15rem;
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--accent);
+}
+[data-dojo-library-disclosures] details:not([open]) { padding-block-end: 0; }
+[data-dojo-library-disclosures] :is(p, button[data-dojo-action]) { margin-block: .2rem .5rem; }
+[data-dojo-library-disclosures] ul { margin: 0; padding-inline-start: 1.15rem; }
+[data-dojo-library-sources] li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .2rem .55rem;
+  margin-block: .3rem .55rem;
+  overflow-wrap: anywhere;
+}
+[data-dojo-library-sources] li span:first-child { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+[data-dojo-library-sources] li span:last-child { justify-self: end; font-variant-numeric: tabular-nums; }
+[data-dojo-library-sources] a { color: var(--accent); text-underline-offset: .14em; }
+
+[data-dojo-library-playback], [data-dojo-library-modes], [data-dojo-library-watch] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+[data-dojo-library-playback] { justify-content: space-between; }
+[data-dojo-library-watch] { flex: 1 0 max-content; justify-content: flex-end; }
+[data-shogi-dojo] [data-dojo-library-watch] button { display: inline-grid; place-items: center; padding: .3rem; }
+[data-dojo-library-watch-position] { text-align: center; font-variant-numeric: tabular-nums; }
+
+[data-dojo-library-timeline] {
+  max-block-size: 15rem;
+  margin: .15rem 0 .5rem;
+  padding-inline-start: 2.25rem;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dojo-control-border) var(--paper);
+}
+[data-dojo-library-timeline] li { margin-block: .2rem; font-variant-numeric: tabular-nums; }
+[data-dojo-library-timeline] button { inline-size: 100%; }
+.shogi-page-game [data-dojo-library-timeline] button[data-dojo-action][data-dojo-library-move] {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.shogi-page-game [data-dojo-library-timeline] button[data-dojo-action][data-dojo-library-move]:is(:hover, [aria-current]) {
+  background: var(--shogi-page-raised);
+}
+[data-dojo-library-timeline] [data-dojo-library-moment]::marker { color: var(--accent); font-weight: 800; }
+[data-shogi-dojo] [data-dojo-library-timeline] [data-dojo-library-moment] button { border-color: var(--accent); }
+[data-dojo-library-legend] dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .35rem .6rem;
+  margin: .15rem 0 .5rem;
+  font-size: .9rem;
+}
+[data-dojo-library-legend] dt { font-weight: 650; }
+[data-dojo-library-legend] dd { margin: 0; color: var(--muted); }
+
+[data-dojo-library-done] {
+  display: grid;
+  gap: .5rem;
+  padding-block: .55rem;
+  border-block: 1px solid var(--line);
+}
+[data-dojo-library-excerpt-note] { color: var(--muted); }
+[data-dojo-library-done] h5 { margin: 0; font: 500 1.35rem/1.2 'Instrument Serif', Georgia, serif; }
+[data-dojo-library-done-actions], [data-dojo-library-done-replies] > div, [data-dojo-library-done-groups] section > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: .375rem;
+}
+[data-dojo-library-done-groups] section + section { margin-block-start: .5rem; }
+:is([data-dojo-library-done-replies], [data-dojo-library-done-groups]) strong { display: block; margin-block-end: .3rem; }
+
+[data-dojo-library-course-links] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+[data-dojo-library-action-description] {
+  display: block;
+  margin-block-start: .15rem;
+  color: var(--muted);
+  font-size: .825rem;
+  font-weight: 400;
+}
+
+.shogi-page-game [data-dojo-lesson] [data-dojo-library-stepper] { gap: .3rem; max-inline-size: min(100%, 31rem); }
+.shogi-page-game [data-dojo-library-segments] { gap: .3rem; }
+.shogi-page-game [data-dojo-action='library-more']:has(> [data-dojo-icon])::after { display: none; }
+.shogi-page-game [data-dojo-action='library-more'][aria-expanded='true'] { background: var(--shogi-page-raised); }
+.shogi-page-game [data-dojo-library-watch] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: stretch;
+  gap: .35rem;
+}
+.shogi-page-game [data-dojo-library-watch-position] { grid-column: 1 / -1; grid-row: 1; }
+.shogi-page-game [data-dojo-library-watch] button { justify-content: center; }

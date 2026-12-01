@@ -1,0 +1,28 @@
+.shogi-expand { display: none; }
+.shogi-expand[aria-pressed='false'] .shogi-expand-exit,
+.shogi-expand[aria-pressed='true'] .shogi-expand-enter { display: none; }
+
+@container shogi-game (min-width: 37.5rem) {
+  .shogi-expand { display: inline-grid; }
+}
+
+/* Keep the board in its guide track and let the adjacent controls escape
+   the guide supplement's paint containment when the outside gutter fits. */
+#guide-view #guide > .supplement:has(.shogi-panel[open] .shogi-game[data-shogi-side-rail]) {
+  content-visibility: visible;
+}
+.shogi-game[data-shogi-expanded][data-shogi-side-rail] .shogi-workspace {
+  grid-template-columns: 100% var(--shogi-wide-rail-width);
+  grid-template-areas: 'board moves';
+}
+.shogi-game[data-shogi-expanded][data-shogi-side-rail] .shogi-move-panel {
+  position: sticky;
+  inset-block-start: max(1rem, var(--storage-notice-height, 0px));
+  margin-block-start: var(--shogi-wide-rail-offset, 0px);
+  z-index: 5;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--shogi-surface);
+  overflow-wrap: anywhere;
+}

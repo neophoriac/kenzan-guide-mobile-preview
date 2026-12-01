@@ -1,0 +1,1632 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed reference effects for all 53 armor/accessory records in the installed English build. All effects require the item to be equipped unless explicitly stated otherwise.",
+  "sources": {
+    "executableSha256": "aa11d061b53b081f04f728a3da6e3b8cf9ec8ab13430e754d3b450366757d781",
+    "itemTableSha256": "83aec44a4815b3917a8ac10354180bda889d8eb2b868234a6ce7cbe656eaac27",
+    "catalogSha256": "8ffff9b1a478d748262afb53f7ee46a278dea33571cb5d307f40e04103a03e64",
+    "yujoPreferencesSha256": "42fc8f6d6f1524019c7a116726ba7bc44c6b000e5ec4a7fd8fcb9b8759a0ff6a"
+  },
+  "verificationLabels": {
+    "code": "Native code checked",
+    "table": "Native table",
+    "native-description": "In-game description; mechanics qualified below"
+  },
+  "evidenceReferenceConvention": {
+    "kind": "research evidence identities, not public file links",
+    "baseURI": "kenzan-private-evidence:equipment-reference-20261126/effects/",
+    "availability": "Captured native-code research is private and is not included in the public guide source. Bare evidenceRefs name records relative to this private evidence set, not files readers can open from the repository.",
+    "otherNamespaces": {
+      "item.bin:description:": "A native item-table description cell, with its table hash pinned in sources.",
+      "../weapon-combat-20261119/": "Previously reviewed private combat evidence; sibling research project identity, not a public relative path.",
+      "../equipment-confirmation-20261126/": "Follow-up private equipment research and bounded instruction replay; evidence identities, not public repository paths.",
+      "data/activities/yujo-preferences.json": "Existing fixed-reference data relative to the public guide source root."
+    },
+    "createPublicLinks": false
+  },
+  "producers": [
+    {
+      "id": "ghidra-prepared-bridge",
+      "identity": "Ghidra 12.2 custom prepared-project bridge, private read-only copy",
+      "snapshotManifestSha256": "781e8dee3cf97713e7e0e23fab6eb6a0df8663652fc3a89518873639442e6e54",
+      "followupSnapshotManifestSha256": "79f1739034c8e9f9f33e88d5bcdc2739f1147bec9d05a3c38dabb0fe502c8748"
+    },
+    {
+      "id": "rea-byte-corroboration",
+      "identity": "REA 6.10.1 command Evidence with the disclosed Kenzan Capstone reader, not REA native Ghidra",
+      "scope": "Selected bounded instruction windows; agreement proves those static bytes only."
+    },
+    {
+      "id": "existing-asset-parser",
+      "identity": "Project native item and yujo table parsers; original game assets remain read-only."
+    },
+    {
+      "id": "bounded-native-instruction-replay",
+      "identity": "Existing bounded PowerPC instruction interpreter, executing pinned ELF instructions against synthetic actor/query fixtures.",
+      "scope": "83 follow-up cases: Emperor threshold override, normal non-kimono footsteps and unlearned Heat Action requirement access. Two opaque vector presentation-argument loads explicitly omitted. Not live gameplay, full CPU or complete combat simulation."
+    }
+  ],
+  "categories": [
+    {
+      "id": "combat",
+      "label": "Combat"
+    },
+    {
+      "id": "recovery",
+      "label": "Healing & revival"
+    },
+    {
+      "id": "heat",
+      "label": "Heat"
+    },
+    {
+      "id": "experience",
+      "label": "Experience"
+    },
+    {
+      "id": "encounters",
+      "label": "Street encounters"
+    },
+    {
+      "id": "movement",
+      "label": "Movement"
+    },
+    {
+      "id": "stealth",
+      "label": "Sound & detection"
+    },
+    {
+      "id": "money",
+      "label": "Money"
+    },
+    {
+      "id": "social",
+      "label": "Yūjo appearance"
+    },
+    {
+      "id": "techniques",
+      "label": "Special techniques"
+    },
+    {
+      "id": "risk",
+      "label": "Warnings"
+    }
+  ],
+  "notes": [
+    "A missing special-effect summary is not proof that no script can refer to an item.",
+    "Descriptions are kept separate from verified mechanics. Unverified claims retain their qualifications.",
+    "Inactive native set fields are preserved as reference data, never added to base defense.",
+    "Code checks are static native-code analysis, not fresh gameplay trials. Computed targets and script-only behavior may remain outside the inspected paths."
+  ],
+  "items": [
+    {
+      "itemId": 212,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 246,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +10",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 10,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 249,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award. With Shirayuki, −10 replaces the usual +3.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 3,
+          "patronOverrides": {
+            "shirayuki": -10
+          }
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 250,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -1",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -1,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 251,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 265,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +1",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 1,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [],
+          "stats": {
+            "impact": 30,
+            "blade": 0,
+            "bullet": 20,
+            "fire": 50
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 266,
+      "effects": [],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 267,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 268,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 269,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory3"
+          ],
+          "stats": {
+            "impact": null,
+            "blade": null,
+            "bullet": null,
+            "fire": null
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 270,
+      "effects": [
+        {
+          "id": "attack-heat",
+          "category": "heat",
+          "label": "Attack Heat ×3",
+          "description": "Triples the normal Heat gain from landing attacks while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c3424.json",
+            "native-numeric-evidence.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 271,
+      "effects": [
+        {
+          "id": "walking-money",
+          "category": "money",
+          "label": "Money while walking",
+          "description": "Adds 1 mon at eligible footfalls while moving outside battle.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c30f0.json"
+          ],
+          "qualification": "Walking, running and sprinting can qualify; standing still does not earn money."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +7",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 7,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory23"
+          ],
+          "stats": {
+            "impact": null,
+            "blade": null,
+            "bullet": null,
+            "fire": null
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 272,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -1",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -1,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 273,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 274,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -6",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -6,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 275,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory3"
+          ],
+          "stats": {
+            "impact": null,
+            "blade": null,
+            "bullet": null,
+            "fire": null
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 276,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 277,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -7",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -7,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 278,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -8",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -8,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 279,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +6",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 6,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory11",
+            "Accessory12"
+          ],
+          "stats": {
+            "impact": null,
+            "blade": null,
+            "bullet": null,
+            "fire": null
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 280,
+      "effects": [],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 281,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory3"
+          ],
+          "stats": {
+            "impact": null,
+            "blade": null,
+            "bullet": null,
+            "fire": null
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 282,
+      "effects": [
+        {
+          "id": "experience",
+          "category": "experience",
+          "label": "Experience ×1.5",
+          "description": "Raises defeat experience and the inspected scripted experience awards by 50% while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-00187c10.json",
+            "fn-00372f30.json",
+            "native-numeric-evidence.json"
+          ]
+        },
+        {
+          "id": "offensive-force",
+          "category": "combat",
+          "label": "Offensive Force reduced to 1",
+          "description": "Sets the offensive action Force calculation to 1 when weapon Force is included. The defensive guard calculation is unaffected.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/force-findings.md"
+          ]
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 283,
+      "effects": [
+        {
+          "id": "projectile-block",
+          "category": "combat",
+          "label": "Bullet-hit protection",
+          "description": "Rejects bullet hits in the normal projectile-hit routine while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001927a8.json",
+            "../weapon-combat-20261119/damage-findings.md"
+          ],
+          "qualification": "This verifies ordinary bullet contacts, not immunity to scripted damage."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +10",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 10,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 284,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -10",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -10,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 285,
+      "effects": [],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 286,
+      "effects": [
+        {
+          "id": "fewer-attackers",
+          "category": "combat",
+          "label": "Fewer enemies engage at once",
+          "description": "Reduces the enemy engagement limits by 1 while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-0008b540.json"
+          ],
+          "qualification": "Hariti’s Amulet and Smelly Cloth share this effect; wearing both does not double it."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [
+        {
+          "verification": "table",
+          "activeInInstalledBuild": false,
+          "label": "Inactive set-bonus data",
+          "description": "The installed English table’s set-partner keys do not match its item keys, so these conditional bonuses do not activate through the equipment-defense getter.",
+          "partnerKeys": [
+            "Accessory4"
+          ],
+          "stats": {
+            "impact": 5,
+            "blade": 50,
+            "bullet": 0,
+            "fire": 0
+          },
+          "qualification": "These are reference fields only. They are not included in the four base defense values and do not identify a working equipment combination.",
+          "evidenceRefs": [
+            "../weapon-combat-20261119/damage-findings.md",
+            "../weapon-combat-20261119/critic-installed-data.json"
+          ]
+        }
+      ],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 287,
+      "effects": [
+        {
+          "id": "revive",
+          "category": "recovery",
+          "label": "One-use revival",
+          "description": "Restores your maximum HP when an otherwise lethal hit reaches the revival check, then consumes the magatama.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-0018de54.json",
+            "corroborated-0018e764.json"
+          ],
+          "qualification": "It must be equipped. Earlier scripted or survival rules can bypass this check."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 288,
+      "effects": [
+        {
+          "id": "escape-roll",
+          "category": "combat",
+          "label": "Easier escape rolls",
+          "description": "Enables the easier escape-roll route while equipped, except when using an odachi or taiken.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001beb38.json",
+            "../weapon-combat-20261119/callback-weapon-domain.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 289,
+      "effects": [
+        {
+          "id": "enemy-aggression",
+          "category": "combat",
+          "label": "Enemies attack more often",
+          "description": "Makes enemies attack more often while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "../equipment-confirmation-20261126/fn-001cd834.json",
+            "../equipment-confirmation-20261126/fn-001cedc8.json",
+            "../equipment-confirmation-20261126/corroborated-emperor-override.json",
+            "../equipment-confirmation-20261126/instruction-replay-results.json"
+          ],
+          "qualification": "Changes two AI decision checks; enemies still obey their normal state, distance and cooldown rules."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -6",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -6,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 290,
+      "effects": [
+        {
+          "id": "street-encounters",
+          "category": "encounters",
+          "label": "More street encounters",
+          "description": "Makes every eligible street-encounter candidate pass the encounter selection check.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-00328cb8.json",
+            "fn-00328dc8.json"
+          ],
+          "qualification": "Only applies where an encounter is already eligible; it does not create enemies in encounter-free areas. Lucky Beads override it."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 291,
+      "effects": [
+        {
+          "id": "idle-healing",
+          "category": "recovery",
+          "label": "Heal while standing still",
+          "description": "Restores 1 HP after 30 eligible near-stationary updates during battle.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c30f0.json",
+            "native-numeric-evidence.json"
+          ],
+          "qualification": "The near-stationary movement threshold is 0.25. Timing follows game updates, so patched frame rates can change the real-time interval."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +7",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 7,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 292,
+      "effects": [
+        {
+          "id": "attack-heat",
+          "category": "heat",
+          "label": "Attack Heat ×2",
+          "description": "Doubles the normal Heat gain from landing attacks while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c3424.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -6",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -6,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 293,
+      "effects": [
+        {
+          "id": "street-encounters",
+          "category": "encounters",
+          "label": "Avoid random street encounters",
+          "description": "Disables the inspected random street-encounter selection while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-00328cb8.json",
+            "fn-00328dc8.json",
+            "fn-00328f24.json"
+          ],
+          "qualification": "Does not establish protection from scripted or quest battles. Takes priority over Coveted Shunga."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 294,
+      "effects": [
+        {
+          "id": "kill-healing",
+          "category": "recovery",
+          "label": "Heal after defeating an enemy",
+          "description": "A credited defeat heals the attacker by 10% of the defeated enemy’s maximum HP, rounded down.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-00187c10.json"
+          ],
+          "qualification": "This is based on the defeated enemy’s maximum HP, not your own."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -9",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -9,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 295,
+      "effects": [
+        {
+          "id": "no-defeat-experience",
+          "category": "experience",
+          "label": "No defeat experience",
+          "description": "Blocks experience from defeating enemies while equipped. It does not block experience items or scripted XP awards.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-00187c10.json",
+            "../equipment-confirmation-20261126/fn-000e6810.json",
+            "../equipment-confirmation-20261126/fn-0025e524.json",
+            "../equipment-confirmation-20261126/fn-xp.json",
+            "../equipment-confirmation-20261126/corroborated-item-experience.json"
+          ],
+          "qualification": "Normal story restrictions on experience still apply."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -8",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -8,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 296,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +1",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 1,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 297,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 298,
+      "effects": [
+        {
+          "id": "fewer-attackers",
+          "category": "combat",
+          "label": "Fewer enemies engage at once",
+          "description": "Reduces the enemy engagement limits by 1 while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-0008b540.json"
+          ],
+          "qualification": "Hariti’s Amulet and Smelly Cloth share this effect; wearing both does not double it."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -10",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -10,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 299,
+      "effects": [
+        {
+          "id": "heavy-throws",
+          "category": "combat",
+          "label": "Throw heavy opponents",
+          "description": "Removes the heavy-opponent restriction from the inspected throw branch while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001bba8c.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 300,
+      "effects": [
+        {
+          "id": "quick-recovery",
+          "category": "combat",
+          "label": "Quick recovery for 5 HP",
+          "description": "Enables quick get-up recovery from the supported knockdown states; the successful accessory recovery costs 5 HP.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001ac398.json",
+            "native-numeric-evidence.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 301,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 302,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 303,
+      "effects": [
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "No separate special behavior verified beyond the listed defense and appearance values."
+    },
+    {
+      "itemId": 304,
+      "effects": [
+        {
+          "id": "steal",
+          "category": "combat",
+          "label": "Steal held weapons",
+          "description": "Can take a stealable held weapon when grabbing an enemy from behind, if the game can add it to your inventory.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001bc32c.json"
+          ],
+          "qualification": "Only weapons marked as stealable qualify; this is not a way to take every enemy’s weapon."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 305,
+      "effects": [
+        {
+          "id": "field-sprint",
+          "category": "movement",
+          "label": "Sprint outside battle",
+          "description": "Enables the inspected outside-battle sprint check after 30 running updates, provided you are not in a kimono.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c0b60.json"
+          ],
+          "qualification": "The normal battle sprint check uses 90 updates. These are game-update counts, not fixed seconds."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +2",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 2,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 306,
+      "effects": [
+        {
+          "id": "leg-sweep",
+          "category": "combat",
+          "label": "Leg-sweep protection",
+          "description": "Reduces the reaction to qualifying leg-sweep hits while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-0019191c.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 307,
+      "effects": [
+        {
+          "id": "quiet-footsteps",
+          "category": "stealth",
+          "label": "Quiet footsteps",
+          "description": "Suppresses the standard player footstep sound in the inspected non-kimono path.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001bcd50.json"
+          ],
+          "qualification": "The inspected enemy proximity response is also reduced to 75% of its normal distance. This is not complete invisibility."
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 308,
+      "effects": [
+        {
+          "id": "noisy-footsteps",
+          "category": "stealth",
+          "label": "Noisy footsteps",
+          "description": "Replaces the standard non-kimono footstep sound with its special sound.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001bcd50.json",
+            "fn-003d74e8.json"
+          ],
+          "qualification": "The inspected enemy proximity response distance grows to 150% while running; this does not mean every enemy on the map detects you."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 309,
+      "effects": [
+        {
+          "id": "walking-healing",
+          "category": "recovery",
+          "label": "Heal by walking in battle",
+          "description": "Restores 1 HP at eligible walking footfalls in battle when you are not in a kimono. Running and sprinting do not qualify.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c30f0.json"
+          ]
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: +3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": 3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 310,
+      "effects": [
+        {
+          "id": "technique-access",
+          "category": "techniques",
+          "label": "Use unlearned Heat Actions",
+          "description": "Lets you use unlearned Heat Actions while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-0014ddb8.json",
+            "fn-00378bbc.json",
+            "../equipment-confirmation-20261126/corroborated-amulet-availability.json",
+            "../equipment-confirmation-20261126/instruction-replay-results.json"
+          ],
+          "qualification": "Their normal weapon/style and activation conditions still apply. This access ends when you remove the amulet."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -3",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -3,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 311,
+      "effects": [
+        {
+          "id": "full-heat",
+          "category": "heat",
+          "label": "Heat stays full",
+          "description": "Keeps Heat at its maximum in the inspected battle update while equipped.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001c3424.json",
+            "fn-001c30f0.json",
+            "fn-001c40fc.json"
+          ],
+          "qualification": "Several separate learned Heat-related passive checks are disabled while the amulet is worn."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -4",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -4,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    },
+    {
+      "itemId": 312,
+      "effects": [
+        {
+          "id": "standard-footsteps",
+          "category": "stealth",
+          "label": "No special footstep effect found",
+          "description": "Uses ordinary footsteps in the standard non-kimono player footstep routine. Silent Sandals and Mew Sandals use separate item-specific overrides.",
+          "conditions": [],
+          "verification": "code",
+          "evidenceRefs": [
+            "fn-001bcd50.json",
+            "../equipment-confirmation-20261126/corroborated-footstep-selection.json",
+            "../equipment-confirmation-20261126/instruction-replay-results.json"
+          ],
+          "qualification": "This finding covers the inspected equipment, sound and detection paths, rather than every script."
+        },
+        {
+          "id": "yujo-appearance",
+          "category": "social",
+          "label": "Yūjo appearance: -5",
+          "description": "Contributes to yūjo appearance comments while equipped; this is not a direct hearts award.",
+          "conditions": [],
+          "verification": "table",
+          "evidenceRefs": [
+            "data/activities/yujo-preferences.json",
+            "handsomeness-consumer.json"
+          ],
+          "points": -5,
+          "patronOverrides": {}
+        }
+      ],
+      "setBonuses": [],
+      "specialEffectStatus": "documented"
+    }
+  ]
+}

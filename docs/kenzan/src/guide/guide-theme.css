@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf8f2;
+  --ink: #252820;
+  --muted: #56594c;
+  --line: #ded9cc;
+  --ui-accent: #35646e;
+  --accent: var(--ui-accent);
+  --tint: #f0e9dc;
+  --sidebar: #f4efe5;
+  --primary-button-bg: #a5d9d1;
+  --primary-button-hover: #c3ebe4;
+  --primary-button-text: #15302c;
+  scrollbar-color: #8c806c transparent;
+}
+
+@media screen {
+  :root[data-guide-theme='dark'] {
+    color-scheme: dark;
+    --paper: #1a1819;
+    --sidebar: #211f20;
+    --tint: #292526;
+    --guide-raised: #312c2a;
+    --guide-overlay: #3b3330;
+    --guide-hover: #35302e;
+    --guide-selected: #473831;
+    --ink: #f5efe8;
+    --muted: #cdbeb3;
+    --line: #504541;
+    --guide-control-border: #9b8170;
+    --ui-accent: #efb582;
+    --guide-on-accent: #302219;
+    --guide-action-hover: #f6c69e;
+    --guide-success: #abd3a8;
+    --guide-warning: #ebc58e;
+    --guide-danger: #f2a4ae;
+    --guide-shadow: rgb(0 0 0 / .55);
+    scrollbar-color: var(--guide-control-border) transparent;
+  }
+}
+
+body { background: var(--paper); color: var(--ink); }

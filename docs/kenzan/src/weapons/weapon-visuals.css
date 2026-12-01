@@ -1,0 +1,46 @@
+/* One effect surface belongs to the full tree card or compact portrait.
+   Foreground content stays above it; sprite geometry never changes card layout. */
+.weapon-artwork { position: relative; display: block; flex: 0 0 auto; inline-size: 100%; block-size: 100%; overflow: hidden; isolation: isolate; border-radius: inherit; background: inherit; pointer-events: none; }
+.weapon-artwork > .weapon-artwork-image { position: relative; z-index: 1; display: block; inline-size: 100%; block-size: 100%; object-fit: contain; background: transparent; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.weapon-node { isolation: isolate; overflow: hidden; }
+.weapon-node-art { z-index: 1; }
+.weapon-node-name, .weapon-node-speed { position: relative; z-index: 1; }
+.weapon-node-acquired { z-index: 2; }
+.weapon-owned-list .weapon-artwork { inline-size: 4rem; block-size: 4rem; border-radius: .25rem; background: #323638; }
+.weapon-pair-preview > .weapon-artwork { inline-size: 3rem; block-size: 3rem; border-radius: .25rem; background: #323638; }
+.weapon-visual-note { max-inline-size: 70ch; color: var(--muted); font-size: .8rem; }
+.weapon-owned-list .weapon-artwork img, .weapon-pair-preview .weapon-artwork img { background: transparent; }
+.weapon-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* Native sprite/crop proportions are fixed. Translate centers without competing
+   with the transform animations. Feather continuous texture tiles at their
+   outer edges rather than displaying the hard boundary of a single quad. */
+.weapon-fx-layer { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; inline-size: 110%; aspect-ratio: var(--weapon-fx-aspect, 1); translate: -50% -50%; opacity: .36; background-repeat: no-repeat; background-position: left top; background-size: calc(100% * var(--weapon-fx-columns)) calc(100% * var(--weapon-fx-rows)); background-color: var(--weapon-fx-color, transparent); background-blend-mode: multiply; mix-blend-mode: screen; mask-image: radial-gradient(ellipse closest-side, #000 48%, transparent 100%); animation-play-state: paused; }
+.weapon-node .weapon-fx-layer:not(.weapon-fx-petals) { inset-block-start: calc(var(--weapon-node-art-size) / 2); }
+[data-weapon-artwork][data-weapon-fx-visible] .weapon-fx-layer { background-image: var(--weapon-fx-texture); }
+[data-weapon-artwork][data-weapon-fx-playing] .weapon-fx-layer { animation-play-state: running; }
+.weapon-fx-aura { inline-size: 145%; opacity: .28; animation: weapon-fx-breathe 7s ease-in-out infinite paused; }
+.weapon-fx-petals { inset-inline-start: 12%; inset-block-start: 14%; inline-size: 12%; translate: none; opacity: .8; mix-blend-mode: normal; background-color: transparent; mask-image: none; animation: weapon-fx-petal 8s linear infinite paused; }
+.weapon-fx-petals:nth-child(2n) { inset-inline-start: 50%; inset-block-start: 9%; animation-delay: -3.7s; animation-duration: 9.5s; }
+.weapon-fx-petals:nth-child(3n) { inset-inline-start: 25%; inset-block-start: 46%; animation-delay: -5.2s; }
+.weapon-fx-mist { inline-size: 140%; opacity: .24; animation: weapon-fx-drift 11s ease-in-out infinite alternate paused; }
+.weapon-fx-flame { inline-size: 105%; opacity: .46; transform-origin: center bottom; animation: weapon-fx-flame 4.6s ease-in-out infinite alternate paused; }
+.weapon-fx-arcs { inline-size: 115%; opacity: .55; animation: weapon-fx-energy 4.8s ease-in-out infinite paused; }
+.weapon-fx-rays { inline-size: 115%; opacity: .34; animation: weapon-fx-turn 18s linear infinite paused; }
+.weapon-fx-sweep { inline-size: 100%; opacity: .14; animation: weapon-fx-drift 8s ease-in-out infinite alternate paused; }
+.weapon-fx-sparks { inline-size: 34%; opacity: .55; animation: weapon-fx-energy 6s ease-in-out infinite paused; }
+.weapon-fx-layer:nth-child(2) { animation-delay: -2.3s; }
+.weapon-fx-layer:nth-child(3) { animation-delay: -4.7s; }
+.weapon-fx-layer:nth-child(4) { animation-delay: -6.2s; }
+[data-weapon-artwork][data-weapon-fx-still] .weapon-fx-layer { animation: none; }
+@keyframes weapon-fx-breathe { 0%, 100% { transform: scale(.86) rotate(-8deg); opacity: .17; } 50% { transform: scale(1.08) rotate(8deg); opacity: .3; } }
+@keyframes weapon-fx-petal { 0% { transform: translate(-35%, -50%) rotate(-25deg); opacity: 0; } 18% { opacity: .85; } 78% { opacity: .7; } 100% { transform: translate(220%, 240%) rotate(140deg); opacity: 0; } }
+@keyframes weapon-fx-drift { from { transform: translate(-4%, 4%) scale(.94) rotate(-7deg); } to { transform: translate(4%, -3%) scale(1.05) rotate(7deg); } }
+@keyframes weapon-fx-flame { from { transform: scale(.94) translateY(2%); opacity: .3; } to { transform: scale(1.06) translateY(-2%); opacity: .5; } }
+@keyframes weapon-fx-energy { 0%, 100% { transform: scale(.94) rotate(-4deg); opacity: .24; } 50% { transform: scale(1.06) rotate(4deg); opacity: .6; } }
+@keyframes weapon-fx-turn { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-weapon-artwork] .weapon-fx-layer { animation: none; }
+  .weapon-fx-petals { opacity: .8; transform: rotate(-20deg); }
+  .weapon-fx-petals:nth-child(2n) { transform: translate(20%, 80%) rotate(40deg); }
+}
+@media print { .weapon-fx { display: none; } }

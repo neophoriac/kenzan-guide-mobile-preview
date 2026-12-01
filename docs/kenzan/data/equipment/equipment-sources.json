@@ -1,0 +1,1896 @@
+{
+  "schemaVersion": 1,
+  "scope": "Where-to-find reference for all 53 native armor/accessory records; fixed reference data, independent of save ownership.",
+  "sources": {
+    "catalogueSha256": "8ffff9b1a478d748262afb53f7ee46a278dea33571cb5d307f40e04103a03e64",
+    "sourceCensusSha256": "6c4cf5b845528efbe4deaea30d279fe870458efffb384f23c3bdb9694200a2bb",
+    "mailTableSha256": "954ad802448979d0ac98367fa1cf5aaa0721bd812542cf5e7b4d68bf67e165c9",
+    "executableSha256": "aa11d061b53b081f04f728a3da6e3b8cf9ec8ab13430e754d3b450366757d781"
+  },
+  "evidenceReferenceConvention": {
+    "kind": "private research identities, not public file links",
+    "baseURI": "kenzan-private-evidence:equipment-sources-20261126/",
+    "availability": "Evidence references identify private, read-only native/source research. They are not repository paths or public downloads.",
+    "createPublicLinks": false
+  },
+  "limitations": [
+    "Source coverage is bounded to reviewed shops/exchanges, lockers, invention outputs, the 12 documented Coliseum tables, ordinary encounter pools, native script grants and completion/mail routes. Missing sources do not establish that an item is unused.",
+    "The four reviewed ordinary encounter name pools contain no equipment entries; no equipment drop chance is inferred from unrelated pools.",
+    "Coliseum prize identity is native-table verified; weights, unlock requirements and rules reuse the reviewed guide. One random prize is selected per clear.",
+    "Script placement condition references may span alternative branches. Only reviewed routes are presented, never their union as a single requirement.",
+    "Ghidra pseudocode is inferred. Selected REA static-byte agreement corroborates those bytes, not full runtime execution. No new in-game reward claims were performed.",
+    "Eastern Army Armor retains externally reported early-story context separately from verified acquisition sources."
+  ],
+  "counts": {
+    "items": 53,
+    "withVerifiedSources": 46,
+    "displaySources": 85,
+    "sourceCensusItems": 32,
+    "unverifiedRecords": 6,
+    "earlyStoryContextOnly": 1
+  },
+  "items": [
+    {
+      "itemId": 212,
+      "name": "Deer Antler Netsuke",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Reward for #74 Osaki's Situation",
+          "href": "#quest-74",
+          "quantity": 1,
+          "sourceId": "equipment-212-1",
+          "evidenceRefs": [
+            "source-proof.json#212/equipment-212-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 246,
+      "name": "Rising Dragon Inro",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 18000,
+          "quantity": 1,
+          "sourceId": "equipment-246-1",
+          "evidenceRefs": [
+            "source-proof.json#246/equipment-246-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 249,
+      "name": "Foreign Cologne Sachet",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 1000,
+          "quantity": 1,
+          "sourceId": "equipment-249-1",
+          "evidenceRefs": [
+            "source-proof.json#249/equipment-249-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "#50 Crazy Tanaka Appears Yet Again",
+          "href": "#quest-50",
+          "priceMon": 500,
+          "quantity": 1,
+          "detail": "Included with Tanaka’s Telepathy Box.",
+          "sourceId": "equipment-249-2",
+          "evidenceRefs": [
+            "source-proof.json#249/equipment-249-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 250,
+      "name": "Kyoto Perfume Sachet",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Gion · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_gion:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 2000,
+          "quantity": 1,
+          "detail": "From Chapter 5.",
+          "sourceId": "equipment-250-1",
+          "evidenceRefs": [
+            "source-proof.json#250/equipment-250-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 251,
+      "name": "Edo Perfume Sachet",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Gion · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_gion:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 3000,
+          "quantity": 1,
+          "detail": "From Chapter 5.",
+          "sourceId": "equipment-251-1",
+          "evidenceRefs": [
+            "source-proof.json#251/equipment-251-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward letter for #113 The Ghostwriter",
+          "href": "#quest-113",
+          "quantity": 1,
+          "detail": "Claim the enclosed gift from Tsubaki’s “He Finally Visited” letter at Tatsuya; reading it alone does not claim the sachet.",
+          "sourceId": "equipment-251-2",
+          "evidenceRefs": [
+            "source-proof.json#251/equipment-251-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 265,
+      "name": "Binding",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Gion · Ebisuya Pawn",
+          "mapData": {
+            "mapPlace": "st_gion:Ebisuya Pawn"
+          },
+          "href": "#quest-map",
+          "priceMon": 200,
+          "quantity": 1,
+          "detail": "From Chapter 5.",
+          "sourceId": "equipment-265-1",
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-1"
+          ]
+        },
+        {
+          "type": "shop",
+          "label": "Gion · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_gion:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 200,
+          "quantity": 1,
+          "sourceId": "equipment-265-2",
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-2"
+          ]
+        },
+        {
+          "type": "shop",
+          "label": "Rakugai · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 200,
+          "quantity": 1,
+          "sourceId": "equipment-265-3",
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-single-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Single Formation",
+          "href": "#training-scarecrow-single-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:05.00, up to 1:10.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-single-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-twin-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Twin Formation",
+          "href": "#training-scarecrow-twin-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:35.00, up to 1:40.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-twin-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-oni-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Oni Formation",
+          "href": "#training-scarecrow-oni-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:25.00, up to 1:30.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-oni-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-shinobi-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Shinobi Formation",
+          "href": "#training-scarecrow-shinobi-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:25.00, up to 1:30.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-shinobi-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-single-strength-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Single Strength Formation",
+          "href": "#training-scarecrow-single-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:00.00, up to 2:10.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-single-strength-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-twin-strength-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Twin Strength Formation",
+          "href": "#training-scarecrow-twin-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:05.00, up to 2:15.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-twin-strength-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-great-strength-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Great Strength Formation",
+          "href": "#training-scarecrow-great-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:55.00, up to 2:05.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-great-strength-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-enduring-strength-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enduring Strength Formation",
+          "href": "#training-scarecrow-enduring-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:25.00, up to 2:35.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-enduring-strength-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-265-scarecrow-enlightenment-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enlightenment Formation",
+          "href": "#training-scarecrow-enlightenment-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:05.00, up to 2:15.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#265/equipment-265-scarecrow-enlightenment-formation-tier-3"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 266,
+      "name": "Fighter's Binding",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 1000,
+          "quantity": 1,
+          "sourceId": "equipment-266-1",
+          "evidenceRefs": [
+            "source-proof.json#266/equipment-266-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 267,
+      "name": "Macho Binding",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 2500,
+          "quantity": 1,
+          "sourceId": "equipment-267-1",
+          "evidenceRefs": [
+            "source-proof.json#267/equipment-267-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 268,
+      "name": "Oni Binding",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Gion · Arigataya Market",
+          "mapData": {
+            "mapPlace": "st_gion:Arigataya Market"
+          },
+          "href": "#quest-map",
+          "priceMon": 4000,
+          "quantity": 1,
+          "detail": "From Chapter 8.",
+          "sourceId": "equipment-268-1",
+          "evidenceRefs": [
+            "source-proof.json#268/equipment-268-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 269,
+      "name": "Dragon Binding",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Great Phoenix Ranking Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-D",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 10-9; requires 4 Phoenix Ranking Tournament wins. Single sword only.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-269-1",
+          "evidenceRefs": [
+            "source-proof.json#269/equipment-269-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 270,
+      "name": "Bloody Binding",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Master Ranking Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-C",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 10-9; requires 3 Great Phoenix Ranking Tournament wins and 3 Powerhouse Ranking Tournament wins. Uses the provided style and equipment.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-270-1",
+          "evidenceRefs": [
+            "source-proof.json#270/equipment-270-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 271,
+      "name": "Lucky Binding",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Food & Drink completion reward",
+          "href": "#restaurant-completion",
+          "quantity": 1,
+          "detail": "Complete all 71 menu entries across the eight restaurants (60 distinct orders). Claim the gift from the reward letter at Tatsuya; reading it alone does not claim the item.",
+          "links": [
+            {
+              "label": "Tatsuya on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Tatsuya"
+              }
+            }
+          ],
+          "sourceId": "equipment-271-1",
+          "evidenceRefs": [
+            "source-proof.json#271/equipment-271-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 272,
+      "name": "Fighter's Kimono",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 3000,
+          "quantity": 1,
+          "sourceId": "equipment-272-1",
+          "evidenceRefs": [
+            "source-proof.json#272/equipment-272-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Storage locker G-5",
+          "mapData": {
+            "mapPlace": "st_gion:Storage Lockers",
+            "mapLockerKey": "G-5"
+          },
+          "href": "#locker-key-G-5",
+          "sourceId": "equipment-272-2",
+          "evidenceRefs": [
+            "source-proof.json#272/equipment-272-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 273,
+      "name": "Chain Mail",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 5000,
+          "quantity": 1,
+          "detail": "From Chapter 7.",
+          "sourceId": "equipment-273-1",
+          "evidenceRefs": [
+            "source-proof.json#273/equipment-273-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 274,
+      "name": "Steel Mail",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 8000,
+          "quantity": 1,
+          "detail": "From Chapter 8.",
+          "sourceId": "equipment-274-1",
+          "evidenceRefs": [
+            "source-proof.json#274/equipment-274-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 275,
+      "name": "Dragon Mail",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Peerless Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-A",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 11-1; requires 4 Sword Saint Ranking Tournament wins. Uses your weapons or a provided style.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-275-1",
+          "evidenceRefs": [
+            "source-proof.json#275/equipment-275-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 276,
+      "name": "Wooden Armor",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 6000,
+          "quantity": 1,
+          "detail": "From Chapter 6.",
+          "sourceId": "equipment-276-1",
+          "evidenceRefs": [
+            "source-proof.json#276/equipment-276-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 277,
+      "name": "Iron Armor",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 8000,
+          "quantity": 1,
+          "detail": "From Chapter 7.",
+          "sourceId": "equipment-277-1",
+          "evidenceRefs": [
+            "source-proof.json#277/equipment-277-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 278,
+      "name": "Steel Armor",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 10000,
+          "quantity": 1,
+          "detail": "From Chapter 8.",
+          "sourceId": "equipment-278-1",
+          "evidenceRefs": [
+            "source-proof.json#278/equipment-278-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 279,
+      "name": "Sacred Tree Armor",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 15000,
+          "quantity": 1,
+          "sourceId": "equipment-279-1",
+          "evidenceRefs": [
+            "source-proof.json#279/equipment-279-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 280,
+      "name": "Ancient Armor",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Gion · Ebisuya Pawn",
+          "mapData": {
+            "mapPlace": "st_gion:Ebisuya Pawn"
+          },
+          "href": "#quest-map",
+          "priceMon": 20000,
+          "quantity": 1,
+          "detail": "From Chapter 10.",
+          "sourceId": "equipment-280-1",
+          "evidenceRefs": [
+            "source-proof.json#280/equipment-280-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 281,
+      "name": "Dragon Armor",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Weapons completion reward",
+          "href": "#weapon-completion",
+          "quantity": 1,
+          "detail": "Acquire all 227 weapons on the in-game Completion list. Claim the gift from the reward letter at Tatsuya; reading it alone does not claim the item.",
+          "links": [
+            {
+              "label": "Tatsuya on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Tatsuya"
+              }
+            }
+          ],
+          "sourceId": "equipment-281-1",
+          "evidenceRefs": [
+            "source-proof.json#281/equipment-281-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 282,
+      "name": "Swordsman Training Mail",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained."
+    },
+    {
+      "itemId": 283,
+      "name": "Seamless Hagoromo",
+      "displaySources": [
+        {
+          "type": "shop",
+          "label": "Rakugai · Arms Dealer",
+          "mapData": {
+            "mapPlace": "st_rakugaicho:Arms Dealer"
+          },
+          "href": "#quest-map",
+          "priceMon": 5000000,
+          "quantity": 1,
+          "sourceId": "equipment-283-1",
+          "evidenceRefs": [
+            "source-proof.json#283/equipment-283-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 284,
+      "name": "Eastern Army Armor",
+      "displaySources": [],
+      "acquisitionStatus": "early-story-reference",
+      "availabilityNote": "Reported as early-story equipment in Chapters 1–2. No normal later-game acquisition route has been verified.",
+      "relatedContext": {
+        "heading": "Early-story equipment",
+        "lead": {
+          "label": "Chapters 1–2 equipment reference",
+          "href": "https://www.khhsubs.com/kenzan/armour/"
+        },
+        "detail": "The reference lists this as early-story equipment. Its native initialization has not yet been traced.",
+        "qualification": "This is story context, not a verified later-game pickup."
+      }
+    },
+    {
+      "itemId": 285,
+      "name": "Amulet",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Reward for #70 Kintaro 3",
+          "href": "#quest-70",
+          "quantity": 1,
+          "sourceId": "equipment-285-1",
+          "evidenceRefs": [
+            "source-proof.json#285/equipment-285-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward for #87 The Oracle",
+          "href": "#quest-87",
+          "quantity": 1,
+          "sourceId": "equipment-285-2",
+          "evidenceRefs": [
+            "source-proof.json#285/equipment-285-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 286,
+      "name": "Hariti's Amulet",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Hozoin Training Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-L",
+          "chancePercent": 30,
+          "detail": "One random prize per clear. From 9-1, when the Coliseum opens. Uses the provided style and equipment.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-286-1",
+          "evidenceRefs": [
+            "source-proof.json#286/equipment-286-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward for #76 Kiryu the Tour Guide",
+          "href": "#quest-76",
+          "quantity": 1,
+          "detail": "Alternate viewpoint reward; replaces Mother of Pearl. The guide’s Complete route gives Mother of Pearl instead.",
+          "sourceId": "equipment-286-2",
+          "evidenceRefs": [
+            "source-proof.json#286/equipment-286-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 287,
+      "name": "Resurrection Magatama",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Storage locker F-3",
+          "mapData": {
+            "mapPlace": "st_gion:Storage Lockers",
+            "mapLockerKey": "F-3"
+          },
+          "href": "#locker-key-F-3",
+          "sourceId": "equipment-287-1",
+          "evidenceRefs": [
+            "source-proof.json#287/equipment-287-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Storage locker C-1",
+          "mapData": {
+            "mapPlace": "st_gion:Storage Lockers",
+            "mapLockerKey": "C-1"
+          },
+          "href": "#locker-key-C-1",
+          "sourceId": "equipment-287-2",
+          "evidenceRefs": [
+            "source-proof.json#287/equipment-287-2"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward for #9 Becoming a Man",
+          "href": "#quest-9",
+          "quantity": 1,
+          "sourceId": "equipment-287-3",
+          "evidenceRefs": [
+            "source-proof.json#287/equipment-287-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-287-scarecrow-purgatory-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Purgatory Formation",
+          "href": "#training-scarecrow-purgatory-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 2:20.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#287/equipment-287-scarecrow-purgatory-formation-tier-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 288,
+      "name": "Dragon Eye Beads",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained."
+    },
+    {
+      "itemId": 289,
+      "name": "Emperor Magatama",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Reward for #138 Toyokichi of the Kuromon Family",
+          "href": "#quest-138",
+          "quantity": 1,
+          "sourceId": "equipment-289-1",
+          "evidenceRefs": [
+            "source-proof.json#289/equipment-289-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 290,
+      "name": "Coveted Shunga",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Storage locker B-5",
+          "mapData": {
+            "mapPlace": "st_gion:Storage Lockers",
+            "mapLockerKey": "B-5"
+          },
+          "href": "#locker-key-B-5",
+          "sourceId": "equipment-290-1",
+          "evidenceRefs": [
+            "source-proof.json#290/equipment-290-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward for #28 The Landlord's Treat",
+          "href": "#quest-28",
+          "quantity": 1,
+          "sourceId": "equipment-290-2",
+          "evidenceRefs": [
+            "source-proof.json#290/equipment-290-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 291,
+      "name": "Healing Beads",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained."
+    },
+    {
+      "itemId": 292,
+      "name": "Anger Charm",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Scorching Flames Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-H",
+          "chancePercent": 30,
+          "detail": "One random prize per clear. From 10-9; requires 3 Frigid Icicle Tournament wins. The arena has fire hazards.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-292-1",
+          "evidenceRefs": [
+            "source-proof.json#292/equipment-292-1"
+          ]
+        },
+        {
+          "type": "fixed",
+          "label": "Reward for #131 Two-Faced Tatsu",
+          "href": "#quest-131",
+          "quantity": 1,
+          "sourceId": "equipment-292-2",
+          "evidenceRefs": [
+            "source-proof.json#292/equipment-292-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 293,
+      "name": "Lucky Beads",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Storage Lockers completion reward",
+          "href": "#locker-keys",
+          "quantity": 1,
+          "detail": "Open all 50 storage lockers. Claim the gift from the reward letter at Tatsuya; reading it alone does not claim the item.",
+          "links": [
+            {
+              "label": "Tatsuya on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Tatsuya"
+              }
+            }
+          ],
+          "sourceId": "equipment-293-1",
+          "evidenceRefs": [
+            "source-proof.json#293/equipment-293-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 294,
+      "name": "Soul-Stealing Beads",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Sword Saint Ranking Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-B",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 10-9; requires 3 Master Ranking Tournament wins and 3 Sheer Cliff Tournament wins. Uses the provided style and equipment.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-294-1",
+          "evidenceRefs": [
+            "source-proof.json#294/equipment-294-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 295,
+      "name": "Fruitless Magatama",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Powerhouse Ranking Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-E",
+          "chancePercent": 7,
+          "detail": "One random prize per clear. From 10-9; requires 3 Fist God Ranking Tournament wins. Greatsword only.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-295-1",
+          "evidenceRefs": [
+            "source-proof.json#295/equipment-295-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 296,
+      "name": "Yasaka Shrine Talisman",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Storage locker F-2",
+          "mapData": {
+            "mapPlace": "st_gion:Storage Lockers",
+            "mapLockerKey": "F-2"
+          },
+          "href": "#locker-key-F-2",
+          "sourceId": "equipment-296-1",
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-single-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Single Formation",
+          "href": "#training-scarecrow-single-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:05.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-single-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-twin-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Twin Formation",
+          "href": "#training-scarecrow-twin-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:35.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-twin-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-oni-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Oni Formation",
+          "href": "#training-scarecrow-oni-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:25.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-oni-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-single-strength-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Single Strength Formation",
+          "href": "#training-scarecrow-single-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:55.00, up to 2:00.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-single-strength-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-twin-strength-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Twin Strength Formation",
+          "href": "#training-scarecrow-twin-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:00.00, up to 2:05.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-twin-strength-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-great-strength-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Great Strength Formation",
+          "href": "#training-scarecrow-great-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 1:50.00, up to 1:55.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-great-strength-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-two-heavens-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Two Heavens Formation",
+          "href": "#training-scarecrow-two-heavens-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:25.00, up to 2:35.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-two-heavens-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-ultimate-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Ultimate Formation",
+          "href": "#training-scarecrow-ultimate-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:05.00, up to 2:15.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-ultimate-formation-tier-3"
+          ]
+        },
+        {
+          "sourceId": "equipment-296-scarecrow-purgatory-formation-tier-3",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Purgatory Formation",
+          "href": "#training-scarecrow-purgatory-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:25.00, up to 2:35.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#296/equipment-296-scarecrow-purgatory-formation-tier-3"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 297,
+      "name": "Inari Shrine Talisman",
+      "displaySources": [
+        {
+          "sourceId": "equipment-297-scarecrow-shinobi-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Shinobi Formation",
+          "href": "#training-scarecrow-shinobi-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:25.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-shinobi-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-297-scarecrow-single-strength-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Single Strength Formation",
+          "href": "#training-scarecrow-single-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:55.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-single-strength-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-297-scarecrow-twin-strength-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Twin Strength Formation",
+          "href": "#training-scarecrow-twin-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 2:00.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-twin-strength-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-297-scarecrow-enduring-strength-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enduring Strength Formation",
+          "href": "#training-scarecrow-enduring-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:20.00, up to 2:25.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-enduring-strength-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-297-scarecrow-enlightenment-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enlightenment Formation",
+          "href": "#training-scarecrow-enlightenment-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:00.00, up to 2:05.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-enlightenment-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-297-scarecrow-two-heavens-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Two Heavens Formation",
+          "href": "#training-scarecrow-two-heavens-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:20.00, up to 2:25.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#297/equipment-297-scarecrow-two-heavens-formation-tier-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 298,
+      "name": "Smelly Cloth",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained."
+    },
+    {
+      "itemId": 299,
+      "name": "Acala's Belt",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained."
+    },
+    {
+      "itemId": 300,
+      "name": "Ass Quills",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Gyotensai · Ass Quills",
+          "mapData": {
+            "mapPlace": "st_gion:Gyotensai’s House"
+          },
+          "href": "#training-inventions-ass-quills",
+          "quantity": 1,
+          "detail": "From 7-4. One prototype per invention; the recipe cannot be repeated.",
+          "links": [
+            {
+              "label": "Gyotensai’s House on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Gyotensai’s House"
+              }
+            }
+          ],
+          "sourceId": "equipment-300-1",
+          "evidenceRefs": [
+            "source-proof.json#300/equipment-300-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 301,
+      "name": "Yoichi Talisman",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Scorching Flames Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-H",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 10-9; requires 3 Frigid Icicle Tournament wins. The arena has fire hazards.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-301-1",
+          "evidenceRefs": [
+            "source-proof.json#301/equipment-301-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 302,
+      "name": "Tigerskin Belt",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Reward for #80 The Faithful Old Hound",
+          "href": "#quest-80",
+          "quantity": 1,
+          "sourceId": "equipment-302-1",
+          "evidenceRefs": [
+            "source-proof.json#302/equipment-302-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 303,
+      "name": "Great Tengu Fan",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Peerless Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-A",
+          "chancePercent": 60,
+          "detail": "One random prize per clear. From 11-1; requires 4 Sword Saint Ranking Tournament wins. Uses your weapons or a provided style.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-303-1",
+          "evidenceRefs": [
+            "source-proof.json#303/equipment-303-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 304,
+      "name": "Thief's Netsuke",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Reward for #76 Kiryu the Tour Guide",
+          "href": "#quest-76",
+          "quantity": 1,
+          "detail": "Alternate reward for recommending the temple entrance view; replaces Mother of Pearl.",
+          "sourceId": "equipment-304-1",
+          "evidenceRefs": [
+            "source-proof.json#304/equipment-304-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 305,
+      "name": "Skanda Sandals",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Minigames completion reward",
+          "href": "#minigame-completion",
+          "quantity": 1,
+          "detail": "Complete all 16 activities in the in-game Minigames list. Claim the gift from the reward letter at Tatsuya; reading it alone does not claim the item.",
+          "links": [
+            {
+              "label": "Tatsuya on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Tatsuya"
+              }
+            }
+          ],
+          "sourceId": "equipment-305-1",
+          "evidenceRefs": [
+            "source-proof.json#305/equipment-305-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 306,
+      "name": "Chain Shinguards",
+      "displaySources": [
+        {
+          "sourceId": "equipment-306-scarecrow-great-strength-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Great Strength Formation",
+          "href": "#training-scarecrow-great-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 1:50.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#306/equipment-306-scarecrow-great-strength-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-306-scarecrow-enduring-strength-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enduring Strength Formation",
+          "href": "#training-scarecrow-enduring-strength-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 2:20.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#306/equipment-306-scarecrow-enduring-strength-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-306-scarecrow-enlightenment-formation-tier-1",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Enlightenment Formation",
+          "href": "#training-scarecrow-enlightenment-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: 2:00.00 or faster.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#306/equipment-306-scarecrow-enlightenment-formation-tier-1"
+          ]
+        },
+        {
+          "sourceId": "equipment-306-scarecrow-ultimate-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Ultimate Formation",
+          "href": "#training-scarecrow-ultimate-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:00.00, up to 2:05.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#306/equipment-306-scarecrow-ultimate-formation-tier-2"
+          ]
+        },
+        {
+          "sourceId": "equipment-306-scarecrow-purgatory-formation-tier-2",
+          "type": "fixed",
+          "label": "Koetsu’s basement · Purgatory Formation",
+          "href": "#training-scarecrow-purgatory-formation",
+          "quantity": 1,
+          "detail": "Timed prize after its first-clear reward. In-game time: over 2:20.00, up to 2:25.00.",
+          "links": [
+            {
+              "label": "Koetsu’s basement on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapArea": "st_koetsu_chika"
+              }
+            }
+          ],
+          "evidenceRefs": [
+            "source-proof.json#306/equipment-306-scarecrow-purgatory-formation-tier-2"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 307,
+      "name": "Silent Sandals",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Gyotensai · Silent Sandals",
+          "mapData": {
+            "mapPlace": "st_gion:Gyotensai’s House"
+          },
+          "href": "#training-inventions-silent-sandals",
+          "quantity": 1,
+          "detail": "From 7-4. One prototype per invention; the recipe cannot be repeated.",
+          "links": [
+            {
+              "label": "Gyotensai’s House on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Gyotensai’s House"
+              }
+            }
+          ],
+          "sourceId": "equipment-307-1",
+          "evidenceRefs": [
+            "source-proof.json#307/equipment-307-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 308,
+      "name": "Mew Sandals",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Gyotensai · all 21 inventions",
+          "href": "#training-inventions-mew-sandals-reward",
+          "quantity": 1,
+          "detail": "Gyotensai’s one-time completion reward after all 21 inventions.",
+          "links": [
+            {
+              "label": "Gyotensai’s House on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Gyotensai’s House"
+              }
+            }
+          ],
+          "sourceId": "equipment-308-1",
+          "evidenceRefs": [
+            "source-proof.json#308/equipment-308-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 309,
+      "name": "Healthy Sandals",
+      "displaySources": [
+        {
+          "type": "random",
+          "label": "Fist God Ranking Tournament prize",
+          "mapData": {
+            "mapPlace": "st_hozoin:Hozoin Coliseum"
+          },
+          "href": "#coliseum-tournament-F",
+          "chancePercent": 3,
+          "detail": "One random prize per clear. From 9-1; requires 4 Hozoin Training Tournament wins. Unarmed only.",
+          "links": [
+            {
+              "label": "Hozoin Coliseum on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_hozoin:Hozoin Coliseum"
+              }
+            }
+          ],
+          "sourceId": "equipment-309-1",
+          "evidenceRefs": [
+            "source-proof.json#309/equipment-309-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 310,
+      "name": "True War God Amulet",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Ultimate Match completion reward",
+          "href": "#ultimate-match",
+          "quantity": 1,
+          "detail": "Earn S rank on all 33 Ultimate Matches. The reward letter becomes available at Tatsuya when starting a new game or Kyoto Adventure. Claim the gift from the reward letter at Tatsuya; reading it alone does not claim the item.",
+          "links": [
+            {
+              "label": "Tatsuya on map",
+              "href": "#quest-map",
+              "mapData": {
+                "mapPlace": "st_gion:Tatsuya"
+              }
+            }
+          ],
+          "sourceId": "equipment-310-1",
+          "evidenceRefs": [
+            "source-proof.json#310/equipment-310-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 311,
+      "name": "War God Amulet",
+      "displaySources": [
+        {
+          "type": "fixed",
+          "label": "Legend story-clear reward",
+          "href": "#postgame-modes",
+          "quantity": 1,
+          "detail": "Clear the story on Legend. Legend unlocks after a Hard clear.",
+          "sourceId": "equipment-311-1",
+          "evidenceRefs": [
+            "source-proof.json#311/equipment-311-1"
+          ]
+        }
+      ],
+      "acquisitionStatus": "verified"
+    },
+    {
+      "itemId": 312,
+      "name": "Nightingale Sandals",
+      "displaySources": [],
+      "acquisitionStatus": "unverified",
+      "availabilityNote": "No normal acquisition route has been verified. This record may be unused; its presence in the game’s item table does not prove it can be obtained.",
+      "relatedContext": {
+        "heading": "A misleading reward name",
+        "lead": {
+          "label": "Gyotensai’s invention-completion reward",
+          "href": "#training-inventions-mew-sandals-reward"
+        },
+        "detail": "One reward message says “Nightingale Sandals”, but the actual item granted is Mew Sandals.",
+        "qualification": "No verified route grants this separate Nightingale Sandals record."
+      }
+    }
+  ]
+}

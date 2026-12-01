@@ -1,0 +1,21 @@
+// Original teaching replies on the reduced boards in pieces.mjs.
+export const pieceCounterexamples = [
+  { id: 'P1', prefix: '', move: 'S*4d', reply: '3c4d',
+    why: 'White’s gold takes your silver on 4d with a forward diagonal. Try dropping behind the two targets, where the silver’s backward diagonals can reach them.' },
+  { id: 'P1', prefix: '', move: 'P*2e', reply: '2d3f',
+    why: 'White’s knight takes the pawn on 3f. Your pawn on 2e attacks straight ahead and cannot take the knight back. A silver could cover both jumps from that square.' },
+  { id: 'P1', prefix: '', move: '7i7h', reply: '3g4h+',
+    why: 'White’s bishop takes the silver on 4h and promotes. Your king on 7h is too far away to take back. The gold can get next to the silver in one move.' },
+  { id: 'P2', prefix: '', move: 'P*3d', reply: '3c3d',
+    why: 'White’s silver takes your pawn by stepping straight forward. Your bishop guards 4d, where a supported drop can threaten promotion.' },
+  { id: 'P2', prefix: '', move: 'L*1c', reply: '2b1c',
+    why: 'The gold takes your lance on 1c. The same attack on the knight is possible from farther down the file, outside the gold’s range.' },
+  { id: 'P3', prefix: '', move: '5g6e', reply: '6d6e',
+    why: 'The knight clears the intervening row but lands on 6e, where White’s pawn can take it. Check the other landing square for friendly support.' },
+  { id: 'P3', prefix: '', move: '7g7f', reply: '8e7f',
+    why: 'The gold takes your silver on 7f. Instead of trading the silver for a pawn, move the king close enough to guard the silver’s current square.' },
+  { id: 'P4', prefix: '', move: 'R*4d', reply: '4c4d',
+    why: 'White takes your rook with the gold’s straight forward step. Back up one more square, where the rook can still attack along the file.' },
+  { id: 'P4', prefix: '', move: 'B*3c', reply: '3b3c',
+    why: 'The pawn takes your bishop. Look one diagonal step farther away. The bishop can still see both targets from there.' },
+];

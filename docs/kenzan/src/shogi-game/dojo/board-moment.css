@@ -1,0 +1,140 @@
+#shogi-game [data-dojo-board-moment]:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--dojo-moment-scrim, rgb(42 30 22 / .55));
+  backdrop-filter: blur(2px);
+  animation: dojo-moment-fade .18s ease-out;
+}
+
+:root[data-guide-theme='dark'] #shogi-game {
+  --dojo-moment-scrim: rgb(14 11 10 / .72);
+  --dojo-moment-paper: #3b3330;
+  --dojo-moment-seal: #b8432f;
+  --dojo-moment-pip: #ec9180;
+}
+
+#shogi-game [data-dojo-moment-card] {
+  display: grid;
+  gap: .5rem;
+  inline-size: min(100%, 24rem);
+  max-block-size: 100%;
+  min-block-size: 0;
+  padding: 1.5rem 1.4rem 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 0;
+  border-radius: 14px;
+  background: var(--dojo-moment-paper, white);
+  box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+  text-align: center;
+  animation: dojo-moment-rise .28s cubic-bezier(.16, 1, .3, 1);
+}
+#shogi-game [data-dojo-moment-card] h5 {
+  margin: 0;
+  font: 400 2.1rem/1.05 'Instrument Serif', Georgia, serif;
+}
+#shogi-game [data-dojo-moment-card] p {
+  margin: 0 0 .6rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+#shogi-game [data-dojo-moment-card] :is([data-dojo-done-heading], [data-dojo-tally-row]) { justify-content: center; }
+#shogi-game [data-dojo-moment-card] :is([data-dojo-leading-actions], [data-dojo-trailing-actions], [data-dojo-library-done-actions]) {
+  display: grid;
+  gap: .5rem;
+}
+#shogi-game [data-dojo-moment-card] button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .5rem .85rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--shogi-page-field);
+  color: var(--ink);
+  font-weight: 650;
+  text-wrap: balance;
+}
+#shogi-game [data-dojo-moment-card] button[hidden] { display: none; }
+#shogi-game [data-dojo-moment-card] [data-dojo-primary] {
+  min-block-size: 48px;
+  background: var(--shogi-page-accent);
+  color: var(--shogi-page-accent-ink);
+}
+#shogi-game [data-dojo-moment-card] [data-dojo-primary]:hover { background: var(--shogi-page-accent-hover); }
+#shogi-game [data-dojo-moment-card] [data-dojo-moment-hanko] {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  inline-size: 6.5rem;
+  block-size: 6.5rem;
+  margin: -.25rem auto .4rem;
+  border-radius: 10px;
+  background: var(--dojo-moment-seal, #9b382c);
+  color: #fff3ea;
+  box-shadow: inset 0 0 0 4px rgb(255 240 230 / .22), 0 10px 24px rgb(120 30 20 / .35);
+  font: 600 3.1rem/1 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  transform: rotate(-6deg);
+  animation: dojo-hanko-stamp .62s cubic-bezier(.2, .9, .2, 1.15) both;
+}
+#shogi-game [data-dojo-moment-pips] { display: flex; justify-content: center; gap: .5rem; margin-block-end: 1rem; }
+#shogi-game [data-dojo-moment-pips] i {
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 3px;
+  background: var(--dojo-moment-pip, #9b382c);
+  rotate: 45deg;
+}
+#shogi-game [data-dojo-board-moment='rank'] [data-dojo-rank-plate] {
+  grid-template-columns: max-content minmax(0, 1fr);
+  justify-self: center;
+  gap: .9rem;
+  inline-size: min(100%, 17rem);
+  margin: .2rem auto .65rem;
+  padding: .7rem 1rem;
+  text-align: start;
+  animation: dojo-rank-hang .7s cubic-bezier(.2, .9, .2, 1.1) both;
+}
+#shogi-game [data-dojo-board-moment='rank'] [data-dojo-rank-name] { font-size: 2rem; }
+#shogi-game [data-dojo-board-moment='rank'] [data-dojo-rank-progress] { display: none; }
+#shogi-game [data-dojo-moment-card] [data-dojo-library-done-groups]:not(:empty) {
+  display: grid;
+  gap: .35rem;
+  margin-block-start: .4rem;
+  padding-block-start: .9rem;
+  border-block-start: 1px solid var(--line);
+  text-align: start;
+}
+#shogi-game [data-dojo-moment-card] [data-dojo-library-done-groups] button { justify-content: flex-start; }
+
+@keyframes dojo-moment-fade { from { opacity: 0; } }
+@keyframes dojo-moment-rise { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes dojo-hanko-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); filter: blur(2px); }
+  60% { opacity: 1; transform: scale(.94) rotate(-5deg); filter: none; }
+  100% { transform: scale(1) rotate(-6deg); }
+}
+@keyframes dojo-rank-hang {
+  0% { opacity: 0; transform: translateY(-24px) rotate(-3deg); }
+  70% { opacity: 1; transform: translateY(3px) rotate(1deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #shogi-game [data-dojo-board-moment],
+  #shogi-game [data-dojo-moment-card],
+  #shogi-game [data-dojo-moment-card] :is([data-dojo-moment-hanko], [data-dojo-rank-plate]) { animation: none !important; }
+}
+@media (forced-colors: active) {
+  #shogi-game [data-dojo-moment-card] { border: 1px solid CanvasText; }
+}
