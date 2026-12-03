@@ -22,6 +22,7 @@ import { pieceLessons } from './pieces.mjs';
 import { newFormations } from './formations-extra.mjs';
 import { advancedEndgames, advancedMiddlegames } from './tanigawa-tactics.mjs';
 import { boatRankedLesson } from './boat-ranked.mjs';
+import { classicTsume } from './classic-tsume.mjs';
 
 export const categories = { piece: 'Pieces', opening: 'Opening', formation: 'Formation', midgame: 'Midgame', endgame: 'Endgame' };
 export const levels = ['beginner', 'intermediate', 'advanced'];
@@ -30,7 +31,7 @@ const authored = [...pieceLessons, ...openingLessons, ...staticOpenings, ...rang
   ...classicFormations, ...staticFormations, ...rangingFormations, ...modernFormations, ...newFormations, ...middlegameLessons,
   ...pawnMiddlegames, ...attackMiddlegames, ...defenseMiddlegames, ...endgameLessons,
   ...matingEndgames, ...defenseEndgames, ...tempoEndgames,
-  ...advancedMiddlegames, boatRankedLesson, ...advancedEndgames, ...firstHistoricalLessons, ...middleHistoricalLessons, ...lateHistoricalLessons];
+  ...advancedMiddlegames, boatRankedLesson, ...advancedEndgames, ...firstHistoricalLessons, ...middleHistoricalLessons, ...lateHistoricalLessons, ...classicTsume];
 export const lessons = Object.keys(categories).flatMap(category =>
   levels.flatMap(level => authored.filter(lesson => lesson.category === category && lesson.level === level)));
 

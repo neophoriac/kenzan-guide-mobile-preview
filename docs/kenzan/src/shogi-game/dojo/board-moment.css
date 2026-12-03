@@ -89,6 +89,8 @@
   animation: dojo-hanko-stamp .62s cubic-bezier(.2, .9, .2, 1.15) both;
 }
 #shogi-game [data-dojo-moment-pips] { display: flex; justify-content: center; gap: .5rem; margin-block-end: 1rem; }
+/* Unsolved practice after mastery: the next thing to know, not fine print. */
+#shogi-game [data-dojo-moment-card] [data-dojo-moment-more] { margin-block: -.25rem .9rem; color: var(--ink); font-size: 1rem; font-weight: 650; }
 #shogi-game [data-dojo-moment-pips] i {
   inline-size: 16px;
   block-size: 16px;

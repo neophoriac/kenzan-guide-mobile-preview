@@ -1,6 +1,6 @@
 # Original Kenzan ranked CPU
 
-The [ranked CPU client](../../src/shogi-game/native/client.mjs) loads the original evaluator when named-opponent practice starts.
+The [native CPU client](../../src/shogi-game/native/client.mjs) loads the original evaluator for challenges and named ranked opponents in Free play. Challenge starts carry the original board, pieces in hand, supported first sides, and search profile. Challenge 4 passes the rule that removes captures to the same worker for both move search and move checks.
 The generated script exposes `createNativeShogiEngine` on its own script
 element. The engine returns a USI move or `null` for native resignation.
 Errors and cancellations reject the request.
@@ -79,9 +79,17 @@ reach a different line when its search timing or random draws differ.
 The Wasm build stores the interpreter's private registers and temporary values
 in eight-byte little-endian lanes. The generator checks the alignment of every
 scalar access and preserves the overlap between partial and full registers.
+The current default build applies the reviewed trial-move, king-check,
+move-ordering, threat scan, exchange, and dispatch ports after generating this base.
 Game RAM and the instruction image keep their original byte order. Local trace
 comparisons checked the exact move, score, RNG, board, instruction count and
-slice records across ten positions.
+1,003 slice records across twelve positions. The current build also matched
+834 retail trace rows against the mechanically compiled PowerPC reference in
+WebKit.
+
+The latest change updates only the directions a piece attacks after a trial
+move. It used 2.25% less search time by the paired median across those twelve
+positions. Three Windows WebKit cases measured reductions of 0.93–5.89%.
 
 The runtime package is an on-demand classic script containing gzip-packed
 WebAssembly and the p-code image. It works with the guide's disk-backed and
@@ -101,6 +109,11 @@ files are local research inputs.
 | WASM with faster trial-move apply and undo | `4f541988f105e4154cc8c883f52338fa196434a025843ed70a2da85bcdcdbf0a` |
 | WASM with faster attack checks and candidate scoring | `2b4f2521972fb6a6a7f1a9716f844725f22d19b5ae9e2acf91a0321077cee633` |
 | WASM with faster king-safety scans during move generation and validation | `9ad536fc5379b59bea2b61eaa1dadcd73df24b098750f23f1a473c4799ce8848` |
+| WASM with direct advancement through empty exchange directions | `f9bcc6f4c92eea599dfbea2628483db272cc6d01e7449ae8fb870bbe5cfb33c3` |
+| WASM with quiet threat scans, combined placement scores, and direct first recaptures | `7467c863480f27b61f0128ab3ad2bbe425ebb64f5206975511131aeaef4eb2f7` |
+| WASM with inlined dispatch, direct undefended-exchange returns, and sparse trial-move rays | `4eb1e2a9ba08284901d6161fabd6afb53937f563d65ab74fbc0b0eeaff69194d` |
+| WASM with combined undo hash updates and direct cleanup for non-sliding captures | `c8d1585c840c0500c22b72b021fabd0318bc16fa126f4c87b6adfafecf18a60e` |
+| WASM with sparse attack updates for arriving pieces | `153812b453b13aa57ac58263dfe5d08a5e3a64e671388bc88464ed77ae24d8cc` |
 
 The local verification covers Nukesaku's opening, successive moves, rewind and
 both first sides. It also compares Houo's first reply at original depth six.

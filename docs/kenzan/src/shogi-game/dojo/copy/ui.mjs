@@ -10,7 +10,7 @@ import { libraryArrowLegend } from './library/ui.mjs';
 export default {
   path: {
     title: 'The Path', // visible heading of the Course's chapter menu
-    tagline: 'Learn shogi from your first move to Kenzan’s challenges. Each chapter you clear raises your rank.',
+    tagline: 'Learn shogi from your first move to Kenzan’s challenges. Each chapter you clear raises your Path rank, a guide title separate from the game’s ranked ladder.',
     // The rank plate at the head of the Path. A rank rises one step per completed chapter, in any order:
     // 12-kyu with none cleared, 1-kyu after eleven, 1-dan after all twelve. A guide title only; never tied to the game.
     rank: {
@@ -71,7 +71,7 @@ export default {
 
   lesson: {
     back: 'Path',
-    backLabel: 'Back to the Path',
+    backLabel: 'Back to The Path',
     phoneBackLabel: 'Back to The Path',
     regionLabel: 'Dojo lesson',
     chapterLine: ({ n, chapter }) => `Chapter ${n} · ${chapter}`,
@@ -103,6 +103,10 @@ export default {
     // Games only.
     opponent: {
       cpu: ({ level }) => `Opponent: CPU level ${level}`,
+      // Chapter 12 games: the original Kenzan CPU with the named challenge or ranked opponent's preset.
+      kenzan: ({ name }) => `Opponent: Kenzan CPU · ${name}`,
+      // The original CPU could not run here, so the practice engine stands in at this level.
+      fallback: ({ level }) => `Opponent: CPU level ${level} (Kenzan CPU unavailable here)`,
     },
     // Done. The visible heading is doneTitle; the lesson bar already names the
     // lesson. skillComplete is the announcement for the complete form.
@@ -122,6 +126,10 @@ export default {
     },
     // Mastery card over the board. It stays until the player continues.
     masteryHeading: 'Mastered',
+    // Shown in the mastery moment when practice puzzles in the lesson are still unsolved.
+    masteryMore: ({ count }) => count === 1
+      ? 'There’s still one more practice puzzle in this lesson.'
+      : `There are still ${count} more practice puzzles in this lesson.`,
     continue: 'Continue',
     openUnsolved: 'Go to the first unsolved puzzle',
     mastered: ({ skill }) => `${skill} mastered: three clean solves.`,
@@ -133,6 +141,8 @@ export default {
     skipPuzzleNote: 'Skipping counts as a miss.',
     placementIntro: 'Solve what you can, or skip. Your answers decide which lessons are marked Known and where you start.',
     choicesLabel: 'Answers',
+    choicesHeading: 'Your answer',
+    choicesCue: 'Choose on the right →',
   },
 
   // Hints after the learner has moved in a multi-move puzzle. The exercise's
@@ -175,14 +185,14 @@ export default {
       'answer-check.capture': 'This puzzle needs you to capture the checking piece.',
       'answer-check.king': 'This puzzle needs your king to step to a safe square.',
       'answer-check.block': 'This puzzle needs a block on a square your king protects.',
-      mate: 'That isn’t checkmate. Look for a check with no answer: no escape, no capture and no block.',
+      mate: 'That doesn’t lead to checkmate in time. Look for a check that still mates within the move limit, whatever they play.',
       'win-material': 'That doesn’t win material here. Count what you take against what you can lose.',
       'save-piece': 'Your piece can still be taken for free. Move it out of reach, or protect it.',
       fork: 'This puzzle needs one move that attacks both pieces.',
       attack: 'This puzzle needs an attack on the target, made the way the instruction describes.',
-      'piece-on': 'This puzzle needs the piece on the marked square.',
+      'piece-on': 'That doesn’t finish what this puzzle asks for. Take back and check the instruction again.',
       shape: 'That move isn’t part of this shape. Move the pieces that have faded targets, or clear their way.',
-      'mate-threat': 'That doesn’t set up mate. Look for a quiet move after which you would have mate if they passed.',
+      'mate-threat': 'That doesn’t set up mate. Look for a move that isn’t check, after which you would have mate if they passed.',
       'forced-mate-threat': 'Look for a threat they can’t stop: after every reply, you still have mate.',
       'avoid-mate': 'This puzzle needs a move that stops their mate, in the way the instruction describes.',
       default: 'That doesn’t reach this puzzle’s goal. Take back and read the instruction again.',
@@ -201,7 +211,8 @@ export default {
     captures: ({ found, total, par }) => `Captures ${found} / ${total} · Par ${par}`,
     parNote: 'Par is the fewest moves that can finish this puzzle.',
     squares: ({ found, total }) => `Squares ${found} / ${total}`,
-    mate: ({ moves }) => `Mate in ${moves}`,
+    // Counts down the moves left in a mate problem, so it never contradicts the prompt's "Mate in N".
+    mate: ({ moves }) => (moves === 1 ? '1 move left' : `${moves} moves left`),
     build: ({ used, total }) => `Move ${used} of ${total}`,
   },
 
@@ -213,7 +224,7 @@ export default {
     emptyHand: 'No pieces',
     phoneHand: { opponent: 'CPU', player: 'You', empty: 'No pieces in hand' },
     notesTitle: 'Board in words',
-    keys: 'Arrow keys move between squares. Enter selects. A shows attacks and H gives a hint in puzzles. Escape cancels a selection.',
+    keys: 'Arrow keys move between squares. Enter selects. A shows attacks and H gives a hint in puzzles. At a step with answers, A and B pick an answer instead. Escape cancels a selection.',
     sourceDefault: 'Diagram source',
     legendTitle: 'What the marks mean',
     legend: {
@@ -326,15 +337,16 @@ export default {
     ['Pin', 'A piece that cannot step off its line without exposing its king.'],
     ['Skewer', 'An attack that forces a piece aside to win the one behind it.'],
     ['Striking pawn', 'A pawn dropped straight in front of an enemy piece to attack it (tataki no fu).'],
-    ['Dangling pawn', 'A pawn dropped just short of the zone, ready to promote on its next step (tarefu).'],
+    ['Dangling pawn', 'A pawn dropped where its next step can promote, usually just short of the zone (tarefu).'],
     ['Static Rook', 'Openings where the rook stays on its starting file.'],
     ['Ranging Rook', 'Openings where the rook moves across to another file.'],
     ['Climbing Silver', 'A Static Rook attack that sends the silver up the rook’s file (bōgin).'],
     ['Fourth-File Rook', 'Ranging Rook with Black’s rook on file 6, the fourth from Black’s left (shikenbisha).'],
     ['Castle', 'A shelter of guards around the king, such as Mino, Boat or Yagura.'],
     ['Edge attack', 'An attack on file 1 or 9, beside the enemy castle (hashi-zeme).'],
-    ['Head', 'The square straight in front of a piece, seen from its own side.'],
-    ['Threat of mate', 'A quiet move that sets up mate for your next turn (tsumero).'],
+    ['Head', 'The square straight in front of a piece, as its owner sees it.'],
+    ['Quiet move', 'A move that doesn’t give check. It may still capture.'],
+    ['Threat of mate', 'A quiet move, one that doesn’t give check, that sets up mate for your next turn (tsumero).'],
     ['Unstoppable threat', 'A threat of mate that no defense can stop (hisshi).'],
     ['Mate problem', 'A puzzle where every move you make is check, ending in mate (tsume shogi).'],
     ['Par', 'The fewest moves that can finish a coin or capture puzzle.'],

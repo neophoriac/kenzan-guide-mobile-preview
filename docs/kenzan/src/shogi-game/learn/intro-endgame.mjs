@@ -114,4 +114,12 @@ export const endgameIntros = {
     watch: 'If the opponent has covered your original line of attack, look for another way in before committing a major piece.',
     insight: 'Fujii later said that he looked for ways to pressure Nagase’s king because letting the difficult position continue would have made things worse.',
   },
+  T1: {
+    benefit: 'A run of sacrifices can move the king and its defenders until one open file finishes the mate.',
+    watch: 'Every move must be check. White holds every piece not on the board and can block a long check with a drop.',
+  },
+  T2: {
+    benefit: 'Dropping golds that will be captured can draw the defenders and the king onto the squares you need.',
+    watch: 'Every move must be check. White holds every piece not on the board.',
+  },
 };

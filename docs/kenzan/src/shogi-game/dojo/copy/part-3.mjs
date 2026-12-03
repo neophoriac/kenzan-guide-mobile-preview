@@ -328,7 +328,7 @@ export default {
     '9.2': {
       title: 'Strike the head',
       idea: [
-        { caption: 'The head of a gold or silver is the square straight in front of it, from its side.',
+        { caption: 'The head of a gold or silver is the square straight in front of it, as its owner sees it.',
           note: 'Their gold on 5d. Its head, 5e, is ringed.' },
         { caption: 'A protected pawn dropped on the head is hard to answer. If the defender takes it, you take the defender.',
           note: 'A pawn from your hand drops on 5e. Your gold on 5f protects it.' },
@@ -377,7 +377,7 @@ export default {
           solved: 'A knight that takes back lands on your rook’s file.',
         },
         'ch9.file.rook-joins': {
-          prompt: 'The file is open. Use it.',
+          prompt: 'The file is open. Win material with your rook.',
           hints: ['What can your rook reach now?', 'Your rook and the gold on 3d are lit.', 'Take the gold.'],
           solved: 'An open file is a road for your rook.',
         },

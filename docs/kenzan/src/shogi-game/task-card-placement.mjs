@@ -1,11 +1,18 @@
+export function taskChoiceLayout({ width, height, answerWidth, answerHeight, gap, taskHeight }) {
+  const taskWidth = width - answerWidth - gap;
+  return taskWidth > 0 && answerHeight <= height && taskHeight <= height
+    ? { placement: 'card', taskWidth }
+    : { placement: 'rail' };
+}
+
 export function taskReplyLayout({
-  width, height, taskWidth, taskHeight, taskLines, sideMinimum, sideInset, gap, lineHeight, belowGap,
+  width, height, taskWidth, taskHeight, taskLines, sideMinimum, sideInset, gap, lineHeight, belowGap, allowSide = true,
 }) {
   const sideLines = Math.floor(height / lineHeight);
   if (width <= 0 || sideLines < 1) return null;
 
   const sideWidth = width - taskWidth - gap - sideInset;
-  if (taskLines <= 2 && sideWidth >= sideMinimum) {
+  if (allowSide && taskLines <= 2 && sideWidth >= sideMinimum) {
     return { placement: 'side', lines: sideLines, width: sideWidth };
   }
 

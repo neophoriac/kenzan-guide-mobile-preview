@@ -437,7 +437,22 @@
 [data-dojo-table] .shogi-promotion-option[data-dojo-promotion='promote'] { top: calc(50% - max(100%, 2.75rem) - .15rem); }
 [data-dojo-table] .shogi-promotion[data-dojo-flipped] .shogi-promotion-option { inset-inline: auto 0; flex-direction: row-reverse; }
 [data-dojo-grid] .shogi-square:focus-visible { z-index: 6; }
-[data-dojo-hand-focus] { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* A lit piece in hand uses the board's teal hint ring, plus a teal frame so it reads at hand size. */
+[data-dojo-hand-focus] { border-color: var(--shogi-mark-teal); box-shadow: 0 0 0 2px var(--shogi-mark-teal); }
+[data-dojo-hand-focus]::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 86%;
+  block-size: 86%;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  border: 3px solid var(--shogi-mark-teal);
+  border-radius: 50%;
+  pointer-events: none;
+}
+[data-dojo-hand-focus] .shogi-hand-count { z-index: 1; }
 
 [data-dojo-lesson-response] {
   grid-area: response;

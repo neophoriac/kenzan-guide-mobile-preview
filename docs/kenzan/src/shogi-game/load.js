@@ -23,6 +23,21 @@ function loadShogiBoard(source) {
   return shogiBoardLoad;
 }
 
+// Takes the route a reload handed over (dojo/library-loader.mjs SHOGI_RESUME_KEY and SHOGI_RESUME_MS),
+// once. A route from a reload that was canceled or landed on another view expires instead.
+function takeResumeRoute(now = Date.now()) {
+  try {
+    const key = 'kenzan-guide:shogi:resume';
+    const stored = sessionStorage.getItem(key);
+    if (stored === null) return null;
+    sessionStorage.removeItem(key);
+    const { route, at } = JSON.parse(stored);
+    return typeof route === 'string' && Number.isFinite(at) && now - at >= 0 && now - at < 15000 ? route : null;
+  } catch {
+    return null;
+  }
+}
+
 function mountShogiPage(layout, chrome, signal, state, legacyAnchors) {
   const panel = layout.querySelector('[data-shogi-board]');
   const game = panel.querySelector('[data-shogi-game]');
@@ -38,6 +53,10 @@ function mountShogiPage(layout, chrome, signal, state, legacyAnchors) {
   let loading = false;
   let setOpen;
   let searchTrigger;
+  // A Shogi route handed over by a reload (dojo/library-loader.mjs SHOGI_RESUME_KEY). It replaces the
+  // address's Shogi parameters on the first visit after the reload, until the address or page changes.
+  let resumeRoute = takeResumeRoute();
+  let resumed;
 
   function closeSearch(restoreFocus = false) {
     if (!searchTrigger) return;
@@ -105,9 +124,12 @@ function mountShogiPage(layout, chrome, signal, state, legacyAnchors) {
   return {
     sync(show, query, anchor) {
       closeSearch();
-      const params = new URLSearchParams(query);
-      if (legacyAnchors.includes(anchor)) params.set('shogi', 'dojo');
-      if (anchor === 'shogi-dojo-library-browse' && !params.has('dojo-library')) params.set('dojo-library', '');
+      if (show && resumeRoute !== null) resumed = { query, anchor, search: resumeRoute };
+      resumeRoute = null;
+      if (resumed && (!show || resumed.query !== query || resumed.anchor !== anchor)) resumed = undefined;
+      const params = new URLSearchParams(resumed ? resumed.search : query);
+      if (!resumed && legacyAnchors.includes(anchor)) params.set('shogi', 'dojo');
+      if (!resumed && anchor === 'shogi-dojo-library-browse' && !params.has('dojo-library')) params.set('dojo-library', '');
       search = params.toString();
       if (show !== active) {
         active = show;

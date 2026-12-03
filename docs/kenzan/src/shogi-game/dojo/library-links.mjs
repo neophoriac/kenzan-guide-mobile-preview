@@ -1,4 +1,5 @@
 import { libraryCopy } from './library-copy.mjs';
+import { ladderOpponents, ladderLessonId } from './library-ladder.mjs';
 
 const chapterStudies = {
   1: ['P1', 'P2', 'P3', 'P4'],
@@ -11,7 +12,7 @@ const chapterStudies = {
   8: ['F1', 'O3', 'F2', 'F4'],
   9: ['M11', 'H5', 'H6', 'F13'],
   10: ['E3', 'E16', 'E17', 'E18', 'E19', 'E20', 'K1'],
-  11: ['E4', 'E5', 'E8', 'E19'],
+  11: ['E4', 'E5', 'E8', 'E19', 'T1', 'T2'],
   12: ['M23', 'K1', 'K2', 'K3', 'K4', 'K5a', 'K5b', 'K5c', 'K6a', 'K6b'],
 };
 
@@ -116,10 +117,15 @@ const basics = {
   K5c: ['12.2', '10.4'],
   K6a: ['2.2', '2.3'],
   K6b: ['12.1', '2.3'],
+  T1: ['11.3', '11.2'],
+  T2: ['11.3', '11.2'],
 };
 
+// A ranked ladder lesson shares the Course basics of the opening its first route plays.
+const ladderBasics = new Map(ladderOpponents.map(opponent => [ladderLessonId(opponent.id), opponent.routes[0].phases[0].lesson]));
+
 export function courseBasicsFor(lessonId) {
-  return basics[lessonId] ?? [];
+  return basics[lessonId] ?? basics[ladderBasics.get(lessonId)] ?? [];
 }
 
 // Compare the actual replay root and played prefix. A checkpoint is a view

@@ -23,29 +23,29 @@ export default {
     '10.1': {
       title: 'Threat of mate',
       idea: [
-        { caption: 'A threat of mate (tsumero) is a quiet move that sets up mate for your next turn. If they ignore it, you mate.',
+        { caption: 'A threat of mate (tsumero) is a quiet move, one that doesn’t give check, that sets up mate for your next turn. If they ignore it, you mate.',
           note: 'A knight from your hand drops on 3d.' },
         { caption: 'Now a gold drop on 2b would be mate, because the knight protects 2b. One answer for them: the king steps to 1b.',
           note: 'Your knight on 3d protects 2b, which is ringed. Dashed: the king can step from 1a to 1b.' },
       ],
       exercises: {
         'ch10.threat.knight-drop': {
-          prompt: 'Make a quiet move that threatens mate next turn.',
+          prompt: 'Without giving check, threaten mate next turn.',
           hints: ['You hold a gold and a knight. Which square would the gold need, and what could protect it?', 'Square 3d is lit.', 'Drop the knight on 3d.'],
           solved: 'If they ignore it, a gold drop next to the king is mate.',
         },
         'ch10.threat.horse-support': {
-          prompt: 'Make a quiet move that threatens mate next turn.',
+          prompt: 'Without giving check, threaten mate next turn.',
           hints: ['A silver drop next to the king needs protection. Which piece could give it?', 'Your bishop and 9c are lit.', 'Move the bishop to 9c and promote.'],
-          solved: 'The horse now protects the squares beside the king. A silver drop there would be mate.',
+          solved: 'With their king on 9a, a silver drop on 9b or 8b would mate. The horse protects both drop squares.',
         },
         'ch10.threat.clear-the-file': {
-          prompt: 'Make a quiet move that threatens mate next turn.',
+          prompt: 'Without giving check, threaten mate next turn.',
           hints: ['Your horse stands in front of your rook. What can it capture on the file?', 'Your horse and 9d are lit.', 'Take the pawn on 9d with the horse.'],
-          solved: 'Now you threaten mate: next turn the horse can step off the file and let the rook check.',
+          solved: 'If their king stays on file 9, move the horse to 7b. The rook gives mate and the horse covers the escapes.',
         },
         'ch10.threat.check-trap': {
-          prompt: 'Make a quiet move that threatens mate next turn.',
+          prompt: 'Without giving check, threaten mate next turn.',
           hints: ['A check is tempting. Can the king simply take your checking bishop?', 'Your bishop on 9a and 7c are lit.', 'Move the bishop to 7c.'],
           refutations: { '9c7a+': 'The king takes your horse. A check is only good if it holds.' },
           solved: 'Quiet beats loud. Now a gold drop is waiting.',
@@ -87,37 +87,37 @@ export default {
     '10.3': {
       title: 'The race',
       idea: [
-        { caption: 'Near the end, both sides attack. What matters is who can mate first.',
-          note: 'A gold from your hand on 1b would be mate. Dashed: a gold from their hand on 9h would mate you.' },
-        { caption: 'If you cannot mate first, defense comes first. One defensive move can win the race.',
-          note: 'Dashed: a gold from their hand on 9h would be mate. Your gold steps from 7h to 8h to guard it.' },
+        { caption: 'Both sides can mate in one. Mate their king before they get a turn.',
+          note: 'A gold from your hand on 1b mates their king. The dashed arrow shows a gold from their hand on 9h mating yours.' },
+        { caption: 'You have no mate in one. Guard your king first.',
+          note: 'A gold from their hand on 9h is mate. Their pawn on 8f can recapture on 8g. Your gold moves from 7h to 8h to guard 9h.' },
       ],
       exercises: {
         'ch10.race.first': {
-          prompt: 'Your move. Attack or defend?',
-          choices: { attack: { label: 'Mate now' }, defend: { label: 'Defend first' } },
-          hints: ['Can you mate in one? If so, their threat never happens.', 'Both kings are lit.', 'The mating move is shown.'],
-          miss: 'You had mate in one. Defending gave them time.',
-          solved: 'Mate ends the game. Their threat never mattered.',
+          prompt: 'Your move. Attack their king or guard yours?',
+          choices: { attack: { label: 'Mate now' }, defend: { label: 'Guard my king' } },
+          hints: ['Can you mate their king in one, before their gold drop?', 'Both kings are lit.', 'Drop your gold on 1b to mate their king.'],
+          miss: 'You could mate their king in one. Guarding yours let theirs escape.',
+          solved: 'Your gold drop mated their king first.',
         },
         'ch10.race.behind': {
-          prompt: 'Your move. Attack or defend?',
-          choices: { attack: { label: 'Attack first' }, defend: { label: 'Defend first' } },
-          hints: ['Do you have mate in one? Do they?', 'Both kings are lit.', 'The defensive move is shown.'],
-          miss: 'You have no mate yet, and their gold drop is mate. Defend first.',
-          solved: 'You stopped their mate. Now your attack has time.',
+          prompt: 'Your move. Attack their king or guard yours?',
+          choices: { attack: { label: 'Attack their king' }, defend: { label: 'Guard my king' } },
+          hints: ['Can you mate their king in one? If not, look for their gold drop.', 'Both kings are lit.', 'Move your gold from 7h to 8h to guard 9h.'],
+          miss: 'You had no mate in one. Their gold drop on 9h mated your king. Guard yours first.',
+          solved: 'Your gold now guards 9h. Their gold drop no longer mates your king.',
         },
         'ch10.race.dragon': {
-          prompt: 'Finish the game before their gold drop.',
+          prompt: 'Mate their king before their gold drop.',
           hints: ['You have mate in one. Which piece delivers it?', 'Your dragon and 2b are lit.', 'Move the dragon to 2b.'],
-          solved: 'Mate lands first.',
+          solved: 'You mated their king before the gold drop.',
         },
         'ch10.race.slow-rook': {
-          prompt: 'Their gold drop is mate. Make sure it cannot happen.',
-          hints: ['Your rook attack needs two moves. Do you have two?', 'Your gold and 8h are lit.', 'Step the gold to 8h.'],
-          refutations: { 'R*4c': 'Their gold drops on 9h. Mate, before your rook could do anything.' },
-          miss: 'Their mate is still there. Cover the square they need, take away a supporting piece, or move your king.',
-          solved: 'Mate stopped. Now you can start your own attack.',
+          prompt: 'Their gold drop can mate your king. Stop the mate.',
+          hints: ['A rook attack takes too long. Can your gold guard 9h?', 'Your gold and 8h are lit.', 'Move your gold to 8h to guard 9h.'],
+          refutations: { 'R*4c': 'Their gold drop on 9h mated your king before your rook could attack theirs.' },
+          miss: 'Their gold drop can still mate your king. Try guarding the drop square or moving your king to safety.',
+          solved: 'Their gold drop no longer mates your king.',
         },
       },
     },
@@ -125,14 +125,14 @@ export default {
       title: 'Defend with a drop',
       idea: [
         { caption: 'Your hand defends too. A drop can guard the square they need for mate.',
-          note: 'Dashed: a gold from their hand on 9h would be mate. A gold from your hand drops on 8h to guard it.' },
+          note: 'A gold from their hand on 9h or 8h is mate. A gold from your hand on 8h fills one square and guards the other.' },
         { caption: 'Or a drop fills the very square their attack needs, so it cannot land.',
           note: 'Dashed: a rook from their hand on 3i would be mate. 3i is ringed: a pawn from your hand dropped there fills it first.' },
       ],
       exercises: {
         'ch10.survive.gold': {
           prompt: 'Stop the mate with a drop.',
-          hints: ['Where would their gold land for mate? Which drop guards it?', 'Square 8h is lit.', 'Drop the gold on 8h.'],
+          hints: ['Their gold can mate on 9h or 8h. Find a drop that stops both.', 'Square 8h is lit.', 'Drop the gold on 8h.'],
           miss: 'This puzzle needs a drop that stops their gold drop from mating.',
           solved: 'Their gold drop no longer mates.',
         },
@@ -150,7 +150,7 @@ export default {
         },
         'ch10.survive.two-squares': {
           prompt: 'Stop the mate with a drop.',
-          hints: ['Their gold could mate from more than one square. Which single drop covers them all?', 'Square 8h is lit.', 'Drop the gold on 8h.'],
+          hints: ['Their gold could mate from more than one square. Find one drop that covers them all.', 'Square 8h is lit.', 'Drop the gold on 8h.'],
           refutations: { 'G*9h': 'Their gold drops on 8i instead. Mate from the side you did not guard.' },
           solved: 'One gold drop fills or guards every square their gold needed.',
         },
@@ -177,7 +177,7 @@ export default {
         'ch11.mate-1.rook-from-distance': {
           prompt: 'Mate in 1.',
           hints: mateHints('A rook can check from far away. Which rank traps the king?', 'Rank a is lit.', 'The mating move is shown.'),
-          solved: 'The rook holds the back rank. Your silver covers the square below.',
+          solved: 'The rook holds the back rank. Your silver covers the squares below.',
         },
         'ch11.mate-1.rook-support': {
           prompt: 'Mate in 1.',
@@ -294,6 +294,7 @@ export default {
         'ch11.mate-5.rook-and-lance': {
           prompt: 'Mate in 5.',
           hints: mateHints('A rook drop on file 8 starts the chase. Where will the king run?', 'Square 8f is lit.', 'The first check is shown.'),
+          missFor: { 'L*7f': 'On 7f your lance gets in the way of one of your own pieces. Where else on file 7 could it give check?' },
           solved: 'Checkmate. Rook and lance herded the king into a net.',
         },
         'ch11.mate-5.knight-drop': {

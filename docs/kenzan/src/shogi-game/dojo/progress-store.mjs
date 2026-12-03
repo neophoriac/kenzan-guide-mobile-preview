@@ -1,6 +1,6 @@
 import { reviewBox } from './schedule.mjs';
 import {
-  DOJO_PROGRESS_KEY as KEY, emptyProgress, mergeProgress, mergeProgressValues, parseProgress, readLibraryLesson, readSkillRecord,
+  DOJO_PROGRESS_KEY as KEY, emptyProgress, mergeProgress, mergeProgressValues, libraryRecord, parseProgress, readLibraryLesson, readSkillRecord,
 } from './progress.mjs';
 
 export function createDojoProgressStore({
@@ -75,10 +75,14 @@ export function createDojoProgressStore({
   return {
     get, get snapshot() { return progress; }, get clearRevision() { return clearRevision; },
     getLibrary: id => readLibraryLesson(progress, id),
-    openLibraryLesson(id) {
+    // `rowId` is given when one row is opened on its own, such as a ladder route.
+    openLibraryLesson(id, rowId) {
       return updateLibrary(id, record => {
         const openedAt = Math.max(now(), record.openedAt ?? -Infinity);
-        return openedAt === record.openedAt ? record : { ...record, openedAt };
+        const rows = record.openedRows ?? [];
+        const openedRows = rowId && !rows.includes(rowId) ? [...rows, rowId] : rows;
+        return openedAt === record.openedAt && openedRows === rows ? record
+          : libraryRecord(record.done, openedAt, openedRows);
       });
     },
     completeLibraryLine(id, completionId) {

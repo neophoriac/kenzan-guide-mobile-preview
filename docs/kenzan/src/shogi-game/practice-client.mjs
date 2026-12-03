@@ -4,14 +4,16 @@ import { createLishogiEngine, supportsLishogi } from './lishogi-engine.mjs';
 import { createPetiteEngine } from './petite-engine.mjs';
 import { createFairyEngine, supportsFairy } from './fairy-engine.mjs';
 import { createKenzanEngine, supportsKenzan, supportsKenzanPosition } from './kenzan-engine.mjs';
-import { supportsShogiWorker } from './worker-engine.mjs';
-import { BUILT_IN_NAME, FAIRY_NAME, KENZAN_NAME, LISHOGI_NAME, PETITE_NAME } from './engine-names.mjs';
+import { createLesserpyonEngine } from './lesserpyon-engine.mjs';
+import { ShogiWorkerStartupError, supportsShogiWorker } from './worker-engine.mjs';
+import { BUILT_IN_NAME, FAIRY_NAME, KENZAN_NAME, LESSERPYON_NAME, LISHOGI_NAME, PETITE_NAME } from './engine-names.mjs';
 
 const FAIRY = { id: 'fairy', name: FAIRY_NAME, create: createFairyEngine, supports: supportsFairy };
 const PETITE = { id: 'petite', name: PETITE_NAME, create: createPetiteEngine, supports: supportsShogiWorker, canResign: true };
 const LISHOGI = { id: 'lishogi', name: LISHOGI_NAME, create: createLishogiEngine, supports: supportsLishogi, canResign: true };
 const KENZAN = { id: 'kenzan', name: KENZAN_NAME, create: createKenzanEngine, supports: supportsKenzan };
-const ENGINES = [LISHOGI, PETITE, FAIRY, KENZAN];
+const LESSERPYON = { id: 'lesserpyon', name: LESSERPYON_NAME, create: createLesserpyonEngine, supports: supportsShogiWorker };
+const ENGINES = [LISHOGI, PETITE, FAIRY, KENZAN, LESSERPYON];
 
 function runWorker(position, options) {
   const { signal, history = [], onProgress, ...search } = options;
@@ -96,6 +98,7 @@ export function createPracticeEngine() {
     const automatic = position.capturesToHand ? standard : [FAIRY];
     const selected = ENGINES.find(engine => engine.id === preference);
     const compatible = selected === KENZAN ? !analysis && supportsKenzanPosition(position, start)
+      : selected === LESSERPYON ? !analysis && position.capturesToHand
       : position.capturesToHand || selected === FAIRY;
     const list = selected && compatible
       ? new Set([selected, ...automatic])
@@ -139,12 +142,13 @@ export function createPracticeEngine() {
         const move = await attempt.engine.chooseMove({ position, start, moves, skill, depth, tuning, seed, signal, onProgress });
         signal?.throwIfAborted();
         if (legal.includes(move) || (move === null && !suggest && engine.canResign)) return move;
-      } catch {
+      } catch (error) {
+        if (engine === LESSERPYON && error instanceof ShogiWorkerStartupError) unavailable.add(engine);
         // Unavailable and invalid engines leave the same position for the next attempt.
       }
       if (attempt && active === attempt) closeEngine();
       signal?.throwIfAborted();
-      if (engine !== KENZAN) unavailable.add(engine);
+      if (engine !== KENZAN && engine !== LESSERPYON) unavailable.add(engine);
     }
     closeEngine();
     onEngine?.(fallbackName(preference));

@@ -16,9 +16,9 @@ const cardCopy = {
 };
 
 /** CSS-pixel sizing for the text in the peek. The board owns the available room. */
-export function fitPhoneCard(room, wanted, { normal, tight, line, safe }) {
+export function fitPhoneCard(room, wanted, { normal, tight, line, safe, answerHeight = 0 }) {
   const height = ({ handle, controls, gap, padding }, task, response) =>
-    handle + controls + padding + safe + (task + response) * line +
+    handle + Math.max(controls, answerHeight) + padding + safe + (task + response) * line +
       gap * (Number(task > 0) + Number(response > 0));
   const compact = height(normal, 1, 1) > room;
   const metrics = compact ? tight : normal;
@@ -38,13 +38,26 @@ export function fitPhoneCard(room, wanted, { normal, tight, line, safe }) {
 export function createPhoneCardReadingGate() {
   const opened = new Set();
   let previous;
-  return (task, cut, canOpen) => {
-    if (!task || task === previous) return false;
+  return (task, cut, state, canOpen) => {
+    if (task === previous) return;
     previous = task;
-    if (!cut || !canOpen || opened.has(task)) return false;
+    if (!cut && state === 'reading') return 'peek';
+    if (!task || !cut || !canOpen || state !== 'peek' || opened.has(task)) return;
     opened.add(task);
-    return true;
+    return 'reading';
   };
+}
+
+export function phoneCardReadingLayout({ taskHeight, responseHeight, fit, line, handle, safe, padding, gap, answerHeight }) {
+  return {
+    cut: taskHeight > fit.task * line + .5 || responseHeight > fit.response * line + .5,
+    needed: handle + safe + padding + gap + taskHeight + responseHeight
+      + (taskHeight && responseHeight ? gap : 0) + 44 + (answerHeight ? gap + answerHeight : 0),
+  };
+}
+
+export function phoneCardActionsVisible(state, hasAnswers) {
+  return state === 'peek' || (state === 'reading' && hasAnswers);
 }
 
 export function closeShogiPhoneCard(control) {
@@ -62,6 +75,7 @@ function phoneNode(document, tag, role) {
 
 function taskText(task) {
   const text = task.querySelector('[data-shogi-task-text]') ?? task;
+  if (task.hidden || text.hidden) return '';
   return [...text.childNodes].map(node => node.nodeName === 'BR' ? '\n' : node.textContent).join('').trim();
 }
 
@@ -84,7 +98,7 @@ function measureTaskLines(slot, tasks, width, line) {
 
 export function mountShogiPhoneCard(root, {
   workspace, task, panel, title, extras = [], extrasBefore, legend,
-  tasks = [], taskIdentity, responseText = () => '', actions = () => [], progress,
+  tasks = [], taskIdentity, responseText = () => '', actions = () => [], choices = () => [], choiceLabel, progress,
   // Lessons raise a clipped instruction automatically; game status lines only show Read all.
   autoRead = () => false,
 }, signal) {
@@ -110,7 +124,7 @@ export function mountShogiPhoneCard(root, {
   const measure = phoneNode(document, 'div', 'measure');
   const taskSample = phoneNode(document, 'span', 'task');
   const responseSample = phoneNode(document, 'span', 'response');
-  const canAutoOpen = createPhoneCardReadingGate();
+  const readingTransition = createPhoneCardReadingGate();
   const homes = new Map();
   const background = new Map();
   const proxies = new Map();
@@ -121,6 +135,7 @@ export function mountShogiPhoneCard(root, {
   let suppressClickUntil = 0;
   let fitKey;
   let fitting;
+  let answerHeight = 0;
   let appliedFit;
   let geometry;
   let cut = false;
@@ -184,7 +199,7 @@ export function mountShogiPhoneCard(root, {
   }
   move(legend, body);
 
-  function syncAction({ button, primary, iconOnly, icon }) {
+  function syncAction({ button, primary, iconOnly, icon, choice = false }) {
     let proxy = proxies.get(button);
     if (!proxy) {
       proxy = phoneNode(document, 'button', 'action');
@@ -195,9 +210,10 @@ export function mountShogiPhoneCard(root, {
       }, listen);
       proxies.set(button, proxy);
     }
-    const label = button.textContent.trim();
+    const labelNode = choice ? button.querySelector('[data-dojo-choice-label], [data-shogi-choice-label]') ?? button : button;
+    const label = labelNode.textContent.trim();
     const name = button.getAttribute('aria-label') ?? label;
-    const picture = icon ?? button.querySelector('svg');
+    const picture = choice ? null : icon ?? button.querySelector('svg');
     const visibleLabel = iconOnly && picture ? '' : label || name;
     const signature = (picture?.outerHTML ?? '') + '\n' + visibleLabel;
     if (proxy.dataset.content !== signature) {
@@ -209,34 +225,54 @@ export function mountShogiPhoneCard(root, {
     proxy.disabled = button.disabled || button.getAttribute('aria-disabled') === 'true';
     proxy.title = button.title || name;
     proxy.setAttribute('aria-label', name);
-    proxy.toggleAttribute('data-primary', primary);
+    const shortcut = choice && button.getAttribute('aria-keyshortcuts');
+    if (shortcut) proxy.setAttribute('aria-keyshortcuts', shortcut);
+    else proxy.removeAttribute('aria-keyshortcuts');
+    proxy.toggleAttribute('data-shogi-phone-card-choice', choice);
+    proxy.toggleAttribute('data-primary', Boolean(primary));
     proxy.toggleAttribute('data-icon-only', !visibleLabel);
     return proxy;
   }
 
   function mirror() {
     const prompt = taskText(task);
-    const response = responseText() ?? '';
-    const copyChanged = previewTask.textContent !== prompt || previewResponse.textContent !== response;
-    if (copyChanged) {
-      previewTask.textContent = taskSample.textContent = prompt;
-      previewResponse.textContent = responseSample.textContent = response;
+    const response = responseText()?.trim() ?? '';
+    if (previewTask.textContent !== prompt) previewTask.textContent = taskSample.textContent = prompt;
+    if (previewResponse.textContent !== response) previewResponse.textContent = responseSample.textContent = response;
+    previewTask.hidden = !prompt;
+    previewResponse.hidden = !response;
+    const answers = choices().filter(button => !button.hidden);
+    previewActions.toggleAttribute('data-shogi-phone-card-choices', answers.length > 0);
+    syncActionVisibility();
+    if (answers.length && choiceLabel) {
+      previewActions.setAttribute('role', 'group');
+      previewActions.setAttribute('aria-label', choiceLabel);
+    } else {
+      previewActions.removeAttribute('role');
+      previewActions.removeAttribute('aria-label');
     }
-    applyFit();
-    if (copyChanged) fitReading();
-    const controls = actions().filter(({ button }) => button && !button.hidden).slice(0, 3);
-    const next = controls.map((control, index) => syncAction({ primary: index === 0, ...control }));
+    const next = answers.length
+      ? answers.map(button => syncAction({ button, choice: true }))
+      : actions().filter(({ button }) => button && !button.hidden).slice(0, 3)
+        .map((control, index) => syncAction({ primary: index === 0, ...control }));
     const old = [...previewActions.children];
+    // Measure after the new copy and controls have reached the same frame.
+    refreshFit();
     if (old.length === next.length && old.every((button, index) => button === next[index])) return;
     const focusIndex = old.indexOf(document.activeElement);
     previewActions.replaceChildren(...next);
-    if (focusIndex >= 0 && state === 'peek') {
+    if (focusIndex >= 0) {
       const target = next[Math.min(focusIndex, next.length - 1)];
-      (target && !target.disabled ? target : handle).focus({ preventScroll: true });
+      (target && !target.disabled && !previewActions.hidden ? target : state === 'reading' ? back : handle)
+        .focus({ preventScroll: true });
     }
     for (const button of proxies.keys()) {
       if (!button.isConnected) proxies.delete(button);
     }
+  }
+
+  function syncActionVisibility() {
+    previewActions.hidden = !phoneCardActionsVisible(state, previewActions.hasAttribute('data-shogi-phone-card-choices'));
   }
 
   function write(position) {
@@ -274,6 +310,7 @@ export function mountShogiPhoneCard(root, {
       handle.setAttribute('aria-label', expanded ? cardCopy.collapse : cardCopy.expand);
       body.inert = !expanded;
       back.hidden = !reading;
+      syncActionVisibility();
       readAll.hidden = state !== 'peek' || !cut;
       if (state !== 'peek') {
         if (window.getComputedStyle(root).overflowY === 'auto') {
@@ -292,7 +329,8 @@ export function mountShogiPhoneCard(root, {
       }
       if (!reading) previewCopy.scrollTop = 0;
       if (restoreFocus) {
-        const target = primary ? previewActions.querySelector('[data-primary]:not(:disabled)') : reading ? back : handle;
+        const target = primary ? previewActions.querySelector(':is([data-primary], [data-shogi-phone-card-choice]):not(:disabled)')
+          : reading ? back : handle;
         (target ?? handle).focus({ preventScroll: true });
       }
     }
@@ -429,36 +467,47 @@ export function mountShogiPhoneCard(root, {
     const style = window.getComputedStyle(card);
     const number = name => parseFloat(style.getPropertyValue('--shogi-phone-card-' + name)) || 0;
     const safe = parseFloat(style.paddingBottom) || 0;
-    const key = [room, width, height, safe].join();
-    if (key === fitKey || !width || !height) return;
-    fitKey = key;
-    if (drag) finishDrag(true);
-    const line = number('line');
-    const metrics = prefix => ({ handle: number(prefix + '-handle'), controls: number(prefix + '-controls'),
-      gap: number(prefix + '-gap'), padding: number(prefix + '-padding') });
-    const textWidth = Math.max(0, width - number('inline-padding') * 2);
-    const normal = metrics('normal');
-    const tight = metrics('tight');
-    const wanted = measureTaskLines(slot, tasks, textWidth, line);
-    fitting = fitPhoneCard(room, wanted, { normal, tight, line, safe });
-    const full = Math.max(height, room);
-    geometry = { room, height, full, line, safe, metrics: fitting.compact ? tight : normal };
-    measure.style.inlineSize = textWidth + 'px';
-    slot.removeAttribute('data-settling');
-    card.toggleAttribute('data-compact', fitting.compact);
-    card.style.setProperty('--shogi-phone-card-height', full + 'px');
-    card.style.setProperty('--shogi-phone-card-peek', fitting.peek + 'px');
-    stops.peek = full - room;
+    if (previewActions.hasAttribute('data-shogi-phone-card-choices')) {
+      // Expanded uses the originals in the body. Keep the last peek row
+      // height until the proxies are visible again.
+      const measured = Math.ceil(previewActions.getBoundingClientRect().height);
+      answerHeight = measured || answerHeight || number('answer-controls');
+    } else {
+      answerHeight = 0;
+    }
+    const key = [room, width, height, safe, answerHeight].join();
+    if (!width || !height) return;
+    const refit = key !== fitKey;
+    if (refit) {
+      fitKey = key;
+      if (drag) finishDrag(true);
+      const line = number('line');
+      const metrics = prefix => ({ handle: number(prefix + '-handle'), controls: number(prefix + '-controls'),
+        gap: number(prefix + '-gap'), padding: number(prefix + '-padding') });
+      const textWidth = Math.max(0, width - number('inline-padding') * 2);
+      const normal = metrics('normal');
+      const tight = metrics('tight');
+      const wanted = measureTaskLines(slot, tasks, textWidth, line);
+      fitting = fitPhoneCard(room, wanted, { normal, tight, line, safe, answerHeight });
+      const full = Math.max(height, room);
+      geometry = { room, height, full, line, safe, metrics: fitting.compact ? tight : normal };
+      measure.style.inlineSize = textWidth + 'px';
+      slot.removeAttribute('data-settling');
+      card.toggleAttribute('data-compact', fitting.compact);
+      card.style.setProperty('--shogi-phone-card-height', full + 'px');
+      card.style.setProperty('--shogi-phone-card-peek', fitting.peek + 'px');
+      if (answerHeight) card.style.setProperty('--shogi-phone-card-controls', answerHeight + 'px');
+      else card.style.removeProperty('--shogi-phone-card-controls');
+      stops.peek = full - room;
+    }
     applyFit();
-    if (!fitReading()) display(state, { animate: false, restoreFocus: false });
+    if (!fitReading() && refit) display(state, { animate: false, restoreFocus: false });
     card.setAttribute('data-measured', '');
   }
 
   function applyFit() {
-    const response = Boolean(previewResponse.textContent.trim());
-    previewResponse.hidden = !response;
     if (!fitting) return;
-    const sizes = response ? fitting.withReply : fitting.withoutReply;
+    const sizes = previewResponse.hidden ? fitting.withoutReply : fitting.withReply;
     if (sizes === appliedFit) return;
     appliedFit = sizes;
     card.style.setProperty('--shogi-phone-card-task-lines', sizes.task);
@@ -470,24 +519,29 @@ export function mountShogiPhoneCard(root, {
     if (!geometry || !appliedFit) return false;
     const { room, height, full, line, safe, metrics: { handle: handleHeight, gap, padding } } = geometry;
     const prompt = taskSample.textContent;
-    const taskHeight = taskSample.getBoundingClientRect().height;
-    const responseHeight = responseSample.getBoundingClientRect().height;
-    cut = taskHeight > appliedFit.task * line + .5 || responseHeight > appliedFit.response * line + .5;
+    const taskHeight = previewTask.hidden ? 0 : taskSample.getBoundingClientRect().height;
+    const responseHeight = previewResponse.hidden ? 0 : responseSample.getBoundingClientRect().height;
+    const layout = phoneCardReadingLayout({
+      taskHeight, responseHeight, fit: appliedFit, line, handle: handleHeight, safe, padding, gap, answerHeight,
+    });
+    cut = layout.cut;
     readAll.hidden = state !== 'peek' || !cut;
-    const needed = handleHeight + safe + padding + gap + taskHeight + responseHeight
-      + (taskHeight && responseHeight ? gap : 0) + 44;
+    const { needed } = layout;
     const readingHeight = Math.min(height, Math.max(room, needed));
     stops.reading = Math.min(stops.peek, full - readingHeight);
     card.style.setProperty('--shogi-phone-card-reading', Math.max(0, readingHeight - handleHeight - safe) + 'px');
     card.toggleAttribute('data-reading-scroll', needed > height);
-    const identity = taskIdentity?.() ?? prompt;
-    const autoOpen = prompt && autoRead() && canAutoOpen(identity, cut, state === 'peek' && !drag && !root.querySelector('dialog[open]'));
-    if (autoOpen) {
-      display('reading', { animate: card.hasAttribute('data-measured'), restoreFocus: false });
+    const identity = prompt && (taskIdentity?.() ?? prompt);
+    const next = readingTransition(identity, cut, state, autoRead() && !drag && !root.querySelector('dialog[open]'));
+    const animate = card.hasAttribute('data-measured');
+    if (next === 'peek') {
+      close({ animate, restoreFocus: document.activeElement === back, primary: true });
+    } else if (next === 'reading') {
+      display(next, { animate, restoreFocus: false });
     } else if (state === 'reading' && !drag) {
       write(stops.reading);
     }
-    return Boolean(autoOpen);
+    return Boolean(next);
   }
 
   function refreshFit() {
@@ -497,13 +551,14 @@ export function mountShogiPhoneCard(root, {
   const resize = new window.ResizeObserver(refreshFit);
   resize.observe(slot);
   resize.observe(root);
+  resize.observe(previewActions);
   window.addEventListener('resize', refreshFit, listen);
   window.visualViewport?.addEventListener('resize', refreshFit, listen);
   document.fonts?.ready.then(() => { fitKey = undefined; refreshFit(); });
   const observer = new window.MutationObserver(mirror);
   for (const element of [task, panel]) observer.observe(element, {
     subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['hidden', 'disabled', 'aria-disabled', 'aria-label', 'title', 'data-dojo-primary', 'data-dojo-action'],
+    attributeFilter: ['hidden', 'disabled', 'aria-disabled', 'aria-label', 'aria-keyshortcuts', 'title', 'data-dojo-primary', 'data-dojo-action'],
   });
   mirror();
   refreshFit();

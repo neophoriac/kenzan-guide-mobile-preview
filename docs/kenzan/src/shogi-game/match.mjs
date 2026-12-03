@@ -26,7 +26,7 @@ export class ShogiMatch {
   get outcome() {
     if (this.resigned) return { winner: 'b', reason: 'resignation' };
     if (!this.#retailRepetition) return getOutcome(this.position, this.positions);
-    // Ranked starts have no preset ply offset. The retail controller checks
+    // The practice presets start at move one. The retail controller checks
     // the 500-ply limit after Kiryu commits a move, before starting CPU search.
     const limit = this.positions[0].turn === 'b' ? 501 : 500;
     if (this.moves.length >= limit) return { winner: 'b', reason: 'move-limit' };

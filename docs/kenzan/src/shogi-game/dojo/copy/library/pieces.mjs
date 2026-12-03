@@ -105,7 +105,7 @@ export default {
         moves: {
           '1 L*1f': { ask: 'Where can a lance attack the knight on 1a from out of the gold’s reach?', say: 'The lance on 1f attacks all the way up the file to the knight. White’s gold on 2b can’t reach it.' },
           '2 5a6a': { label: 'White leaves the knight', say: 'White moves the king and leaves the knight on the open file.' },
-          '3 1f1a+': { ask: 'The file is open. What can the lance take?', say: 'The lance runs up the file, takes the knight and must promote: on the last row it would have no move left.' },
+          '3 1f1a+': { ask: 'The file is open. What can the lance take?', say: 'The lance runs up the file, takes the knight and must promote: on the last rank it would have no move left.' },
         },
         finish: 'The example stops here. The lance used the whole file to win the knight.',
       },

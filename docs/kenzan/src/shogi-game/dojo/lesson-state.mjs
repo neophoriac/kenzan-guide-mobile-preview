@@ -83,7 +83,7 @@ function puzzleActions(attempt, { moving, disabled, queueMode, answer, detached 
 }
 
 export function lessonState({ run, skill, record = EMPTY_SKILL, watched = false, moving = false,
-  boardPosition, marks, answer, detached = false }) {
+  boardPosition, marks, answer, detached = false, opponentFallback = false }) {
   const { phase, frame = 0, attempt, queueMode, queueIndex = 0, queueTotal } = run;
   const copy = skillCopy(skill.id);
   const chapter = chapterFor(skill);
@@ -157,7 +157,11 @@ export function lessonState({ run, skill, record = EMPTY_SKILL, watched = false,
     notes: boardPosition ? (marks ?? attempt.marks()).map(mark => markCopy(mark, boardPosition, attempt.history[0])).filter(Boolean) : [],
     source: exercise.source ?? model.source,
     variantNote: exercise.variantOf ? ui.generated.variantNote : undefined,
-    opponent: game ? text.opponent.cpu({ level: exercise.level }) : undefined,
+    opponent: !game ? undefined : exercise.cpu && opponentFallback
+      ? text.opponent.fallback({ level: exercise.level })
+      : exercise.cpu
+      ? text.opponent.kenzan({ name: exercise.cpu.rank ? `${exercise.cpu.name}, ${exercise.cpu.rank}` : exercise.cpu.name })
+      : text.opponent.cpu({ level: exercise.level }),
     mastered,
   };
 }

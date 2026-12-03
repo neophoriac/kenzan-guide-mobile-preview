@@ -16,6 +16,14 @@ The guide uses it in three places:
 - **Move suggestions.** Hints for your own moves, when you choose Kenzan CPU there. The same controls apply.
 - **Named ranked opponents.** Playing a ranked opponent such as Houo uses that opponent’s own installed settings, so the Fine tune controls do not apply.
 
+## Where the program comes from
+
+Sega didn’t write Kenzan’s shogi CPU from scratch. The staff roll credits Usapyon Software Studio and Yasuhiro Ike for program cooperation, and the Shogi module itself names one of its thinking styles USAPYON. Ike is a computer shogi programmer. His engine Usapyon has entered computer shogi tournaments since 2001, and in 2007 he published Lesserpyon, a simpler engine written for people learning to program shogi.
+
+Comparing Kenzan’s code with Ike’s public releases shows the family resemblance. Kenzan uses the same board layout and move tables as Lesserpyon, and nearly the same square values for golds and silvers. Its values for unpromoted pieces on the board match Usapyon’s tournament releases from 2002 onward. Sega’s version then went its own way, with new values for pawns in hand and for promoted pawns, lances and knights, its own search limits and the eleven playing profiles described below.
+
+An earlier form of the same engine is already on the Japanese PS2 release of Yakuza 2 from July 2007, and Yakuza 3 keeps Kenzan’s version. Kenzan’s CPU is therefore one stage of an engine that runs through several Yakuza games. Which version of Ike’s code Sega started from is still unknown. You can play Lesserpyon in the guide too. The Engines tab explains how it differs.
+
 ## From the board to a decision
 
 On its turn the CPU works through four steps.

@@ -7,7 +7,7 @@ function squareAtPoint(rect, x, y, squareAt) {
   return squareAt(rank * 9 + file);
 }
 
-export function mountBoardInput({ surface, board, squareAt, getIntent, showTargets, onDrop, signal,
+export function mountBoardInput({ surface, board, squareAt, getIntent, showTargets, onDrop, createActor, signal,
   dataAttribute = name => `data-${name}` }) {
   let press;
   let suppressClick = false;
@@ -21,6 +21,7 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
       ? { left: x - width / 2, top: y - height * 1.75 }
       : { left: drag.rect.left + x - drag.x, top: drag.rect.top + y - drag.y };
     drag.ghost.style.translate = `${drag.position.left}px ${drag.position.top}px`;
+    drag.actor?.paintOnBoard(drag.boardRect, drag.position.left + width / 2, drag.position.top + height / 2);
   }
 
   function placeReticle(drag, target) {
@@ -43,6 +44,11 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     return new DOMRect(drag.position.left, drag.position.top, drag.rect.width, drag.rect.height);
   }
 
+  function removeGhost(drag) {
+    if (drag?.actor) drag.actor.dispose();
+    else drag?.ghost?.remove();
+  }
+
   function clearPress() {
     const current = press;
     press = undefined;
@@ -55,10 +61,10 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
 
   function cancel() {
     if (press?.ghost) suppressClick = true;
-    press?.ghost?.remove();
+    removeGhost(press);
     if (returning) {
       returning.motion.cancel();
-      returning.ghost.remove();
+      removeGhost(returning);
       returning.button.classList.remove('shogi-drag-returning');
     }
     returning = undefined;
@@ -89,9 +95,10 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
       if (distance < (event.pointerType === 'touch' ? 8 : 4)) return;
       current.rect = current.image.getBoundingClientRect();
       current.boardRect = board.getBoundingClientRect();
-      current.ghost = current.image.cloneNode();
+      current.actor = createActor?.(current.image, current.rect);
+      current.ghost = current.actor?.element ?? current.image.cloneNode();
       current.ghost.classList.add('shogi-drag-piece');
-      current.ghost.style.filter = getComputedStyle(current.image).filter;
+      if (!current.actor) current.ghost.style.filter = getComputedStyle(current.image).filter;
       current.ghost.style.width = `${current.rect.width}px`;
       current.ghost.style.height = `${current.rect.height}px`;
       if (current.lifted) {
@@ -127,24 +134,29 @@ export function mountBoardInput({ surface, board, squareAt, getIntent, showTarge
     const from = ghostBox(current);
     current.ghost.removeAttribute('data-shogi-lifted');
     if (current.move.has(target) && onDrop(current.origin, target, from)) {
-      current.ghost.remove();
+      removeGhost(current);
       return;
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      current.ghost.remove();
+      removeGhost(current);
       return;
     }
     current.button.classList.add('shogi-drag-returning');
-    const motion = current.ghost.animate({ translate: [
+    current.actor?.settleAt(current.rect, current.boardRect);
+    const translate = current.actor ? [
+      `${from.left - current.rect.left}px ${from.top - current.rect.top}px`, '0px 0px',
+    ] : [
       `${from.left}px ${from.top}px`, `${current.rect.left}px ${current.rect.top}px`,
-    ] }, { duration: 150, easing: 'ease-out', fill: 'forwards' });
+    ];
+    const motion = current.ghost.animate({ translate }, { duration: 150, easing: 'ease-out', fill: 'forwards' });
+    current.actor?.follow(motion, current.boardRect, from, current.rect);
     motion.finished.catch(() => {}).finally(() => {
-      current.ghost.remove();
+      removeGhost(current);
       if (returning?.ghost !== current.ghost) return;
       returning = undefined;
       current.button.classList.remove('shogi-drag-returning');
     });
-    returning = { ghost: current.ghost, button: current.button, motion };
+    returning = { ghost: current.ghost, actor: current.actor, button: current.button, motion };
   }, { signal });
 
   // A long press on a piece must not select text or open the context menu;

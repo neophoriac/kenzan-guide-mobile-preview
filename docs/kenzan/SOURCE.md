@@ -29,9 +29,11 @@ worked example. File selection and ZIP validation belong to
 and Apply flow.
 
 Shogi route and artwork data live in [`data/shogi/`](data/shogi/). The board
-loads the original ranked evaluator only for named opponents in Free play.
+loads the original evaluator for named ranked opponents and challenges in Free
+play, or when you select Kenzan CPU for general practice or hints.
 See the [native Shogi notes](docs/research/shogi-native.md) for source identity,
-replay verification and timing limits.
+replay verification and timing limits, and the [ranked tactics comparison](docs/research/shogi-ranked-learn.md)
+for move sequences and Learn examples.
 
 ## Build scope
 

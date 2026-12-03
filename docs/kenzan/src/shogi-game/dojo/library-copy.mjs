@@ -4,10 +4,21 @@ import castles from './copy/library/castles.mjs';
 import middle from './copy/library/middle.mjs';
 import endgame from './copy/library/endgame.mjs';
 import kenzan from './copy/library/kenzan.mjs';
+import classics from './copy/library/classics.mjs';
+import ladderA from './copy/library/ladder-a.mjs';
+import ladderB from './copy/library/ladder-b.mjs';
+import ladderC from './copy/library/ladder-c.mjs';
+import ladderD from './copy/library/ladder-d.mjs';
 import sources from './copy/library/sources.mjs';
+import ladderPrep from './copy/library/ladder-prep.mjs';
 import { hasLibraryPrefix } from './library-itinerary.mjs';
 
-export const libraryCopy = { ...pieces, ...openings, ...castles, ...middle, ...endgame, ...kenzan };
+export const libraryCopy = { ...pieces, ...openings, ...castles, ...middle, ...endgame, ...kenzan, ...classics,
+  ...ladderA, ...ladderB, ...ladderC, ...ladderD };
+
+// The goal of a route's phase, shown when a game against the opponent leaves the route.
+export const ladderGoal = (opponentId, rowId, phase) => ladderPrep[opponentId]?.routes[rowId]?.goals[phase];
+export const ladderPrepCopy = opponentId => ladderPrep[opponentId];
 
 export const librarySourceTitle = ({ title, url }) => sources.titles[url] ?? title;
 export const libraryRecordYear = record => record?.event.match(/\b\d{4}\b/)?.[0];

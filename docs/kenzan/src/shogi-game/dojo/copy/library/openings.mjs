@@ -26,14 +26,14 @@ export default {
     title: 'Trade a pawn to free your rook',
     goal: 'Push your rook’s pawn all the way and trade it, so the rook can see down its file. Then pull the rook back to safety.',
     about: {
-      why: 'The trade opens the 2 file for your rook and puts a pawn in your hand for later.',
+      why: 'The trade opens file 2 for your rook and puts a pawn in your hand for later.',
       watch: 'Check what guards 2d before you trade. If White’s bishop can reach it, taking back with the rook loses the rook. Nukesaku punished exactly that in a recorded Kenzan game.',
     },
     lines: {
       main: {
         name: 'The trade works',
         moves: {
-          '1 2g2f': { ask: 'Which pawn stands in front of your rook?', say: 'The rook’s pawn steps to 2f, the first step of the rook’s attack up the 2 file.' },
+          '1 2g2f': { ask: 'Which pawn stands in front of your rook?', say: 'The rook’s pawn steps to 2f, the first step of the rook’s attack up file 2.' },
           '2 8c8d': { label: 'White pushes its rook pawn', say: 'White starts the same plan on its own rook’s file.' },
           '3 2f2e': { ask: 'Keep the pawn moving. Where does it go next?', say: 'The pawn reaches 2e, one step from White’s pawn on 2c.' },
           '4 8d8e': { say: 'White’s rook pawn advances too. Both sides are racing up their rook files.' },
@@ -181,7 +181,7 @@ export default {
           '14 5a4a': { say: 'White’s king steps toward its castle.' },
           '15 5i6i': { ask: 'Your king starts its walk. Which way does it go?', say: 'The king steps to 6i, heading for the castle on the left.' },
           '16 6a5b': { say: 'White adds a gold to its center.' },
-          '17 5h6g': { ask: 'Which gold arrives in the front row of the castle?', say: 'The gold steps up to 6g, next to the wall of pawns.' },
+          '17 5h6g': { ask: 'Which gold arrives in the front rank of the castle?', say: 'The gold steps up to 6g, next to the wall of pawns.' },
           '18 4b3c': { say: 'White’s silver goes to 3c, building White’s own shelter.' },
           '19 6h7g': { ask: 'One piece is missing from the frame. Where does the silver belong?', say: 'The silver reaches 7g. Silver on 7g, golds on 6g and 7h: the Yagura frame stands.' },
           '20 2b3a': { say: 'White pulls its bishop back to 3a to make room in its own castle.' },
@@ -192,7 +192,7 @@ export default {
         name: 'White’s rook pawn arrives early',
         moves: {
           '4 8d8e': { label: 'White’s rook pawn arrives early', say: 'White pushes its rook pawn to 8e right away. Next it could attack 8f.' },
-          '5 6h7g': { ask: 'White can soon attack on the 8 file. Which piece guards 8f now?', say: 'The silver goes straight to 7g and guards 8f. The rest of the castle can wait.' },
+          '5 6h7g': { ask: 'White can soon attack on file 8. Which piece guards 8f now?', say: 'The silver goes straight to 7g and guards 8f. The rest of the castle can wait.' },
           '6 3c3d': { say: 'White opens its bishop’s diagonal.' },
           '7 6g6f': { ask: 'Your bishop on 8h now faces White’s. Which pawn move shuts the diagonal?', say: 'The pawn on 6f closes the diagonal and keeps your bishop safe.' },
         },
@@ -206,7 +206,7 @@ export default {
           '10 6b6c': { say: 'White’s silver settles on 6c.' },
           '11 4i5h': { ask: 'Which gold starts toward the castle?', say: 'The gold steps to 5h and will continue to 6g.' },
         },
-        finish: 'This excerpt from the published analysis ends here. White’s silver now stands behind its pawn on the 6 file, so keep an eye on that file as you continue the build.',
+        finish: 'This excerpt from the published analysis ends here. White’s silver now stands behind its pawn on file 6, so keep an eye on that file as you continue the build.',
       },
       'ex-1': {
         name: 'Double Yagura: finish the castle',
@@ -268,7 +268,7 @@ export default {
     },
     lines: {
       main: {
-        name: 'Build Snowroof and attack on the 4 file',
+        name: 'Build Snowroof and attack on file 4',
         context: 'Starts at move 23: the Snowroof shape is built. Your next moves start the attack.',
         moves: {
           '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens your bishop’s diagonal for now.' },
@@ -295,9 +295,9 @@ export default {
           '22 5a4a': { say: 'White’s king steps to 4a.' },
           '23 3g3f': { ask: 'Time to choose an attack. Which pawn prepares the right side?', say: 'The pawn on 3f gives your pieces room on the right.' },
           '24 2b3a': { say: 'White’s bishop drops back to 3a.' },
-          '25 2h4h': { ask: 'Which piece lines up behind the pawn on 4f?', say: 'The rook moves to 4h, behind the pawn on 4f. The 4 file is your attacking file.' },
+          '25 2h4h': { ask: 'Which piece lines up behind the pawn on 4f?', say: 'The rook moves to 4h, behind the pawn on 4f. File 4 is your attacking file.' },
         },
-        finish: 'This excerpt from the published analysis ends here. Snowroof is built, and your rook stands ready on the 4 file.',
+        finish: 'This excerpt from the published analysis ends here. Snowroof is built, and your rook stands ready on file 4.',
       },
       'main#r12-4c4d-1gzb04s': {
         name: 'White builds Snowroof too',
@@ -314,9 +314,9 @@ export default {
           '20 6b5c': { say: 'White’s silver steps to 5c. Both sides now have the same kind of shelter.' },
           '21 8h7g': { ask: 'Your bishop can still be useful. Where does it go?', say: 'The bishop steps to 7g, where it watches the left side.' },
           '22 2b3c': { say: 'White’s bishop moves to 3c.' },
-          '23 2g2f': { ask: 'The center is blocked. Which pawn starts your attack on another file?', say: 'The rook pawn advances. Your attack goes up the 2 file instead.' },
+          '23 2g2f': { ask: 'The center is blocked. Which pawn starts your attack on another file?', say: 'The rook pawn advances. Your attack goes up file 2 instead.' },
         },
-        finish: 'This excerpt from the published analysis ends here. Against a matching Snowroof, you aim at the 2 file.',
+        finish: 'This excerpt from the published analysis ends here. Against a matching Snowroof, you aim at file 2.',
       },
     },
   },
@@ -365,16 +365,16 @@ export default {
 
   O10: {
     title: 'Third-File Rook (Sankenbisha)',
-    goal: 'Swing your rook to the 7 file, then shelter your king in Mino on the right. If White attacks the rook’s file early, deal with that before you finish the castle.',
+    goal: 'Swing your rook to file 7, then shelter your king in Mino on the right. If White attacks the rook’s file early, deal with that before you finish the castle.',
     about: {
-      why: 'With the rook on the 7 file, your king can hide on the opposite wing, far from the fighting. Mino is a quick, sturdy shelter there.',
+      why: 'With the rook on file 7, your king can hide on the opposite wing, far from the fighting. Mino is a quick, sturdy shelter there.',
       watch: 'Black’s “third file” counts from your left, so it’s file 7 on the board. If White’s pawns start pushing on that file, the castle can wait.',
     },
     lines: {
       main: {
-        name: 'Rook to the 7 file, king into Mino',
+        name: 'Rook to file 7, king into Mino',
         moves: {
-          '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens the diagonal. It’s also the pawn your rook will push once it comes to the 7 file.' },
+          '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens the diagonal. It’s also the pawn your rook will push once it comes to file 7.' },
           '2 8c8d': { say: 'White starts up its rook’s file.' },
           '3 2h7h': { ask: 'Where does the rook go in Third-File Rook?', say: 'The rook swings across to 7h, the third file from your left.' },
           '4 8d8e': { say: 'White’s rook pawn reaches 8e, aiming at 8f.' },
@@ -394,10 +394,10 @@ export default {
           '18 7c7d': { say: 'White pushes a pawn to 7d.' },
           '19 6i5h': { ask: 'Which gold completes Mino?', say: 'The gold steps to 5h. King on 2h, silver on 3h, golds on 4i and 5h: Mino is complete.' },
         },
-        finish: 'This excerpt from the published analysis ends here. Your rook works on the 7 file, and your king sits in a full Mino on the right.',
+        finish: 'This excerpt from the published analysis ends here. Your rook works on file 7, and your king sits in a full Mino on the right.',
       },
       'main#r10-7c7d-7lbvqp': {
-        name: 'White pushes on the 7 file',
+        name: 'White pushes on file 7',
         context: 'Starts at move 15, after White has started pushing toward your rook.',
         moves: {
           '10 7c7d': { label: 'White pushes toward your rook', say: 'White pushes a pawn to 7d, on the file where your rook stands. A fight there may come before your castle is done.' },
@@ -409,13 +409,13 @@ export default {
           '16 9c9d': { say: 'White pushes its edge pawn.' },
           '17 9g9f': { ask: 'White pushed its edge pawn. How do you answer?', say: 'You push your edge pawn too, so the edge stays balanced.' },
           '18 7d7e': { say: 'White’s pawn reaches 7e and offers a trade on 7f.' },
-          '19 7g6h': { ask: 'Your bishop stands between your rook and the fight. Where can it move off the 7 file?', say: 'The bishop steps back to 6h. Now the rook on 7h sees straight up the file.' },
+          '19 7g6h': { ask: 'Your bishop stands between your rook and the fight. Where can it move off file 7?', say: 'The bishop steps back to 6h. Now the rook on 7h sees straight up the file.' },
           '20 7e7f': { say: 'White takes your pawn on 7f.' },
           '21 6h4f': { ask: 'Before taking back, can your bishop find a useful diagonal?', say: 'The bishop moves to 4f and attacks White’s rook on 8b along the long diagonal.' },
           '22 8d7c': { say: 'White’s silver drops back to 7c and blocks the diagonal.' },
-          '23 7h7f': { ask: 'Now take back on 7f. Which piece does it?', say: 'The rook takes back on 7f. The pawn trade leaves your rook active on the 7 file.' },
+          '23 7h7f': { ask: 'Now take back on 7f. Which piece does it?', say: 'The rook takes back on 7f. The pawn trade leaves your rook active on file 7.' },
         },
-        finish: 'This excerpt from the published analysis ends here. The early fight on the 7 file ended with your rook active. Finish the castle once things calm down.',
+        finish: 'This excerpt from the published analysis ends here. The early fight on file 7 ended with your rook active. Finish the castle once things calm down.',
       },
     },
   },
@@ -424,7 +424,7 @@ export default {
     title: 'Primitive Central Rook (Genshi Nakabisha)',
     goal: 'Put your rook in the center at once and count attackers against defenders before you break through. Cover your flank first.',
     about: {
-      why: 'Primitive Central Rook aims straight down the middle. The rook, a silver and the center pawn build up on the 5 file, first for 5e and later for 5c.',
+      why: 'Primitive Central Rook aims straight down the middle. The rook, a silver and the center pawn build up on file 5, first for 5e and later for 5c.',
       watch: 'A breakthrough only works when you have more attackers than White has defenders. Count them, and close any weak spot on the flank first.',
     },
     lines: {
@@ -493,19 +493,19 @@ export default {
 
   O13: {
     title: 'Double Ranging Rook (Aifuribisha)',
-    goal: 'Both players swing their rooks. Answer White’s early pressure on the 3 file with an early silver, then take your rook to the 8 file.',
+    goal: 'Both players swing their rooks. Answer White’s early pressure on file 3 with an early silver, then take your rook to file 8.',
     about: {
       why: 'When both rooks range, the usual castles change sides. An early silver on 6g helps hold the center while you decide where your rook goes.',
-      watch: 'White’s pawn on the 3 file can arrive fast and open a bishop diagonal at your rook. Watch for it before you move the rook.',
+      watch: 'White’s pawn on file 3 can arrive fast and open a bishop diagonal at your rook. Watch for it before you move the rook.',
     },
     lines: {
       main: {
-        name: 'Rook to the 8 file',
+        name: 'Rook to file 8',
         moves: {
           '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens your bishop’s diagonal.' },
           '2 3c3d': { say: 'White opens its bishop’s diagonal.' },
           '3 6g6f': { ask: 'Which pawn closes the diagonal again, so the bishops can’t trade?', say: 'The pawn on 6f closes your diagonal.' },
-          '4 3d3e': { say: 'White pushes its 3-file pawn to 3e. It wants to put its rook on that file.' },
+          '4 3d3e': { say: 'White pushes its pawn on file 3 to 3e. It wants to put its rook on that file.' },
           '5 7i7h': { ask: 'Which silver starts toward the center?', say: 'The silver steps to 7h.' },
           '6 8b3b': { say: 'White’s rook swings to 3b, behind its pawn. White is ranging its rook too.' },
           '7 7h6g': { ask: 'Where does your silver help most?', say: 'The silver reaches 6g, guarding your center.' },
@@ -517,9 +517,9 @@ export default {
         finish: 'This excerpt from the published analysis ends here. Both rooks have ranged, and your silver holds the center.',
       },
       'main#r8-3e3f-14r26ot': {
-        name: 'White pushes on the 3 file',
+        name: 'White pushes on file 3',
         moves: {
-          '8 3e3f': { label: 'White pushes on the 3 file', say: 'White pushes its pawn to 3f and attacks your pawn on 3g.' },
+          '8 3e3f': { label: 'White pushes on file 3', say: 'White pushes its pawn to 3f and attacks your pawn on 3g.' },
           '9 3g3f': { ask: 'White’s pawn attacks yours. Do you take?', say: 'You take the pawn on 3f.' },
           '10 2b5e': { say: 'White’s bishop jumps to 5e. It attacks your rook on 2h and your pawn on 6f.' },
           '11 2h1h': { ask: 'Your rook is attacked. Where is it safe?', say: 'The rook steps to 1h, off the bishop’s diagonal.' },
@@ -535,25 +535,25 @@ export default {
 
   O15: {
     title: 'Right Fourth-File Rook',
-    goal: 'Line up your rook, pawn and silver on the 4 file against White’s Fourth-File Rook. If White opens the file first, trade bishops and drop yours on two targets.',
+    goal: 'Line up your rook, pawn and silver on file 4 against White’s Fourth-File Rook. If White opens the file first, trade bishops and drop yours on two targets.',
     about: {
-      why: 'When White’s rook sits on the 4 file, putting yours on the same file starts a direct fight there, with your silver in support.',
-      watch: 'If White opens the 4 file before you’re ready, the trade on 4e changes everything. Look for a bishop trade and a drop that hits two pieces.',
+      why: 'When White’s rook sits on file 4, putting yours on the same file starts a direct fight there, with your silver in support.',
+      watch: 'If White opens file 4 before you’re ready, the trade on 4e changes everything. Look for a bishop trade and a drop that hits two pieces.',
     },
     lines: {
       main: {
-        name: 'Line up on the 4 file',
-        context: 'Starts at move 9. White’s rook is already on the 4 file.',
+        name: 'Line up on file 4',
+        context: 'Starts at move 9. White’s rook is already on file 4.',
         moves: {
           '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens your bishop’s diagonal.' },
           '2 3c3d': { say: 'White opens its bishop’s diagonal.' },
-          '3 3i4h': { ask: 'Which silver starts toward the 4 file?', say: 'The silver steps to 4h.' },
-          '4 4c4d': { say: 'White pushes its 4-file pawn to 4d.' },
-          '5 4g4f': { ask: 'Which pawn meets it on the same file?', say: 'Your pawn steps to 4f. Both 4-file pawns now face each other.' },
+          '3 3i4h': { ask: 'Which silver starts toward file 4?', say: 'The silver steps to 4h.' },
+          '4 4c4d': { say: 'White pushes its pawn on file 4 to 4d.' },
+          '5 4g4f': { ask: 'Which pawn meets it on the same file?', say: 'Your pawn steps to 4f. Both pawns on file 4 now face each other.' },
           '6 8b4b': { say: 'White’s rook swings to 4b. This is White’s Fourth-File Rook.' },
           '7 4h4g': { ask: 'Bring the silver up behind your pawn. Where?', say: 'The silver steps to 4g, right behind the pawn.' },
           '8 3a3b': { label: 'White develops a silver', say: 'White develops a silver.' },
-          '9 2h4h': { ask: 'Which piece lines up on the 4 file behind your silver?', say: 'Your rook moves to 4h. Rook, silver and pawn now stand in a line on the 4 file.' },
+          '9 2h4h': { ask: 'Which piece lines up on file 4 behind your silver?', say: 'Your rook moves to 4h. Rook, silver and pawn now stand in a line on file 4.' },
           '10 3b4c': { say: 'White’s silver moves to 4c to guard its pawn.' },
           '11 5i6h': { ask: 'Your rook stays on the right. Which way does your king go?', say: 'The king steps to 6h, toward the left.' },
           '12 5a6b': { say: 'White’s king moves too.' },
@@ -567,12 +567,12 @@ export default {
           '20 4a5b': { say: 'White moves a gold to its center.' },
           '21 6i7i': { ask: 'Which gold completes the shelter?', say: 'The gold steps to 7i. King on 7h, silver on 6h, gold on 7i: this compact shelter is the Elmo castle.' },
         },
-        finish: 'This excerpt from the published analysis ends here. Your rook and pawn face White’s rook on the 4 file, with the silver on 5f beside them, and your king sits in Elmo.',
+        finish: 'This excerpt from the published analysis ends here. Your rook and pawn face White’s rook on file 4, with the silver on 5f beside them, and your king sits in Elmo.',
       },
       'main#r8-4d4e-1aki3bw': {
-        name: 'White opens the 4 file first',
+        name: 'White offers a trade on file 4 first',
         moves: {
-          '8 4d4e': { label: 'White opens the 4 file', say: 'White pushes to 4e at once and offers the trade before your rook arrives.' },
+          '8 4d4e': { label: 'White offers a trade on file 4', say: 'White pushes to 4e at once and offers the trade before your rook arrives.' },
           '9 4f4e': { ask: 'White’s pawn attacks yours. Do you take?', say: 'You take on 4e.' },
           '10 4b4e': { say: 'White’s rook takes back on 4e.' },
           '11 4g5f': { ask: 'Which piece can attack the rook on 4e?', say: 'The silver steps to 5f and attacks the rook.' },
@@ -623,7 +623,7 @@ export default {
           '12 5a6b': { say: 'White’s king steps to 6b.' },
           '13 8h7g': { ask: 'Where does the silver settle?', say: 'The silver reaches 7g.' },
           '14 4a5b': { say: 'White moves a gold toward its king.' },
-          '15 2h8h': { ask: 'With White’s rook gone from the 8 file, where can your rook go?', say: 'Your rook swings to 8h, onto the file White’s rook left.' },
+          '15 2h8h': { ask: 'With White’s rook gone from file 8, where can your rook go?', say: 'Your rook swings to 8h, onto the file White’s rook left.' },
         },
         finish: 'This excerpt from the published analysis ends here. You’re a pawn up, and your pieces are heading for safe squares.',
       },
@@ -641,7 +641,7 @@ export default {
     goal: 'Both players trade their rook pawns. Pull your rook all the way home to let the silver climb, or keep it raised to guard 8f.',
     about: {
       why: 'In Double Wing Attack both rooks go straight at each other’s flanks. Where your rook retreats to after the trade decides what it can still guard.',
-      watch: 'A raised rook guards 8f along rank f, but a pawn moved onto 7f cuts that line. Count what guards 8f before White trades on the 8 file.',
+      watch: 'A raised rook guards 8f along rank f, but a pawn moved onto 7f cuts that line. Count what guards 8f before White trades on file 8.',
     },
     lines: {
       main: {
@@ -652,7 +652,7 @@ export default {
           '2 8c8d': { say: 'White does the same on its rook’s file.' },
           '3 2f2e': { ask: 'Keep the pawn going. Where next?', say: 'The pawn reaches 2e.' },
           '4 8d8e': { say: 'White’s rook pawn reaches 8e.' },
-          '5 6i7h': { ask: 'White will soon trade on the 8 file. Which gold guards 8g?', say: 'The gold on 7h guards 8g.' },
+          '5 6i7h': { ask: 'White will soon trade on file 8. Which gold guards 8g?', say: 'The gold on 7h guards 8g.' },
           '6 4a3b': { say: 'White’s gold steps to 3b and guards 2c.' },
           '7 2e2d': { ask: 'Offer the pawn trade. Which move?', say: 'The pawn pushes to 2d and attacks 2c.' },
           '8 2c2d': { say: 'White takes your pawn.' },
@@ -727,7 +727,7 @@ export default {
           '6 8b5b': { say: 'White’s rook swings to 5b, behind its center pawn: Gokigen Central Rook.' },
           '7 3i4h': { ask: 'Don’t trade on 2d yet. Which silver can head for the center?', say: 'The silver steps to 4h and sets off toward White’s center.' },
           '8 5d5e': { say: 'White’s center pawn reaches 5e.' },
-          '9 5i6h': { ask: 'White’s rook is on the 5 file. Which way does your king step?', say: 'The king steps to 6h, off the center file.' },
+          '9 5i6h': { ask: 'White’s rook is on file 5. Which way does your king step?', say: 'The king steps to 6h, off the center file.' },
           '10 2b3c': { say: 'White’s bishop steps to 3c and guards 2d.' },
           '11 3g3f': { ask: 'Which pawn opens a path for your silver?', say: 'The pawn on 3f gives the silver room.' },
           '12 5a6b': { say: 'White’s king moves away from the rook.' },
@@ -827,7 +827,7 @@ export default {
           '14 7c7d': { say: 'White’s pawn takes back on 7d.' },
           '15 7f7e': { ask: 'Which pawn attacks White’s new pawn on 7d?', say: 'Your pawn pushes to 7e and attacks the pawn on 7d.' },
         },
-        finish: 'This excerpt from the published analysis ends here. The bishops are traded again, and your pawn presses on the 7 file.',
+        finish: 'This excerpt from the published analysis ends here. The bishops are traded again, and your pawn presses on file 7.',
       },
     },
     punish: {
@@ -847,7 +847,7 @@ export default {
       main: {
         name: 'Climb up the edge',
         moves: {
-          '1 2g2f': { ask: 'Which pawn starts the attack on the 2 file?', say: 'The rook pawn steps to 2f.' },
+          '1 2g2f': { ask: 'Which pawn starts the attack on file 2?', say: 'The rook pawn steps to 2f.' },
           '2 8c8d': { say: 'White starts up its own rook’s file.' },
           '3 2f2e': { ask: 'Keep the pawn going. Where?', say: 'The pawn reaches 2e.' },
           '4 8d8e': { say: 'White’s rook pawn reaches 8e.' },
@@ -878,13 +878,13 @@ export default {
         finish: 'This excerpt from the published analysis ends here. The pawns are traded, and the rook waits at home for the silver.',
       },
       't-reply-1-4-8e8f-1afk1sp': {
-        name: 'White trades on the 8 file instead',
+        name: 'White trades on file 8 instead',
         context: 'Starts at move 7. This line is an example built for teaching.',
         moves: {
-          '1 2e2d': { ask: 'Start the trade on the 2 file. Which move?', say: 'The pawn pushes to 2d.' },
+          '1 2e2d': { ask: 'Start the trade on file 2. Which move?', say: 'The pawn pushes to 2d.' },
           '2 2c2d': { say: 'White takes your pawn.' },
           '3 2h2d': { ask: 'Which piece takes back?', say: 'The rook takes back on 2d.' },
-          '4 8e8f': { say: 'White doesn’t drop a pawn on 2c. It starts its own trade on the 8 file instead.' },
+          '4 8e8f': { say: 'White doesn’t drop a pawn on 2c. It starts its own trade on file 8 instead.' },
           '5 8g8f': { ask: 'White’s pawn attacks yours. Do you take?', say: 'You take on 8f.' },
           '6 8b8f': { say: 'White’s rook takes back on 8f.' },
           '7 P*8g': { ask: 'How do you block White’s rook?', say: 'You drop a pawn on 8g.' },
@@ -929,7 +929,7 @@ export default {
           '6 3c3d': { say: 'White opens its bishop’s diagonal.' },
           '7 2g3f': { ask: 'With the rook watching 2d, which route keeps the silver flexible?', say: 'The silver goes to 3f instead of 2f.' },
           '8 2b3c': { say: 'White’s bishop steps to 3c and guards 2d too.' },
-          '9 7g7f': { ask: 'The 2 file is well guarded. Which pawn opens your bishop?', say: 'The pawn on 7f opens your bishop’s diagonal.' },
+          '9 7g7f': { ask: 'File 2 is well guarded. Which pawn opens your bishop?', say: 'The pawn on 7f opens your bishop’s diagonal.' },
           '10 3a2b': { say: 'White’s silver steps to 2b.' },
           '11 1g1f': { ask: 'Which pawn gives your silver another route?', say: 'The edge pawn steps to 1f.' },
         },
@@ -955,7 +955,7 @@ export default {
           '14 3c3d': { say: 'White pushes a pawn to 3d.' },
           '15 2d2c': { ask: 'Can the silver go even further?', say: 'The silver steps into 2c.' },
           '16 3b2c': { say: 'White’s gold takes your silver on 2c.' },
-          '17 2h2c+': { ask: 'The 2 file is open all the way. Which piece takes back?', say: 'The rook takes the gold on 2c and promotes. You gave up a silver, won a gold, and your rook is now a dragon in White’s camp.' },
+          '17 2h2c+': { ask: 'The path to 2c is clear. Which piece takes back?', say: 'The rook takes the gold on 2c and promotes. You gave up a silver, won a gold, and your rook is now a dragon in White’s camp.' },
         },
         finish: 'The example stops here. Trading the silver opened the file, and your rook broke in.',
       },
@@ -968,14 +968,14 @@ export default {
           '3 2f2e': { ask: 'Keep going straight up?', say: 'The silver reaches 2e.' },
           '4 3d3e': { say: 'White pushes its pawn to 3e. That opens rank d for White’s rook on 8d, so the rook now guards 2d along with the bishop and the pawn on 2c.' },
         },
-        finish: 'This excerpt from the published analysis ends here. White’s pawn, bishop and rook all guard 2d now, so a straight rush up the 2 file meets more defenders than attackers.',
+        finish: 'This excerpt from the published analysis ends here. White’s pawn, bishop and rook all guard 2d now, so a straight rush up file 2 meets more defenders than attackers.',
       },
       'ex-4': {
         name: 'Double Wing Attack: choose White’s defense',
         context: 'Starts at move 9 of a Double Wing Attack. This line is an example built for teaching.',
         moves: {
           '1 3h2g': { ask: 'Which square starts the silver’s climb?', say: 'The silver climbs to 2g.' },
-          '2 8e8f': { label: 'White trades on the 8 file', say: 'White pushes to 8f and offers a trade.' },
+          '2 8e8f': { label: 'White offers a trade on file 8', say: 'White pushes to 8f and offers a trade.' },
           '3 8g8f': { ask: 'White’s pawn attacks yours. Do you take?', say: 'You take on 8f.' },
           '4 8b8f': { say: 'White’s rook takes back on 8f.' },
           '5 P*8g': { ask: 'How do you block the rook?', say: 'You drop a pawn on 8g.' },
@@ -993,12 +993,12 @@ export default {
       'ex-4#r2-6c6d-1d9lzx5': {
         name: 'White delays the trade',
         moves: {
-          '2 6c6d': { label: 'White delays the trade', say: 'White pushes a different pawn and leaves the 8 file alone for now.' },
+          '2 6c6d': { label: 'White delays the trade', say: 'White pushes a different pawn and leaves file 8 alone for now.' },
           '3 2g2f': { ask: 'Nothing is under attack. Where does the silver climb next?', say: 'The silver reaches 2f.' },
           '4 3c3d': { say: 'White opens its bishop’s diagonal.' },
           '5 2f1e': { ask: 'Where does the silver head next?', say: 'The silver steps to 1e, aiming at 2d.' },
         },
-        finish: 'The example stops here. Without a trade on the 8 file, the silver keeps climbing.',
+        finish: 'The example stops here. Without a trade on file 8, the silver keeps climbing.',
       },
       'ex-4#r8-5a5b-1b8soxj': {
         name: 'White moves its king instead',
@@ -1041,7 +1041,7 @@ export default {
     },
     lines: {
       main: {
-        name: 'Take the side pawn and return to the 2 file',
+        name: 'Take the side pawn and return to file 2',
         context: 'Starts at move 15, after both rook pawns have been traded.',
         moves: {
           '1 7g7f': { ask: 'Which pawn opens your bishop’s diagonal?', say: 'The pawn on 7f opens your bishop’s diagonal.' },
@@ -1055,7 +1055,7 @@ export default {
           '9 2e2d': { ask: 'Offer the pawn trade. Which move?', say: 'The pawn pushes to 2d.' },
           '10 2c2d': { say: 'White takes your pawn.' },
           '11 2h2d': { ask: 'Which piece takes back?', say: 'The rook takes back on 2d.' },
-          '12 8e8f': { say: 'White doesn’t drop a pawn to chase your rook. It starts its own trade on the 8 file.' },
+          '12 8e8f': { say: 'White doesn’t drop a pawn to chase your rook. It starts its own trade on file 8.' },
           '13 8g8f': { ask: 'White’s pawn attacks yours. Do you take?', say: 'You take on 8f.' },
           '14 8b8f': { say: 'White’s rook takes back on 8f, right in front of your camp.' },
           '15 2d3d': { ask: 'White’s 3d pawn has no guard. Which piece can take it?', say: 'Your rook slides over and takes the side pawn on 3d. You’re a pawn up.' },
@@ -1075,14 +1075,14 @@ export default {
           '19 P*8g': { ask: 'White’s rook still sits on 8f. How do you shut it out?', say: 'You drop a pawn on 8g. The gold on 7h guards it, so the rook can only come in by giving itself up.' },
           '20 8f8d': { say: 'White’s rook retreats to 8d.' },
         },
-        finish: 'This excerpt from the published analysis ends here. You blocked the 8 file in time, and you’re still a pawn up.',
+        finish: 'This excerpt from the published analysis ends here. You blocked file 8 in time, and you’re still a pawn up.',
       },
       'main#r20-P*2c-1o9qmun': {
         name: 'White blocks your rook’s file',
         context: 'Starts at move 21, after White drops a pawn on 2c.',
         moves: {
-          '20 P*2c': { label: 'White drops a pawn on 2c', say: 'White drops a pawn on 2c, in front of your rook on the 2 file.' },
-          '21 P*8g': { ask: 'Your rook is fine. Which drop closes the 8 file?', say: 'You drop a pawn on 8g. Now neither rook has an open file.' },
+          '20 P*2c': { label: 'White drops a pawn on 2c', say: 'White drops a pawn on 2c, in front of your rook on file 2.' },
+          '21 P*8g': { ask: 'Your rook is fine. Which drop closes file 8?', say: 'You drop a pawn on 8g. Now neither rook has an open file.' },
           '22 5a5b': { say: 'White’s king steps to 5b.' },
         },
         finish: 'This excerpt from the published analysis ends here. Both files are blocked, and you keep your extra pawn.',
@@ -1095,7 +1095,7 @@ export default {
 
   O12: {
     title: 'Opposing Rook (Mukaibisha)',
-    goal: 'Put your rook on the 8 file, opposite White’s rook, and build a Half Mino. If White opens its king’s diagonal, offer a pawn on 8f first: taking it lets your bishop give check.',
+    goal: 'Put your rook on file 8, opposite White’s rook, and build a Half Mino. If White opens its king’s diagonal, offer a pawn on 8f first: taking it lets your bishop give check.',
     about: {
       why: 'Opposing Rook meets White’s rook head-on. Your bishop on 7g guards the file, and your king hides on the other wing in a Half Mino.',
       watch: 'A bishop check only works while White’s king is still on the diagonal. Once the king has moved, keep building instead.',
@@ -1138,7 +1138,7 @@ export default {
           '18 3b3a': { say: 'White’s king takes your horse.' },
           '19 8h8b+': { ask: 'White’s rook is now unguarded. Which piece takes it?', say: 'Your rook takes White’s rook on 8b and promotes. You gave a bishop and won a silver and a rook.' },
         },
-        finish: 'This excerpt from the published analysis ends here. The checks opened the 8 file, and your rook broke in as a dragon.',
+        finish: 'This excerpt from the published analysis ends here. The checks opened file 8, and your rook broke in as a dragon.',
       },
     },
   },
@@ -1148,7 +1148,7 @@ export default {
     goal: 'Pull your bishop back to 7i and send a silver forward. After the trades, compare winning the pawn on 3d with promoting a pawn on 2c.',
     about: {
       why: 'Ureshino tucks the bishop away on 7i, out of any early trade, and uses a silver as the spearhead. It’s unusual, so White often has to think for itself.',
-      watch: 'The line is long. The key moment comes late, when the trades on the 2 and 3 files open up and you choose between taking a pawn and making a tokin.',
+      watch: 'The line is long. The key moment comes late, after pawn trades on files 2 and 3 and you choose between taking a pawn and making a tokin.',
     },
     lines: {
       main: {
@@ -1185,7 +1185,7 @@ export default {
           '28 3d3e': { say: 'White takes your pawn on 3e.' },
           '29 4f3e': { ask: 'Which piece takes back?', say: 'The silver takes back on 3e.' },
           '30 P*3d': { say: 'White drops a pawn on 3d to stop your silver.' },
-          '31 2e2d': { ask: 'Open the 2 file too. Which move?', say: 'The pawn pushes to 2d.' },
+          '31 2e2d': { ask: 'Open file 2 too. Which move?', say: 'The pawn pushes to 2d.' },
           '32 2c2d': { label: 'White takes on 2d', say: 'White takes your pawn on 2d.' },
           '33 3e2d': { ask: 'Which piece takes back on 2d?', say: 'The silver takes back on 2d.' },
           '34 3c2d': { say: 'White’s silver takes your silver.' },

@@ -11,18 +11,19 @@ import { playDojoAnimation } from './motion.mjs';
 import { moveLabel, NAMES, pieceName } from '../board-view.mjs';
 import { ShogiMatch } from '../match.mjs';
 import { createPracticeEngine } from '../practice-client.mjs';
+import { createKenzanEngine, supportsKenzan } from '../kenzan-engine.mjs';
 import { waitForLessonReply } from '../learn/rewind.mjs';
 import { relatedLessonsFor } from '../learn/related-lessons.mjs';
 import { createCourseLibraryLinks } from './course-library-links.mjs';
 import { libraryLoadCopy } from './copy/library/ui.mjs';
 import { canFocus, focusLessonControl } from './focus.mjs';
-import { loadShogiLibrary } from './library-loader.mjs';
+import { isLibraryOutdated, loadShogiLibrary, reloadIntoRoute } from './library-loader.mjs';
 import { isLibraryPlayed, libraryStatus } from './progress.mjs';
 import { getDojoProgressStore } from './progress-store.mjs';
 
 const shared = { ShogiMatch, dojoUi, moveLabel, NAMES, pieceName, attackMarks, markCopy, moveOrigin,
   createDojoBoard, createLessonInput, focusLessonOrigin, mountDojoLessonChrome, createDojoLessonLayout,
-  createPracticeEngine, playDojoAnimation, waitForLessonReply };
+  createPracticeEngine, createKenzanEngine, supportsKenzan, playDojoAnimation, waitForLessonReply };
 
 export function mountDojoWorkspace(root, { state, signal, libraryData, glossary, ...host }) {
   state.area ??= 'course';
@@ -35,6 +36,10 @@ export function mountDojoWorkspace(root, { state, signal, libraryData, glossary,
   const status = root.querySelector('[data-dojo-library-status]');
   const notice = status.querySelector('p');
   const retry = status.querySelector('button');
+  // The board owns the label, so a page rendered by another build still shows its button.
+  const retryLabel = document.createElement('span');
+  retryLabel.textContent = libraryLoadCopy.retry;
+  retry.replaceChildren(retryLabel);
   if (isShogiGamePage(root)) {
     for (const button of switcher) {
       const area = button.dataset.dojoArea;
@@ -49,6 +54,7 @@ export function mountDojoWorkspace(root, { state, signal, libraryData, glossary,
     observeGrid: update => host.observeGrid(courseGrid, update) });
   let open = false;
   let library;
+  let outdated = false;
   let revision = 0;
   let queuedLesson;
   const libraryHome = Symbol();
@@ -97,7 +103,9 @@ export function mountDojoWorkspace(root, { state, signal, libraryData, glossary,
     } catch (error) {
       if (!current()) return;
       console.error(error);
-      notice.textContent = libraryLoadCopy.failed;
+      outdated = isLibraryOutdated(error);
+      notice.textContent = outdated ? libraryLoadCopy.outdated : libraryLoadCopy.failed;
+      retryLabel.textContent = outdated ? libraryLoadCopy.reload : libraryLoadCopy.retry;
       retry.hidden = false;
       if (reload && document.activeElement === document.body) focusLessonControl(retry);
     }
@@ -127,7 +135,11 @@ export function mountDojoWorkspace(root, { state, signal, libraryData, glossary,
   }
 
   for (const button of switcher) button.addEventListener('click', () => setArea(button.dataset.dojoArea), { signal });
-  retry.addEventListener('click', () => activateLibrary(true), { signal });
+  // A Library built for another board can't load until the page reloads with the new board. The
+  // reload returns to the Library, or to the lesson that was being opened.
+  retry.addEventListener('click', () => outdated
+    ? reloadIntoRoute(window, { 'dojo-library': typeof queuedLesson === 'string' ? queuedLesson : '' })
+    : activateLibrary(true), { signal });
 
   function protectNarrowControls() {
     releaseChrome?.();

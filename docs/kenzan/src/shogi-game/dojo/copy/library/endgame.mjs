@@ -4,9 +4,9 @@
 export default {
   E1: {
     title: 'Gold in front of the king',
-    goal: 'White’s king is on the back row. Drop your gold where it checks, covers the escapes, and your silver protects it.',
+    goal: 'White’s king is on the back rank. Drop your gold where it checks, covers the escapes, and your silver protects it.',
     about: {
-      why: 'A gold directly in front of a king on the back row covers both sides of it. With a defender behind the gold, the king can’t take it.',
+      why: 'A gold directly in front of a king on the back rank covers both sides of it. With a defender behind the gold, the king can’t take it.',
       watch: 'A gold dropped one square to the side still checks, but it leaves the king a way out.',
     },
     lines: {
@@ -25,7 +25,7 @@ export default {
 
   E2: {
     title: 'Block a check with a defended piece',
-    goal: 'White’s rook checks your king down the 8 file. Block it on a square where a second defender can take the rook if it comes closer.',
+    goal: 'White’s rook checks your king down file 8. Block it on a square where a second defender can take the rook if it comes closer.',
     about: {
       why: 'A block that nothing defends just gets taken, and the check comes back. Block where your other pieces can answer.',
       watch: 'Blocking far from the king, on 8g, leaves the silver out of reach of your defenders.',
@@ -73,7 +73,7 @@ export default {
         name: 'White sees the threat',
         moves: {
           '1 4d4c': { ask: 'Which silver move guards 5b, the square in front of the king?', say: 'The silver steps to 4c, where it guards 5b.' },
-          '2 5a6b': { say: 'This time White sees the threat and steps the king away from the back row.' },
+          '2 5a6b': { say: 'This time White sees the threat and steps the king away from the back rank.' },
         },
         finish: 'The example stops here. The king escaped before the gold could land, and there is no mate this move. Check the king’s escapes before you count on a threat.',
       },
@@ -102,7 +102,7 @@ export default {
         name: 'The king runs to 2a',
         moves: {
           '1 L*1e': { ask: 'Where can your lance check along the edge without being taken?', say: 'The lance checks from 1e. Your silver covers 2b, so the king has two ways out: 2a and 2c.' },
-          '2 1b2a': { label: 'The king runs to 2a', say: 'The king runs back to 2a, onto the back row.' },
+          '2 1b2a': { label: 'The king runs to 2a', say: 'The king runs back to 2a, onto the back rank.' },
           '3 G*3b': { ask: 'Where does a gold check the king on 2a, with your silver guarding it?', say: 'The gold on 3b checks diagonally and covers 3a and 2b. Your silver protects it, and the lance seals the edge.' },
         },
         finish: 'Checkmate. You held the gold until the king chose its square.',
@@ -141,8 +141,8 @@ export default {
         name: 'Chase to the corner',
         moves: {
           '1 G*4b': { ask: 'Where can a gold check the king with your bishop protecting it?', say: 'The gold on 4b checks diagonally and covers 3b. Your bishop protects it.' },
-          '2 3a2a': { say: 'The king slides along the back row to 2a.' },
-          '3 L*2c': { ask: 'Where can a lance check up the 2 file without blocking your bishop?', say: 'The lance checks from 2c and leaves 2b empty, so your bishop still covers 1a through it.' },
+          '2 3a2a': { say: 'The king slides along the back rank to 2a.' },
+          '3 L*2c': { ask: 'Where can a lance check up file 2 without blocking your bishop?', say: 'The lance checks from 2c and leaves 2b empty, so your bishop still covers 1a through it.' },
           '4 2a1b': { say: 'The king steps to 1b, its last escape.' },
           '5 3c2b+': { ask: 'The king is on 1b. Which piece moves to 2b and checks it sideways?', say: 'The bishop moves to 2b and promotes. As a horse it can attack one square sideways, so it checks the king on 1b. The lance protects it.' },
         },
@@ -224,7 +224,7 @@ export default {
       main: {
         name: 'The king runs to the corner',
         moves: {
-          '1 3f3b+': { ask: 'Which rook move checks along rank b and covers the squares beside it?', say: 'The rook moves to 3b and promotes. As a dragon it checks along the row and covers 2a and 2c.' },
+          '1 3f3b+': { ask: 'Which rook move checks along rank b and covers the squares beside it?', say: 'The rook moves to 3b and promotes. As a dragon it checks along the rank and covers 2a and 2c.' },
           '2 1b1a': { label: 'The king runs to the corner', say: 'The king retreats into the corner on 1a.' },
           '3 N*2c': { ask: 'Where can a knight drop to check the king on 1a?', say: 'The knight on 2c jumps straight at 1a. There’s nothing to block, and the dragon covers every escape.' },
         },
@@ -236,7 +236,7 @@ export default {
           '2 1b1c': { label: 'The king steps toward you', say: 'The king steps to 1c instead. Your silver covers 1d and 2d.' },
           '3 N*2e': { ask: 'Where can a knight drop to check the king on 1c?', say: 'The knight on 2e jumps at 1c. The king can’t reach it, and the dragon and silver cover its escapes.' },
         },
-        finish: 'Checkmate. The knight dropped two rows below the king’s new square.',
+        finish: 'Checkmate. The knight dropped two ranks below the king’s new square.',
       },
     },
     punish: {
@@ -281,7 +281,7 @@ export default {
         name: 'The king steps out',
         moves: {
           '2 1a1b': { label: 'The king steps to 1b', say: 'The king leaves the corner for 1b. Your bishop still controls 1a.' },
-          '3 R*1a': { ask: 'Your bishop guards the corner. Which drop checks from there?', say: 'The rook drops on 1a behind the king, protected by your bishop. Your other rook covers the 2 file.' },
+          '3 R*1a': { ask: 'Your bishop guards the corner. Which drop checks from there?', say: 'The rook drops on 1a behind the king, protected by your bishop. Your other rook covers file 2.' },
         },
         finish: 'Checkmate. The corner the king left became the place to drop the rook.',
       },
@@ -298,7 +298,7 @@ export default {
   },
 
   E10: {
-    title: 'Offer a lance to open the rook’s row',
+    title: 'Offer a lance to open the rook’s rank',
     goal: 'Your lance stands in your rook’s way. Move it with check, even where the king can take it, then finish with your second rook.',
     about: {
       why: 'Giving up a piece with check can clear a line. Here the lance opens rank b for your rook.',
@@ -310,15 +310,15 @@ export default {
         moves: {
           '1 3b3a+': { ask: 'Which piece can check the king and clear rank b for your rook?', say: 'The lance moves to 3a and must promote. It now checks the king sideways, and your rook covers all of rank b.' },
           '2 4a3a': { label: 'The king takes the lance', say: 'The king takes the promoted lance.' },
-          '3 R*2a': { ask: 'Where can your second rook check, protected by the first?', say: 'The rook drops on 2a, protected by the rook on 2b, and checks along the back row.' },
+          '3 R*2a': { ask: 'Where can your second rook check, protected by the first?', say: 'The rook drops on 2a, protected by the rook on 2b, and checks along the back rank.' },
         },
-        finish: 'Checkmate. The two rooks covered one row each.',
+        finish: 'Checkmate. The two rooks covered one rank each.',
       },
       'main#r2-4a5a-wolpxl': {
         name: 'The king steps aside',
         moves: {
           '2 4a5a': { label: 'The king steps aside', say: 'The king steps to 5a instead. The promoted lance stays and guards 4a.' },
-          '3 R*4a': { ask: 'Your promoted lance guards a square beside the king. Which drop checks from there?', say: 'The rook drops on 4a, protected by the promoted lance, and checks along the back row.' },
+          '3 R*4a': { ask: 'Your promoted lance guards a square beside the king. Which drop checks from there?', say: 'The rook drops on 4a, protected by the promoted lance, and checks along the back rank.' },
         },
         finish: 'Checkmate. The promoted lance protected the rook drop.',
       },
@@ -346,7 +346,7 @@ export default {
         moves: {
           '1 2d3c': { ask: 'Which capture checks the king and wins a piece?', say: 'The gold takes the silver on 3c with check. It also guards the squares where your new silver could land.' },
           '2 3b3a': { label: 'The king steps back', say: 'The king steps back to 3a.' },
-          '3 S*3b': { ask: 'Where can the silver you just won check the king, protected?', say: 'The silver drops on 3b, right in front of the king. Your gold protects it, and it covers both back-row escapes.' },
+          '3 S*3b': { ask: 'Where can the silver you just won check the king, protected?', say: 'The silver drops on 3b, right in front of the king. Your gold protects it, and it covers both back-rank escapes.' },
         },
         finish: 'Checkmate. The silver you won came straight back to finish.',
       },
@@ -354,15 +354,15 @@ export default {
         name: 'The king steps sideways',
         moves: {
           '2 3b4a': { label: 'The king steps sideways', say: 'The king steps to 4a. Your gold covers 3b and 4b, and White’s own pawn sits on 5b.' },
-          '3 2c2a': { ask: 'The king is on the back row. Which piece checks along it?', say: 'Your rook moves to 2a and checks along the back row.' },
+          '3 2c2a': { ask: 'The king is on the back rank. Which piece checks along it?', say: 'Your rook moves to 2a and checks along the back rank.' },
         },
-        finish: 'Checkmate. The rook closed the back row.',
+        finish: 'Checkmate. The rook closed the back rank.',
       },
     },
     accepted: {
       'a01 3 2c2a+': 'Promoting the rook on 2a mates too.',
       'a02 3 S*4b': 'Dropping the silver on 4b mates too. Your gold protects it.',
-      'a03 3 S*4b': 'Dropping the silver on 4b mates too. Your gold protects it, and your rook still holds the 2 file.',
+      'a03 3 S*4b': 'Dropping the silver on 4b mates too. Your gold protects it, and your rook still holds file 2.',
     },
   },
 
@@ -378,7 +378,7 @@ export default {
       main: {
         name: 'Tanigawa’s game',
         moves: {
-          '1 7h6i': { ask: 'Where can your king escape the check and threaten the rook too?', say: 'The king steps to 6i, off the rook’s row and right beside it. Nothing guards the rook.' },
+          '1 7h6i': { ask: 'Where can your king escape the check and threaten the rook too?', say: 'The king steps to 6i, off the rook’s rank and right beside it. Nothing guards the rook.' },
           '2 5h5f+': { say: 'Nakahara’s rook takes your silver on 5f and promotes. It doesn’t give check, so you get a turn.' },
           '3 7d7c+': { ask: 'You have a free move. Which pawn push checks the king?', say: 'The pawn takes the silver on 7c and promotes, checking the king on 7b. As a tokin it also covers 8c.' },
         },
@@ -406,7 +406,7 @@ export default {
     goal: 'White can drop a gold beside your king. Move the king early enough to leave it a way out.',
     about: {
       why: 'Mates often come from drops your opponent hasn’t played yet. A king with room to run is much harder to catch.',
-      watch: 'Stepping along the back row to 8i leaves the king in the gold’s reach with nowhere to go.',
+      watch: 'Stepping along the back rank to 8i leaves the king in the gold’s reach with nowhere to go.',
     },
     lines: {
       main: {
@@ -438,7 +438,7 @@ export default {
 
   E14: {
     title: 'Block a check with a countercheck',
-    goal: 'White’s rook checks your king down the 5 file. Block it with a drop that checks White’s king at the same time.',
+    goal: 'White’s rook checks your king down file 5. Block it with a drop that checks White’s king at the same time.',
     about: {
       why: 'A countercheck answers a check and gives one back. Your opponent has to deal with it before continuing the attack.',
       watch: 'Look for a blocking square that also lines up with the enemy king.',
@@ -447,7 +447,7 @@ export default {
       main: {
         name: 'White takes the rook',
         moves: {
-          '1 R*5h': { ask: 'Which drop blocks the check and also checks White’s king?', say: 'Your rook drops on 5h. It blocks the check along the 5 file and checks White’s king along rank h.' },
+          '1 R*5h': { ask: 'Which drop blocks the check and also checks White’s king?', say: 'Your rook drops on 5h. It blocks the check along file 5 and checks White’s king along rank h.' },
           '2 5b5h+': { label: 'White takes the rook', say: 'White’s rook takes yours and promotes, checking your king again.' },
           '3 5i5h': { ask: 'Does anything protect the dragon?', say: 'No: White’s king is too far away. Your king takes it, and both sides now hold a rook.' },
         },
@@ -566,8 +566,8 @@ export default {
       'a13 3 7b8b+': 'Your rook can mate on 8b too, promoting. The tokin protects it.',
       'a14 3 5b8b+': 'Your rook can mate on 8b too, promoting. The tokin protects it.',
       'a15 3 5b7b+': 'Your rook can mate on 7b too, promoting. The tokin protects it.',
-      'a16 3 5b5a': 'Your rook can mate from 5a too, along the back row. The tokin covers the row below.',
-      'a17 3 5b5a+': 'Promoting on 5a mates too. The tokin covers the row below.',
+      'a16 3 5b5a': 'Your rook can mate from 5a too, along the back rank. The tokin covers the rank below.',
+      'a17 3 5b5a+': 'Promoting on 5a mates too. The tokin covers the rank below.',
       'a18 3 5b8b+': 'Your rook can mate on 8b too, promoting. The tokin protects it.',
     },
     punish: {
@@ -653,7 +653,7 @@ export default {
         moves: {
           '1 3f5d': { ask: 'Which capture checks the king and makes White answer first?', say: 'The bishop takes the pawn on 5d and checks the king on 6c.' },
           '2 6c7c': { say: 'Saitō steps the king to 7c. Both golds are still in White’s hand.' },
-          '3 P*7d': { ask: 'Which pawn drop checks and draws the king toward you?', say: 'The pawn on 7d checks. The king can take it, but that pulls it a row closer.' },
+          '3 P*7d': { ask: 'Which pawn drop checks and draws the king toward you?', say: 'The pawn on 7d checks. The king can take it, but that pulls it a rank closer.' },
           '4 7c7d': { say: 'Saitō’s king takes the pawn.' },
           '5 B*5b': { ask: 'Which bishop drop checks the king and also guards 1f, the square White needs?', say: 'The bishop on 5b checks the king on 7d. In the other direction its diagonal reaches 1f, so a gold dropped there could be taken.' },
           '6 7d8d': { say: 'Saitō steps the king to 8d.' },
@@ -799,10 +799,10 @@ export default {
         name: 'If the rook takes the bishop',
         moves: {
           '1 B*6i': { ask: 'Which bishop drop checks the king, with your silver on 7h covering the square?', say: 'The bishop on 6i checks the king on 5h.' },
-          '2 2i6i': { say: 'In this published analysis Toyoshima’s rook slides across the back row and takes the bishop.' },
+          '2 2i6i': { say: 'In this published analysis Toyoshima’s rook slides across the back rank and takes the bishop.' },
           '3 7h6i': { ask: 'Which piece takes the rook, with check?', say: 'Your silver takes the rook and gives check. Even if the king takes the silver, the rook is yours.' },
-          '4 5h6i': { say: 'The king takes your silver and ends up on the back row.' },
-          '5 R*8h': { ask: 'Where does the rook you won go to cut off the king?', say: 'The rook drops on 8h, in front of the king’s row. It also threatens to come down to the back row with check.' },
+          '4 5h6i': { say: 'The king takes your silver and ends up on the back rank.' },
+          '5 R*8h': { ask: 'Where does the rook you won go to cut off the king?', say: 'The rook drops on 8h, in front of the king’s rank. It also threatens to come down to the back rank with check.' },
         },
         finish: 'Better position for White, according to the published analysis: you have the rook, and the king has been drawn out.',
       },

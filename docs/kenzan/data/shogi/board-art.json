@@ -468,5 +468,160 @@
       "sourceModelSha256": "ecc24180bed1394dbf224a48fa30425b0db9131a8c88a99c28520a569f329018",
       "webpSha256": "0e8258fe6dbb3da48355b98ec0b9241eb65bd6d65589843049bbb886c924b413"
     }
+  },
+  "sideSets": {
+    "method": "research/shogi/piece-finish-studies/original-shapes-preview/render_finishes.py. The material bake recolors wood and engraved lettering independently, keeps the white Latin badges and symbols, and projects the original faces with the original contact shadow.",
+    "black": {
+      "theme": "ebony",
+      "wood": [
+        46,
+        32,
+        25
+      ],
+      "grain": 1.1,
+      "ink": [
+        220,
+        189,
+        125
+      ],
+      "pieces": {
+        "pawn": {
+          "file": "assets/shogi/sides/black/pawn.webp",
+          "webpSha256": "42a9ecaef5c6b1f84ee386159e3af436842ed738754d9368cc667b2435ffa434"
+        },
+        "promoted-pawn": {
+          "file": "assets/shogi/sides/black/promoted-pawn.webp",
+          "webpSha256": "ad3cfec44d104572e6ec5a27b98ea656d7df93f937fa43b3ce0302147fc5a7f9"
+        },
+        "lance": {
+          "file": "assets/shogi/sides/black/lance.webp",
+          "webpSha256": "eaf9c13853159b2a1be54fe63b924ee9a40f57877c30378813f51994714674ba"
+        },
+        "promoted-lance": {
+          "file": "assets/shogi/sides/black/promoted-lance.webp",
+          "webpSha256": "9d6a30e8923c526c9860fcecc0f768e1b50287d1f4d426f118e40b9c9ba70670"
+        },
+        "knight": {
+          "file": "assets/shogi/sides/black/knight.webp",
+          "webpSha256": "3683adcb3a91f2e40ae8efe37f5414a5be552bdd35022fdcd6858bf13d0a3417"
+        },
+        "promoted-knight": {
+          "file": "assets/shogi/sides/black/promoted-knight.webp",
+          "webpSha256": "b5b57289c4c786f3f895465a9baed8d0bf91685591f91271f9e1fbcafdeef06c"
+        },
+        "silver": {
+          "file": "assets/shogi/sides/black/silver.webp",
+          "webpSha256": "68f37284ae9acf5c8cfa74f1c18cad8a44eeff9327363cf798d43887da8aef9a"
+        },
+        "promoted-silver": {
+          "file": "assets/shogi/sides/black/promoted-silver.webp",
+          "webpSha256": "d2c535502bd85679992fd8a8338a541518f009974c7c7023793fcab68e805950"
+        },
+        "gold": {
+          "file": "assets/shogi/sides/black/gold.webp",
+          "webpSha256": "f7d95bf581938614ebd65eb80424c355e072b2e55e130c365b12005b20c30055"
+        },
+        "bishop": {
+          "file": "assets/shogi/sides/black/bishop.webp",
+          "webpSha256": "bc411a4dfe41a9b8001c6253bb6ed479888935420365725a70f1e8ac8dd66ce7"
+        },
+        "promoted-bishop": {
+          "file": "assets/shogi/sides/black/promoted-bishop.webp",
+          "webpSha256": "b84bd1c2d9285d7bbf586044a69d2088cd184e2c127580575fc1822039c8bec7"
+        },
+        "rook": {
+          "file": "assets/shogi/sides/black/rook.webp",
+          "webpSha256": "8800da1b6e35604d6991763f9f883f0bf15ee0fda4da7ec78d8f4af0a3fd9ad2"
+        },
+        "promoted-rook": {
+          "file": "assets/shogi/sides/black/promoted-rook.webp",
+          "webpSha256": "668e73447f650225209c7f48051e9916fa6ae25d17b63aee11ed913a4ab8e78e"
+        },
+        "king": {
+          "file": "assets/shogi/sides/black/king.webp",
+          "webpSha256": "cd304abf9ff1b90bc07c8a5d789324de72ceef43cd521ba88d2dac235fed5e5e"
+        },
+        "king-opponent": {
+          "file": "assets/shogi/sides/black/king-opponent.webp",
+          "webpSha256": "b685c94112bba68b6e1ece60ed60d61d58cd8d235ba0363ab34fbe0d46f28f48"
+        }
+      }
+    },
+    "white": {
+      "theme": "ivory",
+      "wood": [
+        255,
+        237,
+        197
+      ],
+      "grain": 0.35,
+      "ink": [
+        36,
+        27,
+        21
+      ],
+      "pieces": {
+        "pawn": {
+          "file": "assets/shogi/sides/white/pawn.webp",
+          "webpSha256": "866aad311b4f366bd4a1da9dd461e3416f24a36fe64f4d707a7028d50d7f1d70"
+        },
+        "promoted-pawn": {
+          "file": "assets/shogi/sides/white/promoted-pawn.webp",
+          "webpSha256": "3b62abca31eb28e5d0d067c77fe2b5c454bbaa104b7c519fd2380c5bcd1124ed"
+        },
+        "lance": {
+          "file": "assets/shogi/sides/white/lance.webp",
+          "webpSha256": "309dde5c39a99941a50fb58ef80c0b108bf87c4d8d53829c8ba17f29c16ab674"
+        },
+        "promoted-lance": {
+          "file": "assets/shogi/sides/white/promoted-lance.webp",
+          "webpSha256": "0bf87f50ab221d38b85e01ee131c94167110765075dfbb902427f51b20aa67b3"
+        },
+        "knight": {
+          "file": "assets/shogi/sides/white/knight.webp",
+          "webpSha256": "daa8d28c0618357bc964981ab24818a173f43d3b0398889cffbd7d418f1f088b"
+        },
+        "promoted-knight": {
+          "file": "assets/shogi/sides/white/promoted-knight.webp",
+          "webpSha256": "70369200434456a79494fc955e6ba412db03964ea2f99205856f1beffbace958"
+        },
+        "silver": {
+          "file": "assets/shogi/sides/white/silver.webp",
+          "webpSha256": "bf8a05afb6afbb04e1743fe59b65eac715d380f4ac89dba23dc83772db308f05"
+        },
+        "promoted-silver": {
+          "file": "assets/shogi/sides/white/promoted-silver.webp",
+          "webpSha256": "133cdcf0dc3bab9ad2294a30ffd6ad6978e356129967d3f04a758390e2831316"
+        },
+        "gold": {
+          "file": "assets/shogi/sides/white/gold.webp",
+          "webpSha256": "71607d7a939b68b31ce1b2f6a0ed62b9fc376c8e8e2ecfdfeb2fa0ca37707281"
+        },
+        "bishop": {
+          "file": "assets/shogi/sides/white/bishop.webp",
+          "webpSha256": "4cb4db4b1c2ca4e80691489a0de80707666a5994b1838f7325c6cdc52b2952cb"
+        },
+        "promoted-bishop": {
+          "file": "assets/shogi/sides/white/promoted-bishop.webp",
+          "webpSha256": "cf678e6c1a6720f23a30987fed144fbedb63de44136f201230f2da30ed716b02"
+        },
+        "rook": {
+          "file": "assets/shogi/sides/white/rook.webp",
+          "webpSha256": "022b3be2671a594feb5950125742c1203690a912b7c609a0619a476069e597f3"
+        },
+        "promoted-rook": {
+          "file": "assets/shogi/sides/white/promoted-rook.webp",
+          "webpSha256": "d1d53ba12b1eb2f6500b23acb75cee194395d6b032919f4d180711ff64897d66"
+        },
+        "king": {
+          "file": "assets/shogi/sides/white/king.webp",
+          "webpSha256": "033cc0fb4503837ac1b5b33740c210e3d45bdee68f364aafc83250b200a882b9"
+        },
+        "king-opponent": {
+          "file": "assets/shogi/sides/white/king-opponent.webp",
+          "webpSha256": "dff6b1ee308240f21d7da4ccbd29d1861f31a0d6b3c8b9e6c06ae9cc3cea3a00"
+        }
+      }
+    }
   }
 }

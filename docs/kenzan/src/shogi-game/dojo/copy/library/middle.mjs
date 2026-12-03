@@ -144,8 +144,8 @@ export default {
       main: {
         name: 'Check from 6g',
         moves: {
-          '1 L*6g': { ask: 'Where can a lance check the king along the 6 file without being taken?', say: 'The lance checks from 6g. The king can’t reach it there, and the rook stands behind the king on the same file.' },
-          '2 6e5f': { say: 'The king steps off the 6 file and leaves the rook behind.' },
+          '1 L*6g': { ask: 'Where can a lance check the king along file 6 without being taken?', say: 'The lance checks from 6g. The king can’t reach it there, and the rook stands behind the king on the same file.' },
+          '2 6e5f': { say: 'The king steps off file 6 and leaves the rook behind.' },
           '3 6g6c+': { ask: 'The king moved. What can the lance reach now?', say: 'The lance runs up the file, takes the rook and promotes.' },
         },
         finish: 'The example stops here. The skewer won the rook.',
@@ -167,7 +167,7 @@ export default {
 
   M6: {
     title: 'Block a check with a guarded pawn',
-    goal: 'A dragon checks your king along the back row. Block it with a pawn on a square you can defend.',
+    goal: 'A dragon checks your king along the back rank. Block it with a pawn on a square you can defend.',
     about: {
       why: 'Any block stops the check for now. If the block is unguarded, the dragon can take it and check again; a guarded block lets you take back.',
       watch: 'Two squares work: 6i, which your gold guards, and 7i, right beside your king. A pawn on 5i or 4i blocks once but can’t be defended.',
@@ -176,7 +176,7 @@ export default {
       main: {
         name: 'Block on 6i',
         moves: {
-          '1 P*6i': { ask: 'Which block on the back row can your gold defend?', say: 'The pawn blocks on 6i. If the dragon takes it, your gold takes back.' },
+          '1 P*6i': { ask: 'Which block on the back rank can your gold defend?', say: 'The pawn blocks on 6i. If the dragon takes it, your gold takes back.' },
           '2 3i6i': { say: 'The dragon takes the pawn and checks again, right in front of your gold.' },
           '3 6h6i': { ask: 'The dragon stands on a square your gold guards. Which piece takes it?', say: 'The gold steps back and takes the dragon. A captured piece loses its promotion, so you now hold a rook.' },
         },
@@ -229,7 +229,7 @@ export default {
         name: 'Take the bishop, then the silver',
         moves: {
           '1 3e4d': { ask: 'The bishop on 4d looks protected by the silver on 5c. Is it really?', say: 'Your silver takes the bishop. White’s silver can’t take back: leaving 5c would expose its king to your rook.' },
-          '2 5a6a': { say: 'The king steps off the 5 file. The silver is free again, but you move first.' },
+          '2 5a6a': { say: 'The king steps off file 5. The silver is free again, but you move first.' },
           '3 4d5c+': { ask: 'The pin is gone. Which piece can you take before it escapes?', say: 'Your silver takes the silver on 5c and promotes. Your rook guards the square.' },
         },
         finish: 'The example stops here. The pinned silver couldn’t defend, and then it couldn’t escape.',
@@ -292,10 +292,10 @@ export default {
       'main#r2-2b3c-1g22tqd': {
         name: 'The bishop takes',
         moves: {
-          '2 2b3c': { label: 'The bishop takes', say: 'The bishop takes the pawn and clears the 2 file in front of your rook.' },
-          '3 2d2a+': { ask: 'The bishop left the 2 file. How far can your rook go?', say: 'Your rook runs to 2a, takes the knight, promotes and gives check. White’s rook on 3b can’t reach 2a.' },
+          '2 2b3c': { label: 'The bishop takes', say: 'The bishop takes the pawn and clears file 2 in front of your rook.' },
+          '3 2d2a+': { ask: 'The bishop left file 2. How far can your rook go?', say: 'Your rook runs to 2a, takes the knight, promotes and gives check. White’s rook on 3b can’t reach 2a.' },
         },
-        finish: 'The example stops here. The bishop’s capture opened the file all the way to the back row.',
+        finish: 'The example stops here. The bishop’s capture opened the file all the way to the back rank.',
       },
       'main#r2-2a3c-1g22tqd': {
         name: 'The knight takes',
@@ -397,9 +397,9 @@ export default {
           '4 6c7d': { say: 'White’s silver takes yours on 7d.' },
           '5 7f7d': { ask: 'Which piece takes back?', say: 'Your rook takes back. Each side has won a silver.' },
           '6 S*6c': { say: 'Itodani drops the silver back on 6c. It attacks your rook, and the rook on 6b guards it.' },
-          '7 7d7f': { ask: 'Your rook is attacked. Where can it go and stay on the 7 file?', say: 'The rook steps back to 7f, still on the 7 file.' },
+          '7 7d7f': { ask: 'Your rook is attacked. Where can it go and stay on file 7?', say: 'The rook steps back to 7f, still on file 7.' },
           '8 5e5f': { say: 'Itodani’s pawn takes yours on 5f. Next move it can promote.' },
-          '9 P*7d': { ask: 'Your rook stands on the 7 file. Which pawn drop can push toward promotion?', say: 'Your pawn on 7d can push to 7c and promote. If White’s silver takes it on 7d first, your rook takes back.' },
+          '9 P*7d': { ask: 'Your rook stands on file 7. Which pawn drop can push toward promotion?', say: 'Your pawn on 7d can push to 7c and promote. If White’s silver takes it on 7d first, your rook takes back.' },
         },
         finish: 'The game excerpt stops here. Your bishop still eyes 6c, and your pawn is ready to push. Watch White’s pawn on 5f, which can promote next move.',
       },
@@ -438,16 +438,16 @@ export default {
 
   M14: {
     title: 'Meet an invading rook with a rook drop',
-    goal: 'White’s rook on your back row attacks your knight, with your lance behind it. Drop your rook in its way, where your gold covers it.',
+    goal: 'White’s rook on your back rank attacks your knight, with your lance behind it. Drop your rook in its way, where your gold covers it.',
     about: {
       why: 'Blocking a rook with a rook offers a trade. If the trade happens on a square you guard, your pieces stay safe.',
-      watch: 'Pick the square your gold guards. On 7i, the trade leaves White’s dragon on your back row.',
+      watch: 'Pick the square your gold guards. On 7i, the trade leaves White’s dragon on your back rank.',
     },
     lines: {
       main: {
         name: 'White trades rooks',
         moves: {
-          '1 R*6i': { ask: 'Where can your rook block the back row on a square your gold guards?', say: 'The rook drops on 6i, right behind the gold. It blocks the line to your knight and lance.' },
+          '1 R*6i': { ask: 'Where can your rook block the back rank on a square your gold guards?', say: 'The rook drops on 6i, right behind the gold. It blocks the line to your knight and lance.' },
           '2 1i6i+': { label: 'White trades rooks', say: 'White takes your rook and promotes, right behind your gold.' },
           '3 6h6i': { ask: 'Which piece takes the dragon?', say: 'The gold steps back and takes it. Both sides now hold a rook.' },
         },
@@ -456,8 +456,8 @@ export default {
       'main#r2-1i1f+-x37mc8': {
         name: 'White pulls the rook back',
         moves: {
-          '2 1i1f+': { label: 'White pulls back and promotes', say: 'White declines the trade. Its rook steps up to 1f and promotes, leaving your back row.' },
-          '3 8i7g': { ask: 'Your back row is safe for now. Which piece can you develop?', say: 'The knight jumps to 7g, where it has two jumps for later.' },
+          '2 1i1f+': { label: 'White pulls back and promotes', say: 'White declines the trade. Its rook steps up to 1f and promotes, leaving your back rank.' },
+          '3 8i7g': { ask: 'Your back rank is safe for now. Which piece can you develop?', say: 'The knight jumps to 7g, where it has two jumps for later.' },
         },
         finish: 'The example stops here. White kept its rook, and you used the time to develop your knight.',
       },
@@ -466,8 +466,8 @@ export default {
       'a01 3 8i9g': 'Jumping to 9g develops the knight too, though from the edge it has only one jump forward.',
     },
     punish: {
-      'main 1 R*7i': ['White’s rook takes yours on 7i and promotes. Your gold can’t reach 7i, so the dragon stays on your back row.'],
-      'main 1 8i7g': ['White’s rook takes your lance on 9i and promotes. Moving the knight opened the rest of the back row.'],
+      'main 1 R*7i': ['White’s rook takes yours on 7i and promotes. Your gold can’t reach 7i, so the dragon stays on your back rank.'],
+      'main 1 8i7g': ['White’s rook takes your lance on 9i and promotes. Moving the knight opened the rest of the back rank.'],
     },
   },
 
@@ -581,14 +581,14 @@ export default {
     title: 'Move the target before the pawn promotes',
     goal: 'White’s pawn is marching toward your bishop on 8h. Move the bishop first, then meet the pawn with your gold and rook.',
     about: {
-      why: 'If the target is gone when the pawn promotes, the promotion does much less. Moving the bishop also opens the 8 file for your rook.',
+      why: 'If the target is gone when the pawn promotes, the promotion does much less. Moving the bishop also opens file 8 for your rook.',
       watch: 'White may switch to attacking your bishop with a silver drop. Keep the bishop out of reach.',
     },
     lines: {
       main: {
         name: 'White pushes the pawn',
         moves: {
-          '1 8h6f': { ask: 'Your bishop stands in the pawn’s path. Where can it go and stay safe?', say: 'The bishop moves to 6f. It’s out of the pawn’s path, and your rook on 8i now sees up the 8 file.' },
+          '1 8h6f': { ask: 'Your bishop stands in the pawn’s path. Where can it go and stay safe?', say: 'The bishop moves to 6f. It’s out of the pawn’s path, and your rook on 8i now sees up file 8.' },
           '2 8e8f': { label: 'White pushes the pawn', say: 'White pushes the pawn to 8f, with its rook behind it.' },
           '3 7i7h': { ask: 'Which piece can guard 8g, where the pawn will promote?', say: 'The gold steps to 7h and guards 8g. Your rook on 8i guards it too.' },
           '4 8f8g+': { say: 'The pawn promotes on 8g.' },
@@ -602,7 +602,7 @@ export default {
         name: 'White drops a silver',
         moves: {
           '2 S*7e': { label: 'White drops a silver', say: 'White drops a silver on 7e. It attacks your bishop, and the gold on 6d guards it.' },
-          '3 6f4h': { ask: 'Your bishop is attacked. Where along its diagonal is it safe?', say: 'The bishop drops back to 4h, out of the silver’s reach. Your rook still sees up the 8 file.' },
+          '3 6f4h': { ask: 'Your bishop is attacked. Where along its diagonal is it safe?', say: 'The bishop drops back to 4h, out of the silver’s reach. Your rook still sees up file 8.' },
         },
         finish: 'The example stops here. White switched to a silver drop, and your bishop stayed safe.',
       },
@@ -759,7 +759,7 @@ export default {
           '5 8i7g': { ask: 'The pawn will reach your camp soon. Which knight still needs to come out?', say: 'The knight jumps to 7g.' },
           '6 8f8g+': { say: 'White’s pawn takes on 8g and promotes. Your gold is too far away to take back.' },
           '7 7g6e': { ask: 'Where can the knight jump next?', say: 'The knight jumps forward to 6e.' },
-          '8 8g7g': { say: 'White’s tokin steps sideways to 7g, opening the 8 file for its rook.' },
+          '8 8g7g': { say: 'White’s tokin steps sideways to 7g, opening file 8 for its rook.' },
           '9 6g7g': { ask: 'Which piece takes the tokin?', say: 'The gold takes it on 7g.' },
           '10 8b8h+': { say: 'White’s rook runs down the open file to 8h and promotes inside your camp.' },
         },
@@ -909,13 +909,13 @@ export default {
         moves: {
           '1 S*3a': { ask: 'Your gold on 2b is attacked. Which silver drop protects it?', say: 'The silver on 3a protects the gold on 2b. If the bishop takes, the silver takes back.' },
           '2 6i7i': { say: 'Watanabe steps the king to 7i.' },
-          '3 P*4f': { ask: 'Black’s rook on 4i aims up the 4 file. Which pawn drop blocks it under your gold’s protection?', say: 'The pawn on 4f blocks the rook’s line, and your gold on 4e protects it.' },
+          '3 P*4f': { ask: 'Black’s rook on 4i aims up file 4. Which pawn drop blocks it under your gold’s protection?', say: 'The pawn on 4f blocks the rook’s line, and your gold on 4e protects it.' },
           '4 3e3d': { say: 'Watanabe’s pawn takes on 3d, closer to your king.' },
           '5 8e8f': { ask: 'Attack the pawn beside Black’s king. Which pawn pushes?', say: 'Your pawn pushes to 8f and attacks the pawn on 8g.' },
           '6 8g8f': { say: 'Black’s pawn takes yours. It can’t turn back to cover 8g.' },
           '7 P*8g': { ask: 'A gap has opened on 8g. What can you drop there?', say: 'The pawn on 8g covers 8h, a square Black’s king might need. If the gold takes it, the gold leaves the king.' },
         },
-        finish: 'The game excerpt stops here. The silver held your back row, and the pawn on 8g presses Black’s king.',
+        finish: 'The game excerpt stops here. The silver held your back rank, and the pawn on 8g presses Black’s king.',
       },
     },
     punish: {
@@ -925,7 +925,7 @@ export default {
 
   H6: {
     title: 'Open a file beside two corner castles',
-    goal: 'You play White, as Sōta Fujii against Tatsuya Sugai. Both kings sit in corner castles, and Sugai’s rook has just left the 7 file. Open it.',
+    goal: 'You play White, as Sōta Fujii against Tatsuya Sugai. Both kings sit in corner castles, and Sugai’s rook has just left file 7. Open it.',
     record: { black: 'Tatsuya Sugai', white: 'Sōta Fujii', event: 'Game 4 of the 8th Eiō title match (its second replay), May 28, 2023' },
     about: {
       why: 'When an opponent’s rook leaves a file, that file can become yours. A pawn push invites the trade that opens it.',
@@ -935,11 +935,11 @@ export default {
       main: {
         name: 'Fujii’s game',
         moves: {
-          '1 7d7e': { ask: 'Black’s rook has left the 7 file. Which pawn opens it for your rook?', say: 'Your pawn pushes to 7e. If Black takes, your rook gets an open file.' },
+          '1 7d7e': { ask: 'Black’s rook has left file 7. Which pawn opens it for your rook?', say: 'Your pawn pushes to 7e. If Black takes, your rook gets an open file.' },
           '2 7f7e': { say: 'Sugai takes your pawn.' },
           '3 7b7e': { ask: 'Which piece takes back up the file?', say: 'Your rook takes on 7e. It now attacks the bishop on 7g down the open file.' },
           '4 5f5e': { say: 'Sugai pushes the center pawn toward yours, with the rook on 5h behind it.' },
-          '5 7e5e': { ask: 'How can you trade rooks on the 5 file, with a piece in reserve to finish the trade?', say: 'Your rook takes the pawn on 5e. Your pawn on 5d guards that square.' },
+          '5 7e5e': { ask: 'How can you trade rooks on file 5, with a piece in reserve to finish the trade?', say: 'Your rook takes the pawn on 5e. Your pawn on 5d guards that square.' },
           '6 5h5e': { say: 'Sugai’s rook takes yours.' },
           '7 5d5e': { ask: 'Which piece finishes the trade?', say: 'Your pawn takes Sugai’s rook. Now both sides have a rook in hand.' },
         },

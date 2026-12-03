@@ -13,6 +13,11 @@ function routePuzzle(id, number, side, kind, goal, sample, extra = {}) {
   });
 }
 
+// Chapter 12 games play the original Kenzan CPU with the game's own preset for that challenge or opponent.
+function kenzanCpu({ id, name, rank, profile }) {
+  return { id, name, ...(rank ? { rank } : {}), profile };
+}
+
 function holdSquare(piece, square) {
   return { type: 'piece-on', piece, square };
 }
@@ -34,8 +39,9 @@ const noHands = {
   try: compareCapture('ch12.no-hand.standard', true, 'P'),
   drills: [
     compareCapture('ch12.no-hand.compare', false, 'G', { trap: true }),
-    routePuzzle('ch12.no-hand.prepare', 4, 'b', 'solve', holdSquare('P', '5f'), '5g5f'),
-    routePuzzle('ch12.no-hand.game', 4, 'b', 'game', { type: 'finish' }, noHandsProof[0], { level: 1, line: noHandsProof, focus: ['7g'] }),
+    // Both recorded wins from this start open on the left (7g7f or 8g8f), so the lesson teaches 7g7f.
+    routePuzzle('ch12.no-hand.prepare', 4, 'b', 'solve', holdSquare('P', '7f'), '7g7f'),
+    routePuzzle('ch12.no-hand.game', 4, 'b', 'game', { type: 'finish' }, noHandsProof[0], { level: 1, line: noHandsProof, focus: ['7g'], cpu: kenzanCpu(challenge(4).entry) }),
   ],
 };
 
@@ -70,7 +76,7 @@ const uneven = {
     frame(challenge(8, 'w').start.sfen, [ring('8c'), ring('3c')]),
     frame(challenge(9).start.sfen, [ring('8h'), ring('2h')]),
   ],
-  try: routePuzzle('ch12.uneven.pawn-army', 1, 'w', 'game', { type: 'finish' }, unevenProof[1], { learner: 'b', level: 1, line: unevenProof }),
+  try: routePuzzle('ch12.uneven.pawn-army', 1, 'w', 'game', { type: 'finish' }, unevenProof[1], { learner: 'b', level: 1, line: unevenProof, cpu: kenzanCpu(challenge(1).entry) }),
   drills: [
     routePuzzle('ch12.uneven.equal-pawns', 3, 'b', 'solve', holdSquare('P', '5f'), '5g5f'),
     routePuzzle('ch12.uneven.reserve-pawn', 5, 'b', 'solve', { type: 'attack', piece: 'P', drop: true, targets: ['2c'] }, 'P*2d'),
@@ -85,14 +91,25 @@ const uneven = {
 const firstOpponent = routes.opponents[0];
 const firstStart = firstOpponent.starts.find(({ sfen }) => sfen.split(' ')[1] === 'b');
 const secondStart = firstOpponent.starts.find(({ sfen }) => sfen.split(' ')[1] === 'w');
-const [firstProof, secondProof, thirdProof] = firstStart.lines
-  .filter(line => line.end === 'checkmate').map(line => line.moves);
+// The ladder games climb: Nukesaku (10th Kyu), Shinemon (6th Kyu), Gonzaemon (4th Kyu). Each sample
+// line is a recorded checkmate against that opponent from the standard start, with you moving first.
+function ladderOpponent(id) {
+  const opponent = routes.opponents.find(entry => entry.id === id);
+  const start = opponent.starts.find(({ sfen }) => sfen.split(' ')[1] === 'b');
+  return { cpu: kenzanCpu(opponent), proof: start.lines.find(line => line.end === 'checkmate').moves };
+}
+const ladder = ['ranked-00', 'ranked-08', 'ranked-12'].map(ladderOpponent);
 const danger = position({ '7h': 'G', '8g': 'g' }, { hand: 'g' });
 
 function ladderGame(id, start, level, line, focus, sample, extra = {}) {
   return puzzle(id, 'game', start, { type: 'finish' }, sample, {
     level, line, hints: [null, { focus }, { arrow: sample }], ...extra,
   });
+}
+
+// The level only applies if the original CPU cannot run in this browser.
+function ladderOpponentGame(id, { cpu, proof }, level, focus, sample, extra = {}) {
+  return ladderGame(id, firstStart.sfen, level, proof, focus, sample, { cpu, ...extra });
 }
 
 const ranked = {
@@ -102,10 +119,10 @@ const ranked = {
     frame(secondStart.sfen, []),
     frame(firstStart.sfen, []),
   ],
-  try: ladderGame('ch12.ladder.first-game', firstStart.sfen, 2, firstProof, ['7g', '2g'], '7g7f', { showAttacks: true }),
+  try: ladderOpponentGame('ch12.ladder.first-game', ladder[0], 2, ['7g', '2g'], '7g7f', { showAttacks: true }),
   drills: [
-    ladderGame('ch12.ladder.second-game', firstStart.sfen, 3, secondProof, ['5i', '6h', '7h', '7i', '6i', '5h'], '5i6h'),
-    ladderGame('ch12.ladder.third-game', firstStart.sfen, 4, thirdProof, ['8h', '2h'], '2g2f'),
+    ladderOpponentGame('ch12.ladder.second-game', ladder[1], 3, ['8h', '7g'], '7g7f'),
+    ladderOpponentGame('ch12.ladder.third-game', ladder[2], 4, ['8h', '7g'], '7g7f'),
     ladderGame('ch12.ladder.danger-first', danger, 2, ['7h7g', 'G*9h'], ['9i', '9h'], '7h8h', { trap: true }),
   ],
 };

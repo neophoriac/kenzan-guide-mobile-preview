@@ -1,4 +1,5 @@
 import boatReceipt from '../../../data/shogi/nukesaku-boat-receipt.json' with { type: 'json' };
+import { ladderNativeRows } from './library-ladder.mjs';
 
 // Gate 2's allowlist uses one-based starting records and ledger lines.
 const challengeRows = [
@@ -65,6 +66,7 @@ export function createLibraryKenzan(routes) {
       source: { challengeId, challenge: challenge.name, record, line, evidence: entry.evidence, from: 1, to },
     };
   }
+  Object.assign(rows, ladderNativeRows());
   rows['K1:main'].proofs = proofs;
   rows['K3:main'].moments = [8, 9];
   rows['K3:main#route-1-2'].moments = rows['K3:main'].moments;

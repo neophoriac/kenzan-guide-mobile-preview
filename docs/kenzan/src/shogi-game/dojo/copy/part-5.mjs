@@ -34,18 +34,18 @@ export default {
           solved: 'Captured, then reused. That is ordinary shogi.',
         },
         'ch12.no-hand.compare': {
-          prompt: 'Challenge 4 rules: take the pawn, then reach 5d.',
+          prompt: 'Challenge 4 rules: take the pawn, then reach 5d with the same piece.',
           hints: ['Under these rules, does the pawn go to your hand?', 'Your gold and the pawn are lit.', 'Take on 5e, then step the gold to 5d.'],
           miss: 'Under these rules a captured pawn leaves the game, so your gold has to reach 5d itself.',
           solved: 'No drops. The gold had to do the work itself.',
         },
         'ch12.no-hand.prepare': {
-          prompt: 'Challenge 4 start: begin with your center pawn.',
-          hints: ['With no rook or bishop, pawns open the way for your golds and silvers.', 'Your center pawn is lit.', 'Push 5g to 5f.'],
-          solved: 'Space in the center gives your golds and silvers room to come forward.',
+          prompt: 'Challenge 4 start: make room for your left silver to climb.',
+          hints: ['With no rook or bishop, silvers and golds lead the attack. Which pawn stands in your left silver’s way?', 'Your pawn on 7g and square 7f are lit.', 'Push 7g to 7f.'],
+          solved: 'The recorded wins against Challenge 4 open on your left like this. Your silver on 7i can now come up through 7h and 7g.',
         },
         'ch12.no-hand.game': {
-          prompt: 'Win from the Challenge 4 start against the CPU. Captures leave the game.',
+          prompt: 'Beat Kenzan’s CPU from the Challenge 4 start, with its Challenge 4 settings. Captures leave the game.',
           hints: ['Trades are final here. Count before you capture.', 'Your pawn on 7g is lit.', 'A good first move is shown.'],
           solved: 'You win by Challenge 4 rules.',
         },
@@ -82,9 +82,9 @@ export default {
         },
         'ch12.army.pawn-screen': {
           prompt: 'Final Challenge start: drop two pawns to screen your king.',
-          hints: ['You can’t have two unpromoted pawns of yours on one file. Which two squares beside your king need a pawn?', 'Squares 4h and 6h are lit.', 'Drop on 4h, then on 6h.'],
+          hints: ['Which two squares are one step diagonally forward from your king?', 'Squares 4h and 6h are lit.', 'Drop on 4h, then on 6h.'],
           miss: {
-            first: 'This puzzle needs pawns on 4h and 6h, beside your king.',
+            first: 'This puzzle needs pawns on 4h and 6h, diagonally in front of your king.',
             later: 'Now drop the second pawn, on the other side of your king.',
           },
           solved: 'Two pawns down, seven kept in hand.',
@@ -108,13 +108,13 @@ export default {
       ],
       exercises: {
         'ch12.uneven.pawn-army': {
-          prompt: 'Challenge 1: win with your full army against the CPU’s king and pawns.',
-          hints: ['You have far more pieces. Open your lines and bring them in.', 'Your bishop’s pawn is lit.', 'A good first move is shown.'],
+          prompt: 'Challenge 1: win with your full army against Kenzan’s CPU, which has only a king and pawns.',
+          hints: ['You have far more pieces. Open your lines and bring them in.', 'Your bishop’s pawn on 7g and square 7f are lit.', 'A good first move is shown.'],
           solved: 'You win. More pieces win only if you use them.',
         },
         'ch12.uneven.equal-pawns': {
           prompt: 'Challenge 3: claim space with your center pawn.',
-          hints: ['Equal armies. Who controls the middle?', 'Your center pawn is lit.', 'Push 5g to 5f.'],
+          hints: ['Equal armies. Who controls the middle?', 'Your center pawn on 5g and square 5f are lit.', 'Push 5g to 5f.'],
           solved: 'The center pawn claims space first.',
         },
         'ch12.uneven.reserve-pawn': {
@@ -123,13 +123,13 @@ export default {
           solved: 'File 2 has no pawn of yours, so the two-pawn rule doesn’t stop this drop.',
         },
         'ch12.uneven.cpu-reserve': {
-          prompt: 'Challenge 8: you play the CPU. Drop a pawn to strike Kiryu’s pawn on 8g.',
+          prompt: 'Challenge 8, playing as the CPU: drop a pawn to strike Kiryu’s pawn on 8g.',
           hints: ['Your pawn from 8c starts in your hand, so the two-pawn rule doesn’t stop a drop on file 8.', 'Square 8f is lit.', 'Drop on 8f.'],
           solved: 'This is what the CPU can do to you in Challenge 8. Watch for it.',
         },
         'ch12.uneven.blocked-major': {
-          prompt: 'Challenge 9: free your bishop.',
-          hints: ['Your bishop is stuck behind a pawn. Which one?', 'The pawn on 7g is lit.', 'Push 7g to 7f.'],
+          prompt: 'Challenge 9: open your bishop’s diagonal toward the center.',
+          hints: ['Your bishop is stuck behind a pawn. Which one?', 'The pawn on 7g and square 7f are lit.', 'Push 7g to 7f.'],
           solved: 'With so few pieces, every one must be active.',
         },
         'ch12.uneven.knights-in-hand': {
@@ -152,18 +152,18 @@ export default {
       ],
       exercises: {
         'ch12.ladder.first-game': { // NEW
-          prompt: 'Win a full game against the CPU. Show attacks starts on.',
+          prompt: 'Beat Nukesaku (10th Kyu), your first ranked opponent. Show attacks starts on.',
           hints: ['Open your bishop or push your rook pawn, then castle.', 'The two pawns that usually move first are lit.', 'A good first move is shown.'],
           solved: 'You win. Look back at the moment the game turned.',
         },
         'ch12.ladder.second-game': { // NEW
-          prompt: 'Win a full game against a stronger CPU.',
-          hints: ['Castle before you attack.', 'Your king and its castle squares are lit.', 'A good first move is shown.'],
+          prompt: 'Beat Shinemon (6th Kyu), a step up the ladder.',
+          hints: ['Open your bishop’s diagonal so it can join the game.', 'Your bishop and the pawn blocking its diagonal are lit.', 'A good first move is shown.'],
           solved: 'You win. Notice where your king was safest.',
         },
         'ch12.ladder.third-game': { // NEW
-          prompt: 'Win a full game against the strongest CPU in this lesson.',
-          hints: ['Count before every capture.', 'Your rook and bishop are lit. Get them working early.', 'A good first move is shown.'],
+          prompt: 'Beat Gonzaemon (4th Kyu), the strongest opponent in this lesson.',
+          hints: ['Gonzaemon is the strongest opponent so far. Open your bishop’s diagonal first, and count before every capture.', 'Your bishop and the pawn blocking its diagonal are lit.', 'A good first move is shown.'],
           solved: 'You win. Next time, count every exchange before you capture.',
         },
         'ch12.ladder.danger-first': { // NEW

@@ -1,6 +1,6 @@
 import { createDojoIcon } from './icons.mjs';
 import { libraryCrossAreaCopy as copy, libraryLoadCopy } from './copy/library/ui.mjs';
-import { loadShogiLibrary } from './library-loader.mjs';
+import { isLibraryOutdated, loadShogiLibrary, reloadIntoRoute } from './library-loader.mjs';
 import { focusLessonControl } from './focus.mjs';
 import { setDojoSquareText } from './square-text.mjs';
 
@@ -18,7 +18,9 @@ export function createCourseLibraryLinks(document, { signal, openLesson }) {
     const retry = document.createElement('button');
     retry.type = 'button';
     retry.dataset.dojoAction = 'course-library-retry';
-    retry.textContent = libraryLoadCopy.retry;
+    const label = document.createElement('span');
+    label.textContent = libraryLoadCopy.retry;
+    retry.append(label);
     if (document.createElementNS) retry.prepend(createDojoIcon(document, 'again'));
     const links = document.createElement('ul');
     group.append(summary, status, retry, links);
@@ -26,6 +28,7 @@ export function createCourseLibraryLinks(document, { signal, openLesson }) {
     retry.hidden = true;
     let loaded = false;
     let pending = false;
+    let outdated = false;
 
     async function open(again = false) {
       if (!group.open || loaded || pending || signal.aborted) return;
@@ -55,7 +58,9 @@ export function createCourseLibraryLinks(document, { signal, openLesson }) {
       } catch (error) {
         if (signal.aborted) return;
         console.error(error);
-        status.textContent = libraryLoadCopy.failed;
+        outdated = isLibraryOutdated(error);
+        status.textContent = outdated ? libraryLoadCopy.outdated : libraryLoadCopy.failed;
+        label.textContent = outdated ? libraryLoadCopy.reload : libraryLoadCopy.retry;
         retry.hidden = false;
         if (shouldFocus && document.activeElement === document.body) focusLessonControl(retry);
       } finally {
@@ -63,7 +68,8 @@ export function createCourseLibraryLinks(document, { signal, openLesson }) {
       }
     }
     group.addEventListener('toggle', () => open(), { signal });
-    retry.addEventListener('click', () => open(true), { signal });
+    // The reload returns to the Dojo.
+    retry.addEventListener('click', () => outdated ? reloadIntoRoute(document.defaultView, { shogi: 'dojo' }) : open(true), { signal });
     return group;
   };
 }

@@ -15,10 +15,17 @@ const sortedRecord = record => Object.fromEntries(Object.keys(record).sort().map
 const ids = values => [...new Set(Array.isArray(values) ? values.filter(value => typeof value === 'string') : [])].sort();
 const time = value => Number.isFinite(value) ? value : null;
 
+// `openedRows` lists the rows opened on their own (ladder routes). It is stored only when non-empty,
+// so records without it keep their original shape.
+export function libraryRecord(done, openedAt, openedRows) {
+  const rows = ids(openedRows);
+  return rows.length ? { done, openedAt, openedRows: rows } : { done, openedAt };
+}
+
 function readLibrary(record) {
   return sortedRecord(Object.fromEntries(Object.entries(record ?? {})
     .filter(([, value]) => value && typeof value === 'object' && !Array.isArray(value))
-    .map(([id, value]) => [id, { done: ids(value.done), openedAt: time(value.openedAt) }])));
+    .map(([id, value]) => [id, libraryRecord(ids(value.done), time(value.openedAt), value.openedRows)])));
 }
 
 export function readLibraryLesson(progress, id) {
@@ -144,8 +151,9 @@ export function mergeProgress(stored, local) {
   const library = Object.fromEntries(ids([...Object.keys(stored.library ?? {}), ...Object.keys(local.library ?? {})]).map(id => {
     const a = readLibraryLesson(stored, id);
     const b = readLibraryLesson(local, id);
-    return [id, { done: ids([...a.done, ...b.done]),
-      openedAt: (b.openedAt ?? -Infinity) > (a.openedAt ?? -Infinity) ? b.openedAt : a.openedAt }];
+    return [id, libraryRecord(ids([...a.done, ...b.done]),
+      (b.openedAt ?? -Infinity) > (a.openedAt ?? -Infinity) ? b.openedAt : a.openedAt,
+      [...a.openedRows ?? [], ...b.openedRows ?? []])];
   }));
   return { version: 3, skills, placement: placement && { ...placement, completedRuns: runs },
     placementRun: (localRun?.updatedAt ?? -Infinity) > (storedRun?.updatedAt ?? -Infinity) ? localRun : storedRun,

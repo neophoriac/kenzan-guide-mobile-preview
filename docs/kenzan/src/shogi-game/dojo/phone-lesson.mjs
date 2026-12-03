@@ -2,6 +2,7 @@ import ui from './copy/ui.mjs';
 
 export function dojoLessonCards(workspace, bar, response, watchTaskIdentity) {
   const library = workspace.hasAttribute('data-dojo-library-lesson');
+  const choices = !library && response.querySelector('[data-dojo-choices]');
   const title = bar.querySelector('[data-dojo-lesson-heading]');
   const back = bar.querySelector('[data-dojo-action="path"]');
   const desktopBack = back.getAttribute('aria-label');
@@ -76,6 +77,12 @@ export function dojoLessonCards(workspace, bar, response, watchTaskIdentity) {
       return actions;
     },
   };
-  return { phone, taskCard: { reply: readReply, progress } };
+  const taskCard = { reply: readReply, progress };
+  if (choices) {
+    phone.choices = () => choices.hidden ? [] : [...choices.querySelectorAll('button')];
+    phone.choiceLabel = ui.lesson.choicesLabel;
+    taskCard.choices = { group: choices, label: ui.lesson.choicesHeading, cue: ui.lesson.choicesCue };
+  }
+  return { phone, taskCard };
 }
 

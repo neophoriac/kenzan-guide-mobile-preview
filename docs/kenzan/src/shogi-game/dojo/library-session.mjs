@@ -195,9 +195,15 @@ export function createLibrarySession(lesson, { ShogiMatch, onComplete = () => {}
     return true;
   }
 
-  function startTrial() {
+  // A trial forks from the current position; a game from the start forks from the line's first move.
+  // `retail` adjudicates like the ranked game: no repetition draw, and the 500-move limit.
+  function startTrial({ fromStart = false, retail = false } = {}) {
     if (trial || branch || !record.legal.length) return false;
-    trial = record.forkAt(record.moves.length);
+    const ply = fromStart ? line.leadIn.length : record.moves.length;
+    if (retail) {
+      trial = new ShogiMatch(line.rootSfen, { capturesToHand: line.capturesToHand, retailRepetition: true });
+      for (const move of record.moves.slice(0, ply)) trial.play(move);
+    } else trial = record.forkAt(ply);
     trial.resigned = false;
     return true;
   }

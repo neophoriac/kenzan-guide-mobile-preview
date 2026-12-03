@@ -1,5 +1,5 @@
 export function mountShogiToolbar(root, signal) {
-  const menus = [...root.querySelectorAll('.shogi-tools details')];
+  const menus = [...root.querySelectorAll('.shogi-tools > details')];
   const opened = () => menus.find(menu => menu.open);
   const preferences = root.querySelector('[data-shogi-preferences]');
   const preferencePanel = preferences.querySelector('.shogi-preference-panel');

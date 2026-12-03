@@ -354,7 +354,8 @@ export function createSession(exercise, proof, text = {}) {
       return tallyTargets({ found: count, total: goal.squares.length, par });
     }
     if (exercise.kind === 'tap' && answers.size > 1) return ui.tally.squares({ found: tapped.size, total: answers.size });
-    if (goal.type === 'mate') return ui.tally.mate({ moves: Math.max(1, (goal.plies ?? 1) - 2 * Math.floor(moves.length / 2)) });
+    // The countdown belongs to the learner's turn: it hides while the opponent replies, after a miss and after mate.
+    if (goal.type === 'mate') return result !== 'active' || position().turn !== learner ? '' : ui.tally.mate({ moves: Math.max(1, (goal.plies ?? 1) - 2 * Math.floor(moves.length / 2)) });
     if (build) {
       const plies = result === 'failed' || pending?.kind === 'refutation' ? rewind.depth : moves.length;
       return ui.tally.build({ used: Math.ceil(plies / 2), total: goal.withinLearnerMoves });

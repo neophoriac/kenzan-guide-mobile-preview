@@ -1,10 +1,12 @@
+import { ladderManifest, ladderSources } from './library-ladder.mjs';
+
 // Gate 2 allowlist and Gate 3 identities, with the approved text-gate bindings.
 // Moves come from the owning source. A selector stores the example index,
 // span length, full-span fingerprint, and non-default choices (local ply, USI).
 // Row record: [rowId, type, outcome, startKind, checkpoint, sourceRefs, selector, forkAnchor?, forkPly?, separate?].
 // Accepted record: [pathId, parentRowId, ply, outcome, completionRowId, length, fingerprint, ...choices].
 // Decision anchor values list the local plies belonging to the line or path.
-export const librarySources = [
+const authoredSources = [
   { title: "Idea source", url: "https://www.shogi.or.jp/knowledge/shogi/03.php" },
   { title: "Kakuzan’s opening study", url: "https://ameblo.jp/kakuzan101/entry-12965879805.html" },
   { title: "ShogiGame opening tutorial", url: "https://shogigame.org/learn/tutorial/opening" },
@@ -122,7 +124,13 @@ export const librarySources = [
   { title: "challenge-03 1/1", url: "data/shogi/routes.json" },
   { title: "challenge-04 2/4", url: "data/shogi/routes.json" },
   { title: "Native receipt", url: "data/shogi/nukesaku-boat-receipt.json" },
+  { title: "Shōgi Zukō (Itō Kanju, 1755), National Archives of Japan copy", url: "https://www.digital.archives.go.jp/DAS/meta/listPhoto?BID=F1000000000000033339&LANG=default&TYPE=JPEG" },
+  { title: "Shōgi Zukō Nos. 91–100, transcription at Tsume Shogi Museum", url: "http://park6.wakwak.com/~k-oohasi/shougi/html/zukou/zukou10.html" },
+  { title: "Shōgi Mujō (Itō Sōkan III, 1734), National Diet Library record", url: "https://ndlsearch.ndl.go.jp/en/books/R100000002-I030721304" },
+  { title: "Shōgi Mujō Nos. 71–80, transcription at Tsume Shogi Museum", url: "http://park6.wakwak.com/~k-oohasi/shougi/html/musou/musou08.html" },
 ];
+// The ranked ladder routes follow the authored sources, one per route (library-ladder.mjs).
+export const librarySources = [...authoredSources, ...ladderSources()];
 
 export const libraryManifest = {
   P1: { topic: 'pieces',
@@ -1102,4 +1110,18 @@ export const libraryManifest = {
     anchors: {"main":[2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40]},
     punishments: [["main",13,"2e2d","7g3nw3","1ff35gw"]],
   },
+  // Classic mate problems: published Edo-period tsume, replayed and defense-checked (gate 2).
+  T1: { topic: 'classics',
+    rows: [
+      ["main","problem","checkmate","diagram",0,[117,118],[0,13,"zadzzo"]],
+    ],
+    anchors: {"main":[2,4,6,8,10,12]},
+  },
+  T2: { topic: 'classics',
+    rows: [
+      ["main","problem","checkmate","diagram",0,[119,120],[0,11,"owszfa"]],
+    ],
+    anchors: {"main":[2,4,6,8,10]},
+  },
+  ...ladderManifest(authoredSources.length),
 };

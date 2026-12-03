@@ -1,0 +1,141 @@
+.shogi-page-game .shogi-preference-panel:has(.shogi-artwork-picker[open]) {
+  inline-size: min(28rem, calc(100vw - 1.5rem));
+}
+
+.shogi-artwork-picker {
+  --art-ink: #f5efe8;
+  --art-muted: #e5d7c9;
+  --art-ground: #302723;
+  --art-edge: #645348;
+  --art-active: #efb582;
+  margin: .2rem .35rem .45rem;
+}
+
+.shogi-artwork-trigger,
+.shogi-preference-panel .shogi-artwork-choice {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  gap: .45rem;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  overflow: hidden;
+  color: var(--art-ink);
+  background: var(--art-ground);
+  border: 1px solid var(--art-edge);
+  border-radius: 9px;
+  cursor: pointer;
+  line-height: 1.14;
+}
+.shogi-artwork-trigger {
+  grid-template-columns: 3rem minmax(0, 1fr) 1rem;
+  min-block-size: 56px;
+  padding: .3rem .6rem .3rem .35rem;
+  list-style: none;
+}
+.shogi-artwork-trigger::-webkit-details-marker { display: none; }
+.shogi-tools .shogi-artwork-picker[open] > .shogi-artwork-trigger { color: var(--art-ink); border-color: var(--art-active); }
+.shogi-artwork-trigger > svg { inline-size: 1rem; color: var(--art-muted); }
+.shogi-artwork-picker[open] .shogi-artwork-trigger > svg { rotate: 180deg; }
+.shogi-artwork-trigger-copy { display: grid; gap: .18rem; }
+.shogi-artwork-trigger-copy strong { font-size: .9375rem; font-weight: 690; }
+[data-shogi-artwork-selection] { color: var(--art-muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.shogi-artwork-thumbnail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: 2.55rem;
+  border-radius: 5px;
+  background: #b18454;
+}
+.shogi-artwork-thumbnail > img:first-child { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.shogi-artwork-thumbnail > img:not(:first-child) { inline-size: 53%; object-fit: contain; filter: drop-shadow(0 1px 2px #24181080); }
+.shogi-artwork-thumbnail > img:last-child { margin-inline-start: -8%; }
+
+.shogi-artwork-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-block-start: .65rem; }
+.shogi-artwork-heading { padding-inline: .12rem; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.shogi-artwork-options { display: grid; grid-auto-rows: minmax(44px, 1fr); gap: .3rem; min-inline-size: 0; }
+.shogi-preference-panel .shogi-artwork-choice {
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  block-size: 100%;
+  padding: .25rem .4rem .25rem .5rem;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.shogi-artwork-choice input { position: absolute; inset: 0; opacity: 0; inline-size: 100%; block-size: 100%; cursor: pointer; }
+.shogi-artwork-name { max-inline-size: 90%; overflow-wrap: anywhere; pointer-events: none; text-shadow: 0 1px 3px #24170e; }
+.shogi-artwork-choice:has([data-shogi-artwork-piece]) .shogi-artwork-name {
+  max-inline-size: calc(100% - clamp(1.6rem, 3.2vw, 2.85rem));
+}
+.shogi-artwork-sample {
+  position: absolute;
+  inset: 0 0 0 30%;
+  z-index: -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #0008 33%, #000 85%);
+  mask-image: linear-gradient(90deg, transparent, #0008 33%, #000 85%);
+}
+.shogi-artwork-sample > img {
+  display: block;
+  inline-size: 45%;
+  max-inline-size: 2.2rem;
+  block-size: 94%;
+  object-fit: contain;
+  transform-origin: right center;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1), filter .2s ease;
+}
+.shogi-artwork-sample > img + img { margin-inline-start: -.4rem; margin-inline-end: 1rem; }
+.shogi-artwork-sample > img:only-child { inline-size: 100%; max-inline-size: none; block-size: 100%; object-fit: cover; }
+.shogi-artwork-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 1px solid #f5efe8ba;
+  background: #302723bd;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.shogi-artwork-mark > svg { visibility: hidden; inline-size: .8rem; block-size: .8rem; }
+.shogi-artwork-choice:has(:checked) { border-color: var(--art-active); background: #48362c; }
+.shogi-artwork-choice:has(:checked) .shogi-artwork-mark { color: #302219; border-color: var(--art-active); background: var(--art-active); }
+.shogi-artwork-choice:has(:checked) .shogi-artwork-mark > svg { visibility: visible; }
+.shogi-artwork-choice:has(:focus-visible), .shogi-artwork-trigger:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 2px; }
+
+.shogi-page-game .shogi-preference-panel .shogi-artwork-labels {
+  grid-column: 2;
+  gap: .25rem;
+  padding-inline: .25rem;
+  font-size: .875rem;
+}
+.shogi-preference-panel [data-shogi-side-finish][hidden] { display: none; }
+.shogi-page-game .shogi-segmented > div:has([data-shogi-side-finish][hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+[data-shogi-custom-board] [data-shogi-legend-swatch] { background-image: var(--shogi-board-artwork); }
+[data-shogi-native-grid] .shogi-table {
+  /* The PS2 board frame's nine-pixel margins register its baked grid to the live cells. */
+  --shogi-bezel-inset-x: calc(900% / 498);
+  --shogi-bezel-inset-y: calc(900% / 546);
+}
+[data-shogi-native-grid] .shogi-board { --shogi-board-line: transparent; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shogi-artwork-choice:hover .shogi-artwork-sample > img { transform: scale(1.04); filter: brightness(1.08); }
+}
+
+@media (max-width: 700px) {
+  /* The open Settings panel stays reachable above the floating phone controls. */
+  .shogi-page-game .shogi-tools:has(> [data-shogi-preferences][open]) { z-index: 47; }
+}
+
+@media (max-width: 380px) {
+  .shogi-preference-panel .shogi-artwork-choice { gap: .25rem; padding-inline: .35rem; font-size: .8125rem; }
+  .shogi-artwork-name { max-inline-size: none; }
+}

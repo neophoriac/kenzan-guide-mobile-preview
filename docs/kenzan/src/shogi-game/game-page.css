@@ -169,6 +169,128 @@
   font-weight: 400;
 }
 .shogi-page-game .shogi-preference-panel select:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 1px; }
+/* Three-way choices are a segmented control: a muted field label over equal segments. */
+.shogi-page-game .shogi-preference-panel .shogi-segmented { margin: 0; padding: .2rem .65rem .35rem; }
+.shogi-page-game .shogi-preference-panel .shogi-segmented legend {
+  float: left;
+  inline-size: 100%;
+  padding: 0 0 .3rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.shogi-page-game .shogi-segmented > div {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--shogi-page-field);
+}
+.shogi-page-game .shogi-preference-panel .shogi-segmented label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* The base panel rule spreads label contents; one centred column here. */
+  justify-content: center;
+  min-block-size: 40px;
+  padding: .2rem .35rem;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+.shogi-page-game .shogi-preference-panel .shogi-segmented input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.shogi-page-game .shogi-segmented label:not(:has(:checked)):hover { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.shogi-page-game .shogi-segmented label:has(:checked) {
+  background: var(--shogi-page-accent);
+  color: var(--shogi-page-accent-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+}
+.shogi-page-game .shogi-segmented label:has(:focus-visible) { outline: 2px solid var(--shogi-page-accent); outline-offset: 1px; }
+@media (forced-colors: active) {
+  .shogi-page-game .shogi-segmented > div { border: 1px solid CanvasText; }
+  .shogi-page-game .shogi-segmented label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .shogi-page-game .shogi-segmented label:has(:focus-visible) { outline-color: Highlight; }
+}
+/* The CPU moves you choose between in a route use the Dojo answer style: a tinted answer block
+   with stacked, accent-outlined buttons and letter chips that are also keyboard shortcuts. */
+.shogi-page-game [data-shogi-choices]:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin: .55rem 0;
+  padding: .75rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--shogi-page-accent) 10%, var(--shogi-page-panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shogi-page-accent) 40%, transparent);
+}
+#shogi-game .shogi-page-game [data-shogi-choices] > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: .25rem 1rem .25rem .55rem;
+  border: 2px solid var(--shogi-page-accent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--shogi-page-accent) 12%, var(--shogi-page-field));
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: start;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .18);
+}
+#shogi-game .shogi-page-game [data-shogi-choices] > button:focus-visible { outline: 2px solid var(--shogi-page-accent); outline-offset: 2px; }
+@media (hover: hover) {
+  #shogi-game .shogi-page-game [data-shogi-choices] > button:hover { background: color-mix(in srgb, var(--shogi-page-accent) 20%, var(--shogi-page-field)); }
+}
+#shogi-game .shogi-page-game [data-shogi-choices] > button:active { background: color-mix(in srgb, var(--shogi-page-accent) 28%, var(--shogi-page-field)); }
+.shogi-page-game [data-shogi-choice-letter] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 7px;
+  background: var(--shogi-page-accent);
+  color: var(--shogi-page-accent-ink);
+  font-size: .8125rem;
+  font-weight: 800;
+}
+@media (forced-colors: active) {
+  .shogi-page-game [data-shogi-choices]:not([hidden]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+  #shogi-game .shogi-page-game [data-shogi-choices] > button { border-color: ButtonText; }
+  #shogi-game .shogi-page-game [data-shogi-choices] > button:focus-visible { outline-color: Highlight; }
+  .shogi-page-game [data-shogi-choice-letter] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+/* In a window too short for the minimum board, the stage scrolls instead of collapsing the board. */
+.shogi-page-game[data-shogi-board-floor] > :is(.shogi-workspace, [data-shogi-dojo]) {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* With Instructions beside the board, the board is the first row, so leave room above it for the
+   Promote choice on the far rank, which would otherwise start above the scrollable area. */
+.shogi-page-game[data-shogi-board-floor] > :is(.shogi-workspace, [data-shogi-dojo]):has([data-shogi-instructions-beside]) {
+  padding-block-start: 2.75rem;
+}
 /* On a phone the task always lives in the card, so the placement choice does nothing. */
 @media (max-width: 700px) {
   .shogi-page-game .shogi-preference-panel label:has([data-shogi-preference='instructions']) { display: none; }
@@ -203,6 +325,9 @@
 }
 .shogi-page-game [data-shogi-task-card] {
   grid-area: instruction;
+  /* The card keeps its reserved height; shorter text sits in the vertical middle. */
+  display: grid;
+  align-content: safe center;
   box-sizing: border-box;
   min-inline-size: 0;
   block-size: var(--shogi-task-height, auto);
@@ -309,8 +434,9 @@
   margin: 0;
   padding: 6px;
   border-radius: 6px;
+  /* Use the borderless board wood as one continuous texture across the tray. */
   background: linear-gradient(rgb(0 0 0 / .08), rgb(0 0 0 / .08)),
-    url("assets/shogi/board-frame.webp") center / 300% auto;
+    var(--shogi-hand-artwork, var(--shogi-board-artwork, url("assets/shogi/board.webp"))) center / cover no-repeat;
   box-shadow: 0 8px 18px rgb(0 0 0 / .3);
   color: #38281a;
 }
@@ -341,12 +467,22 @@
 }
 .shogi-page-game .shogi-hand-count {
   inset-inline: auto 0;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  /* Scales with the hand cell so a minimum-size board keeps most of the piece visible. */
+  --shogi-count-size: clamp(16px, calc(var(--shogi-fit-cell-width, 2rem) * .45), 1.35rem);
+  min-inline-size: var(--shogi-count-size);
+  block-size: var(--shogi-count-size);
+  padding: 0 calc(var(--shogi-count-size) * .22);
+  border: 1.5px solid #fff3ea;
+  border-radius: 999px;
   background: #2a1a10;
   color: #fff3ea;
+  font-size: calc(var(--shogi-count-size) * .65);
+  font-weight: 700;
+  line-height: 1;
 }
+.shogi-page-game .shogi-hand-count[hidden] { display: none; }
 .shogi-page-game .shogi-hand-empty {
   display: grid;
   place-items: center;

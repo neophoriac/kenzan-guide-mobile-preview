@@ -4,6 +4,7 @@ const { ui: dojoCopy } = require('./dojo/copy/index.mjs');
 const { attackVariants } = require('./kenzan-tuning-copy.cjs');
 const { renderShogiMarkLegend } = require('./board-mark-legend.mjs');
 const { renderGuideAppearance } = require('../guide/render-appearance.cjs');
+const artworkSets = require('../../data/shogi/artwork-sets.json');
 
 const shogiBoardAsset = 'assets/shogi-board.js';
 const icon = path => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
@@ -73,6 +74,35 @@ function renderShogiSaves() {
     </details>`;
 }
 
+function renderShogiArtworkPicker() {
+  const choices = (field, art) => artworkSets.map(({ id, name }) => `<label class="shogi-artwork-choice">
+    <input type="radio" name="shogi-${field}" value="${id}" data-shogi-preference="${field}">
+    <span class="shogi-artwork-sample" aria-hidden="true">${art(id)}</span>
+    <span class="shogi-artwork-name">${name}</span>
+    <span class="shogi-artwork-mark" aria-hidden="true">${icon('m6 12 4 4 8-8')}</span>
+  </label>`).join('');
+  const board = id => `<img alt="" loading="lazy" data-shogi-artwork-board="${id}">`;
+  const pieces = id => [['king', 'K'], ['rook', 'R']].map(([form, type]) => `<img alt="" loading="lazy" data-shogi-artwork-piece="${form}" data-shogi-artwork-set="${id}"${id ? '' : ` class="shogi-piece" data-type="${type}"`}>`).join('');
+  return `<details class="shogi-artwork-picker" data-shogi-artwork-picker>
+    <summary class="shogi-artwork-trigger">
+      <span class="shogi-artwork-thumbnail" aria-hidden="true">${board('')}${pieces('')}</span>
+      <span class="shogi-artwork-trigger-copy"><strong>Board &amp; pieces</strong><span data-shogi-artwork-selection></span></span>
+      ${icon('m6 9 6 6 6-6')}
+    </summary>
+    <div class="shogi-artwork-columns">
+      <div class="shogi-artwork-heading" id="shogi-board-artwork">Board artwork</div>
+      <div class="shogi-artwork-heading" id="shogi-piece-artwork">Piece artwork</div>
+      <div role="radiogroup" aria-labelledby="shogi-board-artwork" class="shogi-artwork-options">
+        ${choices('boardArtwork', board)}
+      </div>
+      <div role="radiogroup" aria-labelledby="shogi-piece-artwork" class="shogi-artwork-options">
+        ${choices('pieceArtwork', pieces)}
+      </div>
+      <label class="shogi-artwork-labels"><span>Latin labels</span><input type="checkbox" role="switch" data-shogi-preference="pieceLabels"></label>
+    </div>
+  </details>`;
+}
+
 function renderShogiTools() {
   return `<div class="shogi-tools">
     <button type="button" class="shogi-tool shogi-about-link" data-shogi-about-open aria-haspopup="dialog" aria-controls="shogi-about" aria-label="About" title="About">${icon('M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-8h.01')}</button>
@@ -82,16 +112,24 @@ function renderShogiTools() {
       <div class="shogi-tool-panel shogi-preference-panel">
         <fieldset>
           <legend>Board</legend>
+          ${renderShogiArtworkPicker()}
           <label>Instructions<select data-shogi-preference="instructions">
             <option value="top">On top</option>
             <option value="beside">Beside the board</option>
           </select></label>
-          <label><span>Color-code pieces</span><input type="checkbox" role="switch" data-shogi-preference="colorPieces"></label>
+          <fieldset class="shogi-segmented" data-shogi-piece-color-choice>
+            <legend>Piece colors</legend>
+            <div>
+              <label><input type="radio" name="shogi-piece-colors" value="off" data-shogi-preference="pieceColors"><span>Off</span></label>
+              <label><input type="radio" name="shogi-piece-colors" value="types" data-shogi-preference="pieceColors"><span>By type</span></label>
+              <label data-shogi-side-finish><input type="radio" name="shogi-piece-colors" value="sides" data-shogi-preference="pieceColors"><span>Ebony &amp; ivory</span></label>
+            </div>
+          </fieldset>
           <label><span>English names on hover</span><input type="checkbox" role="switch" data-shogi-preference="pieceNames"></label>
           <label><span>Show last-move arrow</span><input type="checkbox" role="switch" data-shogi-preference="showLastMove"></label>
           <label><span>Animate moves</span><input type="checkbox" role="switch" data-shogi-preference="animateMoves"></label>
           <label><span>Allow Undo in Free Play</span><input type="checkbox" role="switch" data-shogi-preference="allowUndo"></label>
-          <label><span>Hints in ranked Free Play</span><input type="checkbox" role="switch" data-shogi-preference="rankedHints"></label>
+          <label><span>Hints in Kenzan Free Play</span><input type="checkbox" role="switch" data-shogi-preference="rankedHints"></label>
           <label><span>Show engine search details</span><input type="checkbox" role="switch" data-shogi-preference="showSearchDetails"></label>
         </fieldset>
         <fieldset class="shogi-engine-preferences">
@@ -184,6 +222,7 @@ function renderShogiBoard() {
           </div>
         </div>
         <p class="shogi-disposition" data-shogi-disposition hidden><strong>Opponent disposition</strong> <span data-shogi-disposition-text></span></p>
+        <p class="shogi-disposition" data-shogi-no-hand-rule hidden>Captured pieces leave play.</p>
       </div>
         <div class="shogi-choices" data-shogi-choices hidden></div>
         <div class="shogi-actions">

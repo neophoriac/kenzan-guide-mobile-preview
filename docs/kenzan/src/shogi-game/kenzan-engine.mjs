@@ -53,7 +53,7 @@ export function supportsKenzanPosition(position, start) {
   }
 }
 
-function nativePosition(initial) {
+export function packNativeStart(initial) {
   const standard = START_SFEN.replace(' b ', ` ${initial.turn} `);
   if (initial.capturesToHand && toSfen(initial) === standard) return undefined;
   const bytes = new Uint8Array(121);
@@ -72,6 +72,8 @@ function nativePosition(initial) {
 export function createKenzanEngine({ loadEngine = loadRankedEngine, timeoutMs = SEARCH_LIMIT_MS } = {}) {
   let client;
   let active;
+  let settled = Promise.resolve();
+  let latest = 0;
   let disposed = false;
 
   function release() {
@@ -79,14 +81,24 @@ export function createKenzanEngine({ loadEngine = loadRankedEngine, timeoutMs = 
     client = undefined;
   }
 
-  async function chooseMove({ position, start, moves, tuning, seed, signal, onProgress }) {
+  // A named opponent ({ id, profile }) plays with its own installed preset, resignation included.
+  async function chooseMove({ position, start, moves, tuning, opponent, seed, signal, onProgress }) {
     signal?.throwIfAborted();
+    // A new request after a cancelled one (for example a restarted lesson) waits for the old search to
+    // release the engine instead of failing over to another engine.
+    // If several requests wait on the same cancelled search, only the newest one goes ahead.
+    const ticket = ++latest;
+    if (active?.signal.aborted) await settled;
+    signal?.throwIfAborted();
+    if (ticket !== latest) throw new DOMException('A newer Kenzan CPU request replaced this one.', 'AbortError');
     if (disposed || active) throw new Error('The Kenzan CPU is closed or already calculating.');
     if (!Array.isArray(moves)) throw new Error('The Kenzan CPU needs the move history.');
     const initial = initialFor(position, start);
     const { profile, depth, variant, randomThreshold } = normalizeKenzanTuning(tuning);
     const current = new AbortController();
     active = current;
+    let markSettled;
+    settled = new Promise(resolve => { markSettled = resolve; });
     const abort = () => current.abort(signal.reason);
     let rejectOnAbort;
     const stopped = new Promise((_, reject) => {
@@ -104,13 +116,17 @@ export function createKenzanEngine({ loadEngine = loadRankedEngine, timeoutMs = 
         client = create();
       }
       const move = await Promise.race([client.chooseMove({
-        opponentId: position.turn === 'b' ? 'custom-hint' : 'custom-cpu',
-        profile: { id: profile, depth, variant, randomThreshold, resignation: 0 },
+        opponentId: opponent?.id ?? (position.turn === 'b' ? 'custom-hint' : 'custom-cpu'),
+        profile: opponent?.profile ?? { id: profile, depth, variant, randomThreshold, resignation: 0 },
+        ...(opponent && { retailRepetition: true }),
         sfen: toSfen(position), history: moves, starts: initial.turn, seed,
-        initialPosition: nativePosition(initial), searchSide: position.turn, signal: current.signal,
+        initialPosition: packNativeStart(initial), searchSide: position.turn, signal: current.signal,
         onProgress: onProgress && (update => { if (!current.signal.aborted) onProgress(update); }),
       }), stopped]);
       current.signal.throwIfAborted();
+      // For a named opponent, null is its decision not to move: a resignation, or the retail
+      // repetition rule conceding even when the preset never resigns voluntarily.
+      if (move === null && opponent) return null;
       if (!legalMoves(position).includes(move)) throw new Error('The Kenzan CPU returned no legal move.');
       return move;
     } catch (error) {
@@ -121,6 +137,7 @@ export function createKenzanEngine({ loadEngine = loadRankedEngine, timeoutMs = 
       signal?.removeEventListener('abort', abort);
       current.signal.removeEventListener('abort', rejectOnAbort);
       active = undefined;
+      markSettled();
     }
   }
 

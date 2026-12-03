@@ -272,7 +272,7 @@ export function renderLibrarySources(sourceList, line) {
     item.append(label);
     if (native) {
       const title = document.createElement('span');
-      title.textContent = source.archive ? receiptTitle
+      title.textContent = source.archive ? receiptTitle({ opponent: source.opponent, first: source.opponent && line.startTurn })
         : ledgerTitle({ challenge: source.challenge, first: line.startTurn, game: source.line });
       item.append(title);
     } else {

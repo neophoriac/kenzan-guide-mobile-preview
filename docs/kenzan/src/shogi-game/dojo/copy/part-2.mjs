@@ -28,28 +28,28 @@ export default {
       ],
       exercises: {
         'ch5.values.rook-or-pawn': {
-          prompt: 'Which capture gains more?',
+          prompt: 'Which capture wins more in the end?',
           choices: { pawn: { label: 'Take the pawn' }, rook: { label: 'Take the rook' } },
           hints: ['Can anything take back after either capture? If not, compare the two pieces.', 'Both targets are lit.', 'The better capture is shown.'],
           miss: 'Both captures are safe, so take the bigger piece.',
           solved: 'Both captures are safe, and a rook is worth far more than a pawn.',
         },
         'ch5.values.gold-or-knight': {
-          prompt: 'Which capture gains more?',
+          prompt: 'Which capture wins more in the end?',
           choices: { knight: { label: 'Take the knight' }, gold: { label: 'Take the gold' } },
           hints: ['Both are unguarded. Which piece is worth more?', 'Both targets are lit.', 'The better capture is shown.'],
           miss: 'A gold is worth more than a knight, and neither is guarded.',
           solved: 'A gold is worth more than a knight.',
         },
         'ch5.values.bishop-or-silver': {
-          prompt: 'Which capture gains more?',
+          prompt: 'Which capture wins more in the end?',
           choices: { bishop: { label: 'Take the bishop' }, silver: { label: 'Take the silver' } },
           hints: ['Both are unguarded. Which piece is worth more?', 'Both targets are lit.', 'The better capture is shown.'],
           miss: 'A bishop is worth more than a silver, and neither is guarded.',
           solved: 'A bishop is worth more than a silver.',
         },
         'ch5.values.defended-bishop': {
-          prompt: 'Which capture gains more?',
+          prompt: 'Which capture wins more in the end?',
           choices: { bishop: { label: 'Take the bishop' }, pawn: { label: 'Take the pawn' } },
           hints: ['After you take the bishop, what can take your rook?', 'The bishop and the gold beside it are lit.', 'The better capture is shown.'],
           miss: 'The gold takes your rook. You traded a rook for a bishop.',
@@ -69,15 +69,15 @@ export default {
       ],
       exercises: {
         'ch5.exchange.gold-for-pawn': {
-          prompt: 'If your gold takes the pawn, do you come out ahead?',
-          choices: { gain: { label: 'Yes, I gain' }, loss: { label: 'No, I lose' } },
+          prompt: 'Your gold takes the pawn. Ahead in the end?',
+          choices: { gain: { label: 'Yes, ahead' }, loss: { label: 'No, behind' } },
           hints: ['After your gold takes, what takes your gold?', 'The contested square is lit.', 'The capture is shown. Follow it to the end.'],
           miss: 'The silver takes your gold. You gave a gold for a pawn.',
           solved: 'Right. A gold for a pawn is a bad trade.',
         },
         'ch5.exchange.pawn-for-bishop': {
-          prompt: 'If your pawn takes the bishop, do you come out ahead?',
-          choices: { gain: { label: 'Yes, I gain' }, loss: { label: 'No, I lose' } },
+          prompt: 'Your pawn takes the bishop. Ahead in the end?',
+          choices: { gain: { label: 'Yes, ahead' }, loss: { label: 'No, behind' } },
           hints: ['The gold takes your pawn back. Is a pawn worth more than a bishop?', 'The contested square is lit.', 'The capture is shown. Follow it to the end.'],
           miss: 'You lose a pawn but win a bishop. That is a gain.',
           solved: 'Right. Losing a pawn to win a bishop is a good trade.',
@@ -88,8 +88,8 @@ export default {
           solved: 'You won the silver and stayed ahead.',
         },
         'ch5.exchange.pinned-defender': {
-          prompt: 'If your pawn takes on 4e, do you come out ahead?',
-          choices: { gain: { label: 'Yes, I gain' }, loss: { label: 'No, I lose' } },
+          prompt: 'Your pawn takes on 4e. Ahead in the end?',
+          choices: { gain: { label: 'Yes, ahead' }, loss: { label: 'No, behind' } },
           hints: ['The gold seems to defend 4e. Can it legally move there?', 'The contested square is lit.', 'The capture is shown. Follow it to the end.'],
           miss: 'The gold can’t take back on 4e: that would expose its king to your rook. So the pawn is free.',
           solved: 'The pinned gold cannot take back. Count only defenders that can legally recapture.',
@@ -240,20 +240,21 @@ export default {
     '6.4': {
       title: 'The dangling pawn',
       idea: [
-        { caption: 'Dangling pawn (tarefu): a pawn dropped just short of the zone. On your next move it can step in and promote.',
+        { caption: 'Dangling pawn (tarefu): a pawn dropped where its next step can promote, usually just short of the zone.',
           note: 'A pawn from your hand drops on 5d.' },
         { caption: 'A tokin moves like a gold, but if it is captured, your opponent gets only a pawn.',
           note: 'Your pawn steps from 5d to 5c and promotes.' },
       ],
       exercises: {
         'ch6.dangle.middle': {
-          prompt: 'Drop a pawn, then make a tokin on file 5.',
+          prompt: 'Drop a pawn, then make a tokin on 5c.',
           hints: ['A pawn may promote when it steps into rank c. Where should it start?', 'Square 5d is lit.', 'Drop on 5d, then step to 5c and promote.'],
           solved: 'Two moves, one tokin.',
         },
         'ch6.dangle.in-zone': {
           prompt: 'Drop a pawn, then make a tokin on 7b.',
           hints: ['A pawn already inside the zone may promote on its next step.', 'Square 7c is lit.', 'Drop on 7c, then step to 7b and promote.'],
+          missFor: { '7c7b': 'Your pawn reached 7b without promoting. Take back and promote it to make a tokin.' },
           solved: 'Inside the zone, every step can promote.',
         },
         'ch6.dangle.advance': {

@@ -1,3 +1,4 @@
+import { createKenzanEngine, supportsKenzan } from '../kenzan-engine.mjs';
 import { createPracticeEngine } from '../practice-client.mjs';
 import { legalMoves } from '../rules.mjs';
 import { defendThreatReply } from './goals.mjs';
@@ -14,8 +15,29 @@ function pause(signal, delay) {
   });
 }
 
-export function createDojoOpponent({ engineFactory = createPracticeEngine, delay = 280 } = {}) {
+export function createDojoOpponent({ engineFactory = createPracticeEngine, kenzanFactory = createKenzanEngine,
+  kenzanAvailable = supportsKenzan, delay = 280 } = {}) {
   let engine;
+  let kenzan;
+  // Game attempts (sessions) whose opponent is currently the practice engine instead of the
+  // original CPU. Keyed by session, so a restarted game starts with a clean label.
+  const fallback = new WeakSet();
+  // A game that names an original opponent plays the Kenzan CPU with that preset. If the CPU
+  // cannot run here, the game falls back to the practice engine at the exercise's level.
+  async function kenzanReply(session, exercise, context) {
+    if (!exercise.cpu || !kenzanAvailable()) return undefined;
+    try {
+      kenzan ??= kenzanFactory();
+      const move = await kenzan.chooseMove({ ...context, opponent: exercise.cpu, seed: 0 });
+      fallback.delete(session);
+      return { move };
+    } catch (error) {
+      context.signal.throwIfAborted();
+      kenzan?.dispose();
+      kenzan = undefined;
+      return undefined;
+    }
+  }
   async function reply({ session, signal }) {
     signal.throwIfAborted();
     const { position, pending, exercise, moves, history } = session;
@@ -36,13 +58,17 @@ export function createDojoOpponent({ engineFactory = createPracticeEngine, delay
     engine ??= engineFactory();
     const level = exercise.level ?? 1;
     const context = { position, start: exercise.start, moves, history, seed: 12, signal };
-    const response = game ? await engine.chooseMove({ ...context, level })
+    const original = game ? await kenzanReply(session, exercise, context) : undefined;
+    const standIn = game && !original;
+    const response = original ? original.move : game ? await engine.chooseMove({ ...context, level })
       : (await Promise.all([engine.analyzePosition({ ...context, timeMs: 240, count: 1 }), pause(signal, delay)]))[0].lines[0]?.move;
     signal.throwIfAborted();
+    // Only label the stand-in once it has actually supplied this game's move.
+    if (standIn && exercise.cpu) fallback.add(session);
     if (game && response === null) return null;
     if (!game && response === undefined) return;
     if (!legal.includes(response)) throw new Error('No legal Dojo reply');
     return response;
   }
-  return { reply, dispose() { engine?.dispose(); engine = undefined; } };
+  return { reply, usedFallback: session => fallback.has(session), dispose() { engine?.dispose(); engine = undefined; kenzan?.dispose(); kenzan = undefined; } };
 }

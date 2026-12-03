@@ -3,7 +3,7 @@ import libraryUi from './copy/library/ui.mjs';
 import { closeShogiPhoneCard, shogiPhoneCardActivation } from '../phone-card.mjs';
 import { mountDojoHintHistory } from './hint-history.mjs';
 import { isShogiGamePage } from './lesson-layout.mjs';
-import { focusLessonControl } from './focus.mjs';
+import { canFocus, focusLessonControl } from './focus.mjs';
 import { createDojoIcon, dojoActionIcon } from './icons.mjs';
 import { setDojoSquareText } from './square-text.mjs';
 
@@ -21,8 +21,9 @@ function showProse(node, text) {
   node.hidden = !text;
 }
 
-function makeAction(document, action, choice, disabled) {
+function makeAction(document, action, disabled, choiceIndex) {
   const { id, value, label, primary, emphasis } = action;
+  const choice = choiceIndex !== undefined;
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.dojoAction = choice ? 'choose' : id;
@@ -35,14 +36,23 @@ function makeAction(document, action, choice, disabled) {
   else {
     const text = document.createElement('span');
     setDojoSquareText(text, label, true);
-    button.replaceChildren(createDojoIcon(document, dojoActionIcon(choice ? 'choose' : id)), text);
+    if (choice) {
+      const key = String.fromCharCode(65 + choiceIndex);
+      const letter = document.createElement('span');
+      letter.setAttribute('data-dojo-choice-letter', '');
+      letter.setAttribute('aria-hidden', 'true');
+      letter.textContent = key;
+      text.setAttribute('data-dojo-choice-label', '');
+      button.setAttribute('aria-keyshortcuts', key);
+      button.replaceChildren(letter, text);
+    } else button.replaceChildren(createDojoIcon(document, dojoActionIcon(id)), text);
   }
   return button;
 }
 
 function makeStep(document, entry, disabled) {
   const item = document.createElement('li');
-  const button = makeAction(document, { id: 'step', value: entry.id, label: entry.label }, false, disabled);
+  const button = makeAction(document, { id: 'step', value: entry.id, label: entry.label }, disabled);
   button.setAttribute('aria-label', entry.name);
   if (entry.current) button.setAttribute('aria-current', 'step');
   if (entry.complete) {
@@ -97,8 +107,6 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
   const pane = root.querySelector('[data-dojo-lesson]');
   const document = pane.ownerDocument;
   const get = name => pane.querySelector(`[data-dojo-${name}]`);
-  const actionButton = (id, value) => [...pane.querySelectorAll('button[data-dojo-action]')].find(button =>
-    button.dataset.dojoAction === id && (value === undefined || button.dataset.dojoValue === String(value)) && usable(button));
   const back = pane.querySelector('[data-dojo-action="path"]');
   if (pane.closest?.('#shogi-game')) back.querySelector('span').textContent = ui.path.title;
   const attacks = pane.querySelector('[data-dojo-action="attacks"]');
@@ -127,6 +135,31 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
   let legendScope;
   let timeline = { moves: [], ply: 0, disabled: false };
 
+  function choiceButtons() {
+    return !choices || choices.hidden ? [] : [...choices.querySelectorAll('button')];
+  }
+
+  function reachableChoice(answer) {
+    if (!answer || answer.disabled) return;
+    if (canFocus(answer)) return answer;
+    const key = answer.getAttribute('aria-keyshortcuts');
+    const proxy = [...pane.querySelectorAll('[data-shogi-phone-card-choice]')].find(button =>
+      button.getAttribute('aria-keyshortcuts') === key);
+    if (canFocus(proxy)) return proxy;
+  }
+
+  function choiceForShortcut(key) {
+    if (!/^[a-z]$/.test(key)) return;
+    return reachableChoice(choiceButtons().find(button => button.getAttribute('aria-keyshortcuts') === key.toUpperCase()));
+  }
+
+  function actionButton(id, value) {
+    const matchesValue = button => value === undefined || button.dataset.dojoValue === String(value);
+    if (id === 'choose') return reachableChoice(choiceButtons().find(matchesValue));
+    return [...pane.querySelectorAll('button[data-dojo-action]')].find(button =>
+      button.dataset.dojoAction === id && matchesValue(button) && usable(button));
+  }
+
   const currentStep = () => phasesElement.querySelector('[data-dojo-current] button');
   const primaryAction = () => [actions.querySelector('[data-dojo-primary]'), frameNext, framePrevious]
     .find(button => usable(button) && button.hasAttribute('data-dojo-primary'));
@@ -139,7 +172,7 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
 
   function focusFallback() {
     const firstAction = [...actions.querySelectorAll('button'), frameNext, framePrevious].find(usable);
-    return focusTarget(primaryAction() ?? firstAction ?? [currentStep(), back].find(usable));
+    return focusTarget(primaryAction() ?? actionButton('choose') ?? firstAction ?? [currentStep(), back].find(usable));
   }
 
   function activateControl(event) {
@@ -232,7 +265,7 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
     const suggestion = get('chapter-suggested-opponent');
     suggestion.hidden = !suggestedOpponent;
     refreshList(get('chapter-opponent-action'), suggestedOpponent ? [suggestedOpponent] : [],
-      definition => makeAction(document, definition, false, disabled), disabled);
+      definition => makeAction(document, definition, disabled), disabled);
     donePips.hidden = !done;
     for (const [index, dot] of masteryDots.entries()) dot.toggleAttribute('data-dojo-filled', index < masteryCount);
     const tallyText = idea || opponent ? '' : tally;
@@ -287,7 +320,14 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
     attacks.setAttribute('aria-pressed', String(Boolean(showAttacks)));
 
     choices.hidden = !answers.length;
-    refreshList(choices, answers, definition => makeAction(document, definition, true, disabled), disabled);
+    refreshList(choices, answers, (definition, index) => makeAction(document, definition, disabled, index), disabled);
+    if (answers.length) {
+      attacks.removeAttribute('aria-keyshortcuts');
+      attacks.removeAttribute('title');
+    } else if (!attacks.hasAttribute('aria-keyshortcuts')) {
+      attacks.setAttribute('aria-keyshortcuts', 'A');
+      attacks.setAttribute('title', ui.lesson.shortcut({ key: 'A' }));
+    }
     const railActions = idea ? [] : available;
     skipNote.hidden = !railActions.some(({ id }) => id === 'skip-puzzle');
     const hintIndex = railActions.findIndex(({ id }) => id === 'hint');
@@ -304,7 +344,7 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
       setDojoSquareText(label, hintAction.label, true);
     }
     actions.hidden = !railActions.length;
-    const makeRailAction = definition => makeAction(document, definition, false, disabled);
+    const makeRailAction = definition => makeAction(document, definition, disabled);
     refreshList(leadingActions, hintAction ? railActions.slice(0, hintIndex) : railActions, makeRailAction, disabled);
     refreshList(trailingActions, hintAction ? railActions.slice(hintIndex + 1) : [], makeRailAction, disabled);
 
@@ -343,6 +383,7 @@ export function mountLessonView(root, { onAction, signal, isGlossaryOpen = () =>
       if (!visible) legendScope = undefined;
     },
     focus(id = 'path', value) { return focusTarget(actionButton(id, value)) || focusFallback(); },
+    choiceForShortcut,
     focusFallback,
     focusPrimary() { return focusTarget(primaryAction()); },
     focusCurrentStep() { return focusTarget(currentStep()); },

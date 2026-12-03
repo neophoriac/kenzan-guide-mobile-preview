@@ -224,7 +224,8 @@ export function mountDojo(root, { state, signal, getSettings, openMode, observeG
     const { marks, legend, attackSummary } = boardModel ?? { marks: initialMarks };
     const answer = run.queueMode === 'placement' ? placement.answer(run.entry) : run.answer;
     const model = lessonState({ run, skill: item, record: progress.get(item.id), watched: Boolean(state.watched?.[item.id]),
-      moving, boardPosition: position, answer, detached: run.detached, marks });
+      moving, boardPosition: position, answer, detached: run.detached, marks,
+      opponentFallback: run.attempt ? opponent.usedFallback(run.attempt) : false });
     if (model.chapterDone && run.playChapterSeal === undefined) {
       const id = chapterFor(item).id;
       const played = state.animatedChapterStamps ??= [];
@@ -450,7 +451,9 @@ export function mountDojo(root, { state, signal, getSettings, openMode, observeG
     run.mastered = !wasMastered && masteryCount(item.id, progress.get(item.id)) === 3;
     if (run.mastered) {
       const seal = chapterCopy(chapter.id).seal;
-      if (moments) run.masteryPending = { seal, skill: skillCopy(item.id).title };
+      const solved = progress.get(item.id).solvedSteps;
+      const remaining = item.drills.filter(exercise => !solved.includes(exercise.id)).length;
+      if (moments) run.masteryPending = { seal, skill: skillCopy(item.id).title, remaining };
       else mastery.play(seal);
     }
     if (!wasComplete && completeChapter(chapter)) {
@@ -690,9 +693,17 @@ export function mountDojo(root, { state, signal, getSettings, openMode, observeG
 
   root.addEventListener('keydown', event => {
     if (!open || state.view !== 'lesson' || chrome.isGlossaryOpen() ||
-      event.altKey || event.ctrlKey || event.metaKey || event.repeat || event.target.matches('input, select, textarea')) return;
+      event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.repeat ||
+      event.target.isContentEditable || event.target.closest('input, select, textarea') ||
+      event.target.closest('dialog') || event.target.closest('[role=textbox]')) return;
     const live = attempt();
     const key = event.key.toLowerCase();
+    const choice = !moving && !replay && !live?.promotion && !moments?.active && lesson.choiceForShortcut(key);
+    if (choice) {
+      event.preventDefault();
+      choice.click();
+      return;
+    }
     if (key === 'escape' && replay) {
       event.preventDefault();
       void visitPlayedMove(live.moves.length, true);
@@ -705,8 +716,8 @@ export function mountDojo(root, { state, signal, getSettings, openMode, observeG
       showLesson();
       board.focus();
     }
-    if (live?.promotion || !event.target.closest('[data-dojo-table], [data-dojo-lesson-response]')) return;
-    if (key === 'a' && lastState?.showAttacks !== null) { event.preventDefault(); onAction('attacks'); }
+    if (live?.promotion || !event.target.closest('[data-dojo-table], [data-dojo-lesson-response], [data-dojo-choices], [data-shogi-phone-card-choice]')) return;
+    if (key === 'a' && !lastState?.choices.length && lastState?.showAttacks !== null) { event.preventDefault(); onAction('attacks'); }
     if (key === 'h' && lastState?.actions.some(action => action.id === 'hint' && !action.disabled)) {
       event.preventDefault();
       onAction('hint');

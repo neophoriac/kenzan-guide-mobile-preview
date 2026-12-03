@@ -75,7 +75,8 @@
 .shogi-preference-panel .shogi-engine-preferences label { display: grid; gap: .2rem; margin-block-start: .3rem; font-size: .875rem; }
 [data-shogi-dojo-mode] .shogi-preference-panel .shogi-engine-preferences,
 [data-shogi-dojo-mode] .shogi-preference-panel label:not(:has(:is(
-  [data-shogi-preference='instructions'], [data-shogi-preference='colorPieces'], [data-shogi-preference='pieceNames'],
+  [data-shogi-preference='instructions'], [data-shogi-preference='pieceColors'], [data-shogi-preference='pieceNames'],
+  [data-shogi-preference='boardArtwork'], [data-shogi-preference='pieceArtwork'], [data-shogi-preference='pieceLabels'],
   [data-shogi-preference='showLastMove'], [data-shogi-preference='animateMoves']
 ))) { display: none; }
 .shogi-modes {
@@ -235,7 +236,7 @@
   grid-column: 2;
   position: relative;
   aspect-ratio: 498 / 546;
-  background: #b18454 url("assets/shogi/board-frame.webp") center / 100% 100%;
+  background: #b18454 var(--shogi-board-frame, url("assets/shogi/board-frame.webp")) center / 100% 100%;
 }
 .shogi-board {
   position: absolute;
@@ -310,6 +311,10 @@
   background: var(--shogi-mark-danger);
 }
 .shogi-board:is([data-inspecting], [data-dojo-inspecting]) .shogi-destination:not(.shogi-inspect-target)::after { opacity: .24; }
+/* The CPU's possible replies use the opponent's red, so they never read as your own moves. */
+/* Piece inspection keeps its own tint on a shared square. */
+.shogi-opponent-destination:not(.shogi-inspect-target)::after { background: var(--shogi-mark-red); }
+.shogi-opponent-destination.shogi-capture-square:not(.shogi-inspect-target)::after { border-color: var(--shogi-mark-red); background: transparent; }
 .shogi-rank > div:has([data-shogi-square-marks]) { position: relative; }
 [data-shogi-square-marks], [data-shogi-square-mark] { position: absolute; pointer-events: none; }
 [data-shogi-square-marks] { inset: 0; z-index: 1; }
@@ -409,8 +414,15 @@
   [data-shogi-legend-swatch] { background-image: none; outline: 1px solid CanvasText; }
 }
 .shogi-piece { width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none; }
+[data-shogi-webgpu-ready] [data-shogi-webgpu-image]:not([data-shogi-webgpu-origin]),
+[data-shogi-webgpu-flight-source] { visibility: hidden; }
+[data-shogi-webgpu-board], [data-shogi-webgpu-settling] { position: absolute; z-index: 1; pointer-events: none; }
+[data-shogi-webgpu-board] { inset: 0; width: 100%; height: 100%; }
+[data-shogi-webgpu-flight] > img { display: block; }
+[data-shogi-webgpu-actor] { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; }
 .shogi-piece[data-facing-away] { rotate: 180deg; }
-[data-shogi-color-pieces] .shogi-piece { filter: var(--shogi-type-tint, none); }
+[data-shogi-piece-colors='types'] .shogi-piece { filter: var(--shogi-type-tint, none); }
+/* Ebony and ivory use the baked artwork selected in artwork.mjs. */
 .shogi-piece[data-type='P'] { --shogi-type-tint: saturate(.7); }
 .shogi-piece[data-type='L'] { --shogi-type-tint: hue-rotate(78deg) saturate(.85); }
 .shogi-piece[data-type='N'] { --shogi-type-tint: hue-rotate(156deg); }
@@ -419,8 +431,8 @@
 .shogi-piece[data-type='B'] { --shogi-type-tint: hue-rotate(220deg) saturate(1.15); }
 .shogi-piece[data-type='R'] { --shogi-type-tint: hue-rotate(-33deg) saturate(1.3); }
 .shogi-piece[data-type='K'] { --shogi-type-tint: hue-rotate(286deg) saturate(1.25); }
-.shogi-drag-origin > img { opacity: .35; }
-.shogi-drag-returning > img, .shogi-promotion-underlay > img { visibility: hidden; }
+.shogi-drag-origin > .shogi-piece { opacity: .35; }
+:is(.shogi-drag-returning, .shogi-promotion-underlay) > .shogi-piece { visibility: hidden; }
 .shogi-drag-piece { position: fixed; inset: 0 auto auto 0; z-index: 60; }
 .shogi-drag-piece[data-shogi-lifted] { scale: 1.5; }
 .shogi-touch-target {
@@ -490,6 +502,8 @@
   vector-effect: non-scaling-stroke;
 }
 .shogi-guides [data-shogi-arrow-role='reply'] { fill: var(--shogi-mark-red); }
+/* A drop the CPU might play: the reply colour with a dashed edge, since it is only a possibility. */
+.shogi-guides [data-shogi-arrow-role='reply-choice'] { fill: var(--shogi-mark-red); fill-opacity: .7; stroke: #fff; stroke-dasharray: 4 3; paint-order: fill stroke; }
 .shogi-guides [data-shogi-arrow-role='threat'] {
   fill: var(--shogi-mark-edge);
   stroke: #fff;
@@ -500,6 +514,7 @@
   .shogi-guides path { forced-color-adjust: none; fill: CanvasText; stroke: Canvas; }
   .shogi-guides :is(.shogi-next-arrow, [data-shogi-arrow-role='move']) { fill: var(--shogi-mark-teal); }
   .shogi-guides [data-shogi-arrow-role='threat'] { fill: var(--shogi-mark-edge); }
+  .shogi-guides [data-shogi-arrow-role='reply-choice'] { fill-opacity: 1; stroke: Canvas; }
 }
 .shogi-hand {
   min-height: 2.25rem;

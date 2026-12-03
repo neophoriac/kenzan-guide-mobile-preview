@@ -343,7 +343,7 @@ export default {
         'ch3.drop.occupied': {
           prompt: 'Drop your rook on the coin.',
           hints: ['A drop needs an empty square. Is the coin square empty?', 'The coin on 5e is lit.', 'Drop the rook on 5e.'],
-          solved: 'Pieces on nearby squares don’t matter here. The landing square must be empty.',
+          solved: 'The rook can drop on the empty coin square. Their pawn on 5d can still capture it.',
         },
       },
     },

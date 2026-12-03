@@ -31,6 +31,11 @@ const tabs = [
     content: renderArticle('shogi-how-kenzan-chooses-a-move.md'),
   },
   {
+    id: 'engines',
+    label: 'Engines',
+    content: renderArticle('shogi-engines-in-the-guide.md'),
+  },
+  {
     id: 'board',
     label: 'Using the board',
     content: `
@@ -38,12 +43,12 @@ const tabs = [
       <h4>Follow a route alongside Kenzan</h4>
       <p>Choose Challenge routes or Ranked routes, then select the match and who moves first. Follow Kiryu’s arrow. When the guide knows several CPU replies, tap the destination you saw in your game. If the reply differs, choose <strong>Different CPU reply</strong> and enter it. The board mirrors your match, and <strong>Suggest a move</strong> is available on Kiryu’s turn.</p>
       <h4>Practice a match</h4>
-      <p>In Free play, choose a named ranked player to practice against Kenzan’s original CPU with that player’s settings. The opponent’s disposition appears near match setup. Turn on hints for ranked practice in Shogi settings. Choose General CPU to set the engine and difficulty yourself.</p>
+      <p>In Free play, pick a challenge or ranked opponent to play against the original Kenzan CPU. Each match uses its original board, rules, and CPU settings. In Challenge 4, captured pieces leave play. Turn on <strong>Hints in Kenzan Free Play</strong> in Shogi settings if you want move suggestions. Choose General CPU to set the engine and difficulty yourself.</p>
       <h4>${ui.about.title}</h4>
       <p>${ui.about.body}</p>
       <h4>Read the board and engine label</h4>
       <p>Files run from 9 to 1 across the board and ranks run from a to i down it. A drop places a piece from a hand onto the board. Drag it there or select it and then the destination. For example, <code>B*3c</code> means drop a bishop on 3c. A trailing <code>+</code> marks a promotion.</p>
-      <p>The label above the board tells you when you’re following a recorded route or using a live engine. General CPU and move suggestions have separate engine choices. Automatic can use Fairy-Stockfish when the preferred engine is unavailable. Challenge 4 hints use rules that keep captured pieces out of play.</p>`,
+      <p>The label above the board tells you when you’re following a recorded route or using a live engine. General CPU and move suggestions have separate engine choices. The Engines tab describes each engine and what Automatic picks. Challenge 4 hints use rules that keep captured pieces out of play.</p>`,
   },
 ];
 

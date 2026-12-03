@@ -11,6 +11,7 @@ const directories = [
 const documents = ['VERSION', 'SOURCE.md', 'README.public.md',
   'docs/research/save-import-ps3.md', 'docs/research/shogi-native.md', 'docs/research/shogi-browser.md',
   'docs/research/shogi-finding-winning-routes.md', 'docs/research/shogi-how-kenzan-chooses-a-move.md',
+  'docs/research/shogi-engines-in-the-guide.md', 'docs/research/shogi-ranked-learn.md',
   'tools/check-references.cjs'];
 const sharedSearchFiles = ['atlas/search-relevance.js'];
 const maintainerNotes = new Set([
@@ -43,6 +44,8 @@ const referenceData = [
   'data/quests/quest-milestones-data.json',
   'data/story/save-story-windows.json',
   'data/shogi/board-art.json',
+  'data/shogi/artwork-sets.json',
+  'data/shogi/ranked-learn-comparison.json',
   'data/shogi/routes.json',
   'data/turtles/turtle-food-sources.json',
   'data/turtles/turtle-foods.json',

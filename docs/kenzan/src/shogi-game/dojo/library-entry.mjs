@@ -14,7 +14,7 @@ export function mountShogiLibrary(root, { routes, learnLessons, lessonProgress, 
 
   function getLessonPanel() {
     lesson ??= mountLibraryLesson(root, {
-      ...options, state, lessons, onBack: back, onPlan: back, onLesson: openLesson,
+      ...options, state, lessons, routes, onBack: back, onPlan: back, onLesson: openLesson,
     });
     return lesson;
   }
@@ -29,9 +29,10 @@ export function mountShogiLibrary(root, { routes, learnLessons, lessonProgress, 
     return true;
   }
 
+  // A plan id names a Library plan; an opponent's preparation returns as 'opponents:<id>'.
   function back(planId) {
     state.view = 'home';
-    if (planId) state.selection = 'plan:' + planId;
+    if (planId) state.selection = planId.includes(':') ? planId : 'plan:' + planId;
     browser.setVisible(open);
     lesson?.setOpen(false);
     if (open) browser.restoreFocus();
@@ -63,4 +64,6 @@ export function mountShogiLibrary(root, { routes, learnLessons, lessonProgress, 
 }
 
 mountShogiLibrary.chapterLibraryLinks = chapterLibraryLinks;
+// The build stamp the board checks before using this Library (library-loader.mjs).
+mountShogiLibrary.build = typeof SHOGI_LIBRARY_BUILD === 'string' ? SHOGI_LIBRARY_BUILD : undefined;
 if (globalThis.document?.currentScript) document.currentScript.mountShogiLibrary = mountShogiLibrary;

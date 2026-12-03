@@ -1,5 +1,6 @@
 import catalogue from '../../data/shogi/routes.json';
 import { createBoardView, moveLabel } from './board-view.mjs';
+import { applyShogiArtwork, isArtworkPreference } from './artwork.mjs';
 import { mountShogiAbout } from './about-view.mjs';
 import { mountShogiBoardLayout } from './board-layout.mjs';
 import { mountSquareReferences, setSquareText } from './square-reference.mjs';
@@ -21,12 +22,14 @@ import { lessons as learnLessons, lessonProgress as progressForMoves } from './l
 import { lookupReply } from './learn/practice-reply.mjs';
 import { createPracticeEngine } from './practice-client.mjs';
 import { KENZAN_NAME } from './engine-names.mjs';
+import { packNativeStart } from './kenzan-engine.mjs';
 import { loadRankedEngine } from './ranked-client.mjs';
 import { mountSearchReport } from './search-report-view.mjs';
 import { isInCheck, legalMoves, parseUsi, pieceAt, START_SFEN, toSfen } from './rules.mjs';
 
 const FREE = { id: 'free', name: 'General CPU', startingSides: ['b', 'w'] };
-const MODES = { challenge: catalogue.challenges, ranked: catalogue.opponents, practice: [FREE, ...catalogue.opponents] };
+const MODES = { challenge: catalogue.challenges, ranked: catalogue.opponents,
+  practice: [FREE, ...catalogue.challenges, ...catalogue.opponents] };
 const CHECKING_MOVE = 'Checking move…';
 const ROUTE_TASKS = [
   'Match over', 'Did the CPU resign?', 'Which CPU move did you see?', 'The recorded route ends here.',
@@ -37,6 +40,18 @@ const FREE_PLAY_TASKS = ['Match over', 'Turn 500 · Your turn', 'Turn 500 · CPU
 function options(items) {
   const fragment = document.createDocumentFragment();
   for (const { id, name, rank } of items) fragment.append(new Option(rank ? `${name} · ${rank}` : name, id));
+  return fragment;
+}
+
+function opponentOptions(mode) {
+  if (mode !== 'practice') return options(MODES[mode]);
+  const fragment = options([FREE]);
+  for (const [label, entries] of [['Challenges', MODES.challenge], ['Ranked opponents', MODES.ranked]]) {
+    const group = document.createElement('optgroup');
+    group.label = label;
+    group.append(options(entries));
+    fragment.append(group);
+  }
   return fragment;
 }
 
@@ -60,7 +75,7 @@ function moveOrigin(usi) {
 
 function summary(outcome) {
   if (outcome.reason === 'resignation') return 'CPU resigns. You win.';
-  if (outcome.reason === 'move-limit') return 'Ranked move limit reached. You win.';
+  if (outcome.reason === 'move-limit') return 'Move limit reached. You win.';
   if (outcome.reason === 'repetition') return 'Draw by repetition.';
   if (outcome.reason === 'perpetual-check') return outcome.winner === 'b' ? 'You win by perpetual check.' : 'CPU wins by perpetual check.';
   if (outcome.reason === 'no-legal-move') return outcome.winner === 'b' ? 'CPU has no legal move. You win.' : 'You have no legal move. CPU wins.';
@@ -79,7 +94,8 @@ export function mountShogiBoard(root, { signal, state }) {
   const progressBox = get('search-progress');
   const progressBar = progressBox.querySelector('progress');
   const progressDetail = get('search-detail');
-  const renderSearchReport = mountSearchReport(get('search-report'));
+  const searchReport = get('search-report');
+  const renderSearchReport = mountSearchReport(searchReport);
   const preferences = createShogiPreferences();
   state.mode = resolveShogiMode(state.mode ?? state.tab) ?? preferences.startingMode ?? 'challenge';
   state.level ??= 5;
@@ -114,6 +130,7 @@ export function mountShogiBoard(root, { signal, state }) {
   const training = () => state.mode === 'dojo';
   const practiceEngine = createPracticeEngine();
   let settings = preferences.get();
+  applyShogiArtwork(root, settings);
   const workspace = get('workspace');
   const table = workspace.querySelector('.shogi-table');
   const progress = { box: progressBox, element: progressBar };
@@ -124,6 +141,9 @@ export function mountShogiBoard(root, { signal, state }) {
       legend: get('board-legend'),
       responseText: phoneResponse,
       actions: phoneActions,
+      // Route choices behave like Dojo answers: every one in the peek, with its letter shortcut.
+      choices: () => choices.hidden ? [] : [...choices.querySelectorAll('button')],
+      choiceLabel: 'Moves to choose from',
       progress,
     },
     taskCard: { reply: taskCardReply, progress },
@@ -181,17 +201,22 @@ export function mountShogiBoard(root, { signal, state }) {
 
   function taskCardReply() {
     const element = latestResponse();
-    if (!element) return { text: '' };
-    const label = engineStatus === element ? '' : engineStatus.textContent.trim();
-    const sources = label ? [element, engineStatus.parentElement] : [element];
-    return { text: element.textContent.trim(), label, sources };
+    // While the CPU searches, its progress and candidate read beside the card's progress line.
+    const searching = !progressBox.hidden;
+    const searchText = searching ? [progressDetail, ...searchReport.querySelectorAll('p')]
+      .filter(node => !node.hidden && !node.closest('[hidden]')).map(node => node.textContent.trim()).filter(Boolean) : [];
+    if (!element && !searchText.length) return { text: '' };
+    const label = !element || engineStatus === element ? '' : engineStatus.textContent.trim();
+    const sources = !element || searchText.length ? [] : label ? [element, engineStatus.parentElement] : [element];
+    // The task already says it is the CPU's turn, so a search leads with its progress.
+    const text = searchText.length ? searchText.join(' · ') : element.textContent.trim();
+    return { text, label, sources, panelOnly: searching ? [progressBox, searchReport] : [] };
   }
 
   function phoneActions() {
     const choose = buttons => buttons.filter(button => !button.hidden);
-    const routeChoices = choices.hidden ? [] : [...choices.querySelectorAll('button')];
-    const [main = restart, ...otherChoices] = practice() ? [restart] : choose([action, ...routeChoices]);
-    const extras = practice() ? choose([back, action]) : [...otherChoices, ...choose([alternate, back])];
+    const [main = restart] = practice() ? [restart] : choose([action]);
+    const extras = practice() ? choose([back, action]) : choose([alternate, back]);
     return [{ button: main }, ...extras.slice(0, 2).map(button => ({
       button, iconOnly: button === back || button === alternate,
     }))];
@@ -236,11 +261,11 @@ export function mountShogiBoard(root, { signal, state }) {
   });
 
   const practice = () => state.mode === 'practice';
-  const rankedPractice = () => practice() && entry !== FREE;
+  const nativePractice = () => practice() && entry !== FREE;
   const enginePreference = (suggest = false) => suggest || !practice() ? settings.suggestionEngine : settings.freeEngine;
   function canSuggest() {
     if (match.position.turn !== 'b') return false;
-    return practice() ? entry !== FREE && settings.rankedHints : mirror;
+    return practice() ? nativePractice() && settings.rankedHints : mirror;
   }
   const guidance = () => practice() || mirror ? [] : match.routeMoves;
   const expectsResignation = () => !practice() && !mirror && match.recordedResignation;
@@ -249,6 +274,10 @@ export function mountShogiBoard(root, { signal, state }) {
 
   function applyPreferences(name, nextSettings) {
     settings = nextSettings;
+    if (isArtworkPreference(name)) {
+      applyShogiArtwork(root, settings);
+      return;
+    }
     if (name === 'instructions') {
       layout.setInstructionPlacement(settings.instructions);
       taskCardExtras.setInstructionPlacement(settings.instructions);
@@ -287,7 +316,7 @@ export function mountShogiBoard(root, { signal, state }) {
     busy = '';
     failure = '';
     engineName = undefined;
-    if (rankedPractice()) {
+    if (nativePractice()) {
       specific = [];
       moveNotice = '';
     }
@@ -313,7 +342,7 @@ export function mountShogiBoard(root, { signal, state }) {
     }
     setWorkspace();
     get('match-label').textContent = state.mode === 'challenge' ? 'Challenge' : 'Opponent';
-    matchSelect.replaceChildren(options(MODES[state.mode]));
+    matchSelect.replaceChildren(opponentOptions(state.mode));
     matchSelect.value = state.matches[state.mode] ?? MODES[state.mode][0].id;
     if (!matchSelect.value) matchSelect.selectedIndex = 0;
     setStarts();
@@ -329,6 +358,7 @@ export function mountShogiBoard(root, { signal, state }) {
     }));
     startSelect.value = sides.includes(state.starts[entry.id]) ? state.starts[entry.id] : sides[0];
     get('start-label').hidden = sides.length < 2;
+    get('no-hand-rule').hidden = entry.capturesToHand !== false;
     get('disposition').hidden = !entry.disposition;
     setSquareText(get('disposition-text'), entry.disposition ?? '');
     get('level-value').textContent = `${state.level} / 10`;
@@ -348,7 +378,7 @@ export function mountShogiBoard(root, { signal, state }) {
     paused = cached?.paused ?? false;
     match = cached?.match ?? new ShogiMatch(start.sfen, {
       capturesToHand: entry.capturesToHand, lines: practice() ? [] : start.lines,
-      retailRepetition: rankedPractice(),
+      retailRepetition: nativePractice(),
     });
     mirror = cached?.mirror ?? (!practice() && !start.lines.length);
     seed = cached?.seed ?? Math.floor(Math.random() * 0x80000000);
@@ -363,18 +393,29 @@ export function mountShogiBoard(root, { signal, state }) {
     const key = JSON.stringify([match.position.moveNumber, moves, labels]);
     if (choices.dataset.moves === key) return;
     choices.dataset.moves = key;
+    // Same pattern as the Dojo answers: a letter chip that is also the keyboard shortcut.
     choices.replaceChildren(...moves.map((move, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.move = move;
-      setSquareText(button, labels[index], true);
+      const key = String.fromCharCode(65 + index);
+      const letter = document.createElement('span');
+      letter.setAttribute('data-shogi-choice-letter', '');
+      letter.setAttribute('aria-hidden', 'true');
+      letter.textContent = key;
+      const text = document.createElement('span');
+      text.setAttribute('data-shogi-choice-label', '');
+      setSquareText(text, labels[index], true);
+      button.setAttribute('aria-keyshortcuts', key);
+      button.title = `Shortcut: ${key}`;
+      button.replaceChildren(letter, text);
       return button;
     }));
   }
 
   function refreshEngine() {
     let label = 'Recorded route';
-    if (practice() && entry !== FREE && !searchingForHint) {
+    if (nativePractice() && !searchingForHint) {
       label = `Opponent · ${KENZAN_NAME}`;
     } else if (practice() || mirror) {
       const role = practice() && !searchingForHint ? 'Opponent' : 'Suggestions';
@@ -453,13 +494,12 @@ export function mountShogiBoard(root, { signal, state }) {
   }
 
   function refresh() {
-    root.toggleAttribute('data-shogi-color-pieces', settings.colorPieces);
     root.toggleAttribute('data-shogi-piece-names', settings.pieceNames);
     if (training()) { squareReferences.clear(); dojo.refresh(); return; }
     const generalPlay = practice() && entry === FREE;
     const kenzanOpponent = generalPlay && settings.freeEngine === 'kenzan';
     const kenzanHints = settings.suggestionEngine === 'kenzan' &&
-      (mirror || (practice() && entry !== FREE && settings.rankedHints));
+      (mirror || (nativePractice() && settings.rankedHints));
     get('level-label').hidden = !generalPlay || kenzanOpponent;
     renderKenzanSetup(kenzanOpponent || kenzanHints);
     refreshEngine();
@@ -485,8 +525,8 @@ export function mountShogiBoard(root, { signal, state }) {
     } else if (busy) {
       title = busy;
       if (busy === 'Kenzan’s CPU is thinking…') help = settings.allowUndo
-        ? 'Higher ranks can take longer. You can restart or undo while it thinks.'
-        : 'Higher ranks can take longer. You can restart while it thinks.';
+        ? 'You can restart or undo while it thinks.'
+        : 'You can restart while it thinks.';
     } else if (failure) {
       title = failure;
       primary = 'Retry CPU move';
@@ -630,9 +670,10 @@ export function mountShogiBoard(root, { signal, state }) {
     return client;
   }
 
-  function rankedRequest(requestSignal) {
+  function nativeRequest(requestSignal) {
     return { opponentId: entry.id, profile: entry.profile, sfen: toSfen(match.position),
-      history: [...match.moves], starts: startSelect.value, seed, signal: requestSignal };
+      initialPosition: packNativeStart(match.positions[0]), history: [...match.moves],
+      starts: match.positions[0].turn, seed, signal: requestSignal };
   }
 
   function acceptDestination(moves, from) {
@@ -650,11 +691,11 @@ export function mountShogiBoard(root, { signal, state }) {
     moveNotice = '';
     // Before five moves even the preview's additional check cannot see four
     // positive same-side history indices. Keep the first move immediate.
-    if (!rankedPractice() || match.moves.length < 5) acceptDestination(moves, from);
-    else checkRankedMove(moves, from);
+    if (!nativePractice() || match.moves.length < 5) acceptDestination(moves, from);
+    else checkNativeMove(moves, from);
   }
 
-  async function checkRankedMove(moves, from) {
+  async function checkNativeMove(moves, from) {
     const id = ++generation;
     const current = new AbortController();
     const active = () => !signal.aborted && !current.signal.aborted && id === generation;
@@ -666,7 +707,7 @@ export function mountShogiBoard(root, { signal, state }) {
     try {
       const client = await rankedEngine(active);
       if (!active()) return;
-      rejection = await client.previewMove({ ...rankedRequest(current.signal), move: moves[0] });
+      rejection = await client.previewMove({ ...nativeRequest(current.signal), move: moves[0] });
     } catch {
       if (!active()) return;
       moveNotice = 'Could not check this move. Select the destination to try again.';
@@ -722,7 +763,7 @@ export function mountShogiBoard(root, { signal, state }) {
         ? { ...update, bestLine: searchProgress.bestLine } : update;
       renderProgress();
     };
-    const useNative = !suggest && rankedPractice();
+    const useNative = !suggest && nativePractice();
     busy = useNative ? 'Starting Kenzan’s CPU…' : suggest ? 'Looking for a move…' : 'CPU is thinking…';
     refresh();
     try {
@@ -732,7 +773,7 @@ export function mountShogiBoard(root, { signal, state }) {
         if (!active()) return;
         busy = 'Kenzan’s CPU is thinking…';
         refresh();
-        move = await client.chooseMove({ ...rankedRequest(current.signal), retailRepetition: true, onProgress });
+        move = await client.chooseMove({ ...nativeRequest(current.signal), retailRepetition: true, onProgress });
       } else {
         move = await practiceEngine.chooseMove({ position: match.position, start: match.start, moves: [...match.moves],
           history: match.positions, level: state.level, suggest, seed, signal: current.signal,
@@ -851,6 +892,19 @@ export function mountShogiBoard(root, { signal, state }) {
     refresh();
   }, { signal });
   restart.addEventListener('click', () => newMatch(), { signal });
+  // A, B… pick a listed move, as in the Dojo. They only work while focus is on the board, the
+  // hands or the move panel (WCAG 2.1.4: shortcuts active only when their component has focus),
+  // never with a modifier, a held key, or inside a field, the settings, a dialog or the phone card.
+  workspace.addEventListener('keydown', event => {
+    if (training() || choices.hidden || event.defaultPrevented || event.repeat) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !/^[a-z]$/i.test(event.key)) return;
+    if (event.target.closest?.('input, select, textarea, [contenteditable], details[open], dialog, [role="dialog"]')) return;
+    const key = event.key.toUpperCase();
+    const button = [...choices.querySelectorAll('button')].find(item => item.getAttribute('aria-keyshortcuts') === key);
+    if (!button) return;
+    event.preventDefault();
+    button.click();
+  }, { signal });
   root.addEventListener('keydown', event => {
     if (training() || event.key !== 'Escape' || event.defaultPrevented) return;
     board.cancelInput();

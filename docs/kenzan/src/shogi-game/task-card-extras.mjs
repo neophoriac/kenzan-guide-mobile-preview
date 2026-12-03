@@ -1,7 +1,9 @@
 import { observeShogiProgress } from './progress-line.mjs';
-import { taskReplyLayout, taskReplyVisibility } from './task-card-placement.mjs';
+import { mountTaskCardChoices } from './task-card-choices.mjs';
+import { taskChoiceLayout, taskReplyLayout, taskReplyVisibility } from './task-card-placement.mjs';
 
 const mirrored = 'data-shogi-task-reply-mirrored';
+const collapsed = 'data-shogi-task-response-collapsed';
 const placement = 'data-shogi-task-reply-placement';
 const mounted = 'data-shogi-task-card-extras';
 
@@ -38,12 +40,34 @@ function measureTask(task, lineHeight) {
   };
 }
 
-function attach({ instruction: card, response, taskCard: { reply: readReply, progress } }) {
+function hasVisibleResponse(node) {
+  if (node.nodeType === 3) return Boolean(node.textContent.trim());
+  if (node.nodeType !== 1 || node.hidden || node.hasAttribute(mirrored) || node.matches('.sr-only, template')) return false;
+  if (node.ownerDocument.defaultView.getComputedStyle(node).display === 'none') return false;
+  return node.matches('progress, svg, img, input, select, button') || [...node.childNodes].some(hasVisibleResponse);
+}
+
+function attachRail({ instruction: card, response, taskCard: { choices } }) {
+  const task = card.querySelector('[data-shogi-task-text]');
+  const answers = mountTaskCardChoices(card, task, response, choices);
+  const update = () => answers.place(choices.group.hidden ? undefined : 'rail');
+  const changes = new card.ownerDocument.defaultView.MutationObserver(update);
+  changes.observe(choices.group, { attributes: true, attributeFilter: ['hidden'] });
+  update();
+  return () => {
+    changes.disconnect();
+    answers.disconnect();
+  };
+}
+
+function attach({ instruction: card, response, taskCard: { reply: readReply, progress, choices } }) {
   const task = card.querySelector('[data-shogi-task-text]');
   const { ownerDocument: document } = card;
   const window = document.defaultView;
   const lifetime = new AbortController();
   const mirrors = new Set();
+  const surfaces = response.querySelectorAll('[data-shogi-responses], [data-dojo-feedback-panel]');
+  const answers = choices && mountTaskCardChoices(card, task, response, choices);
   let frame;
   let signature;
   let hidePanelReply = false;
@@ -91,24 +115,43 @@ function attach({ instruction: card, response, taskCard: { reply: readReply, pro
   function fit() {
     frame = undefined;
     if (!card.style.getPropertyValue('--shogi-task-height')) return;
-    const { text, label, sources = [] } = readReply();
+    // panelOnly nodes leave the panel whenever the card shows a reply, even a clipped one.
+    const { text, label, sources = [], panelOnly = [] } = readReply();
     const style = window.getComputedStyle(card);
-    const width = card.clientWidth - numeric(style, 'paddingLeft') - numeric(style, 'paddingRight');
-    const height = card.clientHeight - numeric(style, 'paddingTop') - numeric(style, 'paddingBottom');
+    const bounds = card.getBoundingClientRect();
+    const width = bounds.width - numeric(style, 'paddingLeft') - numeric(style, 'paddingRight');
+    const height = bounds.height - numeric(style, 'paddingTop') - numeric(style, 'paddingBottom');
     if (width <= 0 || height <= 0) return;
     const rem = numeric(window.getComputedStyle(document.documentElement), 'fontSize');
-    const key = JSON.stringify([width, height, rem, task.innerHTML, label, text]);
+    const activeAnswers = answers && !choices.group.hidden ? choices.group.textContent : '';
+    const key = JSON.stringify([width, height, rem, task.innerHTML, activeAnswers, label, text]);
     if (signature !== key) {
       signature = key;
       let fit;
       let replyHeight = 0;
-      if (text) {
-        taskSample.style.inlineSize = width + 'px';
+      if (text || activeAnswers) {
         taskSample.replaceChildren(...[...task.childNodes].map(child => child.cloneNode(true)));
-        const taskLine = numeric(window.getComputedStyle(taskSample), 'lineHeight');
+      }
+      const taskLine = numeric(window.getComputedStyle(taskSample), 'lineHeight');
+      function measureAt(inlineSize) {
+        taskSample.style.inlineSize = Math.max(0, inlineSize) + 'px';
+        return measureTask(taskSample, taskLine);
+      }
+      let textWidth = width;
+      if (activeAnswers) {
+        const sizes = answers.measure();
+        const taskWidth = width - sizes.answerWidth - rem;
+        const taskHeight = taskWidth > 0 ? measureAt(taskWidth).taskHeight : 0;
+        const choice = taskChoiceLayout({ width, height, ...sizes, gap: rem, taskHeight });
+        answers.place(choice.placement === 'card' ? 'card' : 'cue');
+        textWidth = choice.taskWidth ?? width - answers.cueWidth - rem;
+      } else {
+        answers?.place(undefined);
+      }
+      if (text) {
         const gap = 1.1 * rem;
         fit = taskReplyLayout({
-          width, height, ...measureTask(taskSample, taskLine),
+          width: textWidth, height, ...measureAt(textWidth), allowSide: !activeAnswers,
           sideMinimum: 16 * rem, gap, sideInset: gap + 1, lineHeight: 24, belowGap: 2,
         });
         if (fit) {
@@ -133,7 +176,10 @@ function attach({ instruction: card, response, taskCard: { reply: readReply, pro
         card.removeAttribute(placement);
       }
     }
-    setMirroredSources(hidePanelReply ? sources : []);
+    setMirroredSources([...(hidePanelReply ? sources : []), ...(slot.hidden ? [] : panelOnly)]);
+    for (const surface of surfaces) {
+      surface.toggleAttribute(collapsed, ![...surface.childNodes].some(hasVisibleResponse));
+    }
   }
 
   function schedule() {
@@ -143,7 +189,7 @@ function attach({ instruction: card, response, taskCard: { reply: readReply, pro
   const resize = new window.ResizeObserver(schedule);
   resize.observe(card);
   const changes = new window.MutationObserver(schedule);
-  for (const target of [task, response]) {
+  for (const target of [task, response, choices?.group].filter(Boolean)) {
     changes.observe(target, { subtree: true, childList: true, characterData: true,
       attributes: true, attributeFilter: ['hidden', 'aria-label'] });
   }
@@ -163,6 +209,8 @@ function attach({ instruction: card, response, taskCard: { reply: readReply, pro
     changes.disconnect();
     disconnectProgress?.();
     setMirroredSources([]);
+    for (const surface of surfaces) surface.removeAttribute(collapsed);
+    answers?.disconnect();
     card.removeAttribute(placement);
     card.removeAttribute(mounted);
     card.style.removeProperty('--shogi-task-card-column');
@@ -181,8 +229,9 @@ export function mountTaskCardExtras(root, signal) {
   function update() {
     detach?.();
     detach = undefined;
-    if (!signal.aborted && workspace?.taskCard && instructions === 'top' && !phone.matches) {
-      detach = attach(workspace);
+    if (!signal.aborted && workspace?.taskCard && !phone.matches) {
+      if (instructions === 'top') detach = attach(workspace);
+      else if (workspace.taskCard.choices) detach = attachRail(workspace);
     }
   }
   phone.addEventListener('change', update, { signal });

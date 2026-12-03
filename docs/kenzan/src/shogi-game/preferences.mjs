@@ -1,5 +1,6 @@
 import { DEFAULT_KENZAN_TUNING, KENZAN_TUNING_RANGES } from './kenzan-engine.mjs';
 import { resolveShogiMode } from './mode.mjs';
+import { DEFAULT_ARTWORK, shogiArtworkSet } from './artwork.mjs';
 
 export const SHOGI_PREFERENCES_KEY = 'kenzan-guide:shogi:preferences';
 export const KENZAN_PREFERENCE_FIELDS = Object.freeze({
@@ -14,7 +15,11 @@ const kenzanDefaults = Object.fromEntries(Object.entries(KENZAN_PREFERENCE_FIELD
 const previousKenzanDefaults = Object.entries({ kenzanDepth: 3, kenzanProfile: 10, kenzanVariant: 2, kenzanVariety: 0 });
 
 const defaults = Object.freeze({
-  colorPieces: true,
+  // 'types' color-codes each kind, 'sides' uses ebony and ivory, and 'off' shows plain wood.
+  pieceColors: 'types',
+  boardArtwork: DEFAULT_ARTWORK,
+  pieceArtwork: DEFAULT_ARTWORK,
+  pieceLabels: true,
   pieceNames: false,
   instructions: 'top',
   allowUndo: false,
@@ -28,11 +33,14 @@ const defaults = Object.freeze({
   kenzanLevel: DEFAULT_KENZAN_TUNING.depth,
   ...kenzanDefaults,
 });
-const engineChoices = new Set(['auto', 'lishogi', 'petite', 'fairy', 'kenzan', 'built-in']);
+const pieceColorChoices = new Set(['off', 'types', 'sides']);
+const engineChoices = new Set(['auto', 'lishogi', 'petite', 'fairy', 'kenzan', 'lesserpyon', 'built-in']);
 const fields = Object.entries(defaults);
 
 function isValid(field, value) {
   if (field === 'instructions') return value === 'top' || value === 'beside';
+  if (field === 'pieceColors') return pieceColorChoices.has(value);
+  if (field === 'boardArtwork' || field === 'pieceArtwork') return Boolean(shogiArtworkSet(value));
   if (field === 'kenzanMode') return value === 'difficulty' || value === 'fine';
   const range = KENZAN_TUNING_RANGES[field === 'kenzanLevel' ? 'depth' : KENZAN_PREFERENCE_FIELDS[field]];
   if (range) return Number.isInteger(value) && value >= range.min && value <= range.max;
@@ -53,6 +61,10 @@ function readPreferences(getStorage) {
       const value = saved?.[field];
       return [field, isValid(field, value) ? value : fallback];
     }));
+    // Before the three-way choice, piece color was an on/off switch.
+    if (!Object.hasOwn(saved ?? {}, 'pieceColors') && typeof saved?.colorPieces === 'boolean') {
+      normalized.pieceColors = saved.colorPieces ? 'types' : 'off';
+    }
     if (!Object.hasOwn(saved ?? {}, 'kenzanMode')) {
       // Before difficulty mode, a saved departure from the old defaults was a manual override.
       const wasFineTuned = previousKenzanDefaults.some(([field, value]) =>

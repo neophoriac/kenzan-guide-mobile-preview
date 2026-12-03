@@ -7,6 +7,8 @@ const FRAME_PADDING = 16;
 const FILES_HEIGHT = 18;
 const BOARD_RATIO = 546 / 498;
 const HAND_INLINE_PADDING = 12;
+// The board never shrinks below this (about 31px cells). In a short window the stage scrolls instead.
+const MIN_BOARD_PX = 288;
 
 function mountViewportBoardLayout(game, signal) {
   const { ownerDocument: document } = game;
@@ -50,6 +52,7 @@ function mountViewportBoardLayout(game, signal) {
       // The board uses its full-width art ratio. The phone card owns the task.
       signature = undefined;
       workspace.removeAttribute('data-shogi-instructions-beside');
+      game.removeAttribute('data-shogi-board-floor');
       active.onLayout?.({ narrow: true });
       publishGridSize(grid);
       return;
@@ -66,7 +69,11 @@ function mountViewportBoardLayout(game, signal) {
     const width = workspace.clientWidth;
     const panelWidth = response.offsetWidth;
     const gameBottom = game.getBoundingClientRect().bottom - (Number.parseFloat(window.getComputedStyle(game).paddingBottom) || 0);
-    const stageTop = bar ? bar.getBoundingClientRect().bottom + rowGap : workspace.getBoundingClientRect().top;
+    // When the stage scrolls (a floored board), its contents move up by scrollTop. Add it back so the
+    // measurement is the same at any scroll position and the floor cannot switch itself off.
+    const scroller = stageScroller(bar ?? workspace);
+    const stageTop = (bar ? bar.getBoundingClientRect().bottom + rowGap : workspace.getBoundingClientRect().top)
+      + (scroller?.scrollTop ?? 0);
     const height = gameBottom - stageTop;
     const key = [beside, width, panelWidth, height, columnGap, rowGap, insetX, insetY].join();
     if (signature === key || width <= 0 || height <= 0) return;
@@ -79,19 +86,33 @@ function mountViewportBoardLayout(game, signal) {
     const maxWidth = (width - panelWidth - 3 * columnGap - FRAME_PADDING - 2 * HAND_INLINE_PADDING) / (1 + 2 * cellWidth);
     const fixedHeight = FILES_HEIGHT + FRAME_PADDING;
     const usable = height - fixedHeight - (beside ? 0 : rowGap);
-    let bezel = Math.max(1, Math.floor(Math.min(maxWidth, usable / BOARD_RATIO)));
+    // Width always wins over the floor; height never pushes the board below it.
+    const floor = Math.max(1, Math.min(Math.floor(maxWidth), MIN_BOARD_PX));
+    let bezel = Math.max(floor, Math.floor(Math.min(maxWidth, usable / BOARD_RATIO)));
+    let cardHeight = 0;
     if (!beside) {
       // The card spans the table. A narrower board can wrap the longest task
       // again, so resolve both dimensions together before publishing either.
-      let cardHeight;
+      // Without the floor, a short window shrinks the board, which narrows and
+      // lengthens the card, which shrinks the board again until both collapse.
       while (true) {
         cardHeight = measureInstructionCard(instruction, tasks, tableWidth(bezel));
-        const fits = Math.max(1, Math.floor((usable - cardHeight) / BOARD_RATIO));
+        const fits = Math.floor((usable - cardHeight) / BOARD_RATIO);
         if (fits >= bezel) break;
+        if (fits <= floor) {
+          if (bezel !== floor) {
+            bezel = floor;
+            cardHeight = measureInstructionCard(instruction, tasks, tableWidth(bezel));
+          }
+          break;
+        }
         bezel = fits;
       }
       instruction.style.setProperty('--shogi-task-height', cardHeight + 'px');
     }
+    // Flag the stage as scrolling only when the content really overflows. The measurement above
+    // ignores scrolling, so the flag cannot feed back into it.
+    game.toggleAttribute('data-shogi-board-floor', bezel * BOARD_RATIO + cardHeight > usable + 1);
     const handHeight = Math.max(1, Math.floor(bezel * cellHeight) - 1);
     workspace.style.setProperty('--shogi-fit-width', bezel + FRAME_PADDING + 'px');
     workspace.style.setProperty('--shogi-fit-height', bezel * BOARD_RATIO + FRAME_PADDING + 'px');
@@ -125,7 +146,11 @@ function mountViewportBoardLayout(game, signal) {
     tasks = nextTasks;
     signature = undefined;
     measurement = undefined;
-    if (!active) return;
+    if (!active) {
+      // No board on screen (for example the Dojo Path): nothing needs the scrolling stage.
+      game.removeAttribute('data-shogi-board-floor');
+      return;
+    }
 
     // The response and the board contents are deliberately outside this set.
     for (const target of new Set([game, active.workspace, active.bar])) if (target) sizes.observe(target);
@@ -140,6 +165,19 @@ function mountViewportBoardLayout(game, signal) {
     schedule();
   }
 
+  // The page row that holds the stage, which scrolls when the board sits at its minimum size.
+  function stageScroller(node) {
+    let row = node;
+    while (row && row.parentElement && row.parentElement !== game) row = row.parentElement;
+    return row?.parentElement === game ? row : undefined;
+  }
+  // Keyboard focus moves squares with preventScroll, so keep the focused control visible
+  // whenever the stage is scrolling.
+  game.addEventListener('focusin', event => {
+    if (game.hasAttribute?.('data-shogi-board-floor') && stageScroller(event.target)) {
+      event.target.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    }
+  }, { signal });
   window.addEventListener('resize', schedule, { signal });
   phone.addEventListener('change', schedule, { signal });
   document.fonts?.ready.then(() => {

@@ -49,7 +49,7 @@ export function mountCourseMoments(pane, { signal, onContinue, onCloseDone, onPa
     });
   }
 
-  function showMastery({ seal, skill }) {
+  function showMastery({ seal, skill, remaining = 0 }) {
     const content = card();
     const stamp = create('span', seal);
     stamp.setAttribute('data-dojo-moment-hanko', '');
@@ -64,8 +64,13 @@ export function mountCourseMoments(pane, { signal, onContinue, onCloseDone, onPa
       hide();
       onContinue();
     };
-    content.append(stamp, heading, create('p', ui.lesson.mastered({ skill })), pips,
-      action(ui.lesson.continue, 'next', next, true));
+    content.append(stamp, heading, create('p', ui.lesson.mastered({ skill })), pips);
+    if (remaining > 0) {
+      const more = create('p', ui.lesson.masteryMore({ count: remaining }));
+      more.setAttribute('data-dojo-moment-more', '');
+      content.append(more);
+    }
+    content.append(action(ui.lesson.continue, 'next', next, true));
     board.show('mastery', content, heading, next);
   }
 
@@ -74,10 +79,12 @@ export function mountCourseMoments(pane, { signal, onContinue, onCloseDone, onPa
     const content = card();
     const heading = create('h5', copy.heading({ rank: ui.path.rank.name({ cleared }) }));
     content.append(heading, create('p', (cleared === 12 ? copy.top : copy.body)({ chapter })),
-      renderRankPlate(document, cleared), action(copy.back, 'path', onPath, true));
+      renderRankPlate(document, cleared));
+    // Moving on is the main path forward; The Path stays as the secondary way out.
     if (nextChapter) {
-      content.append(action(copy.nextChapter({ chapter: nextChapter.title }), 'next', () => onNextChapter(nextChapter.id)));
+      content.append(action(copy.nextChapter({ chapter: nextChapter.title }), 'next', () => onNextChapter(nextChapter.id), true));
     }
+    content.append(action(copy.back, 'path', onPath, !nextChapter));
     board.show('rank', content, heading, showDone);
   }
 

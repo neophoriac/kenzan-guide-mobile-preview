@@ -42,7 +42,8 @@ const unstoppable = {
 };
 
 const bothRace = position({ '2c': 'G', '8g': 'g' }, { hand: 'Gg' });
-const behindRace = position({ '7h': 'G', '8g': 'g' }, { hand: 'g' });
+const guardedGoldThreat = { '7h': 'G', '8g': 'g', '8f': 'p' };
+const behindRace = position(guardedGoldThreat, { hand: 'g' });
 function raceChoice(id, start, answer, attack, defend, extra = {}) {
   return {
     id, kind: 'choose', start, choices: [{ id: 'attack', line: attack }, { id: 'defend', line: defend }],
@@ -63,7 +64,7 @@ const race = {
     raceChoice('ch10.race.behind', behindRace, 'defend', ['7h7g', 'G*9h'], ['7h8h']),
     puzzle('ch10.race.dragon', 'solve', position({ '2c': '+R', '3c': 'G', '8g': 'g' }, { hand: 'g' }),
       { type: 'mate', plies: 1 }, '2c2b'),
-    puzzle('ch10.race.slow-rook', 'solve', position({ '7h': 'G', '8g': 'g', '9e': 'P' }, { hand: 'Rg' }),
+    puzzle('ch10.race.slow-rook', 'solve', position({ ...guardedGoldThreat, '9e': 'P' }, { hand: 'Rg' }),
       { type: 'avoid-mate' }, '7h8h',
       {
         trap: true, refutations: { 'R*4c': { reply: 'G*9h' } },

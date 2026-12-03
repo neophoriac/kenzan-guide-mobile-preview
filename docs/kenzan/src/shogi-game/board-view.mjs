@@ -1,5 +1,7 @@
 import { parseUsi, pieceAt, squareAt, squareIndex } from './rules.mjs';
 import { mountBoardInput } from './board-input.mjs';
+import { boardPieceArtworkUrl } from './artwork.mjs';
+import { mountBoardWebGpu } from './board-webgpu.mjs';
 
 const FILES = '987654321';
 const RANKS = 'abcdefghi';
@@ -23,10 +25,17 @@ export function moveLabel(position, move, { includeDestination = true } = {}) {
   return `${name} ${from}${destination}${promote ? ', promote' : ''}`;
 }
 
-function pieceImage(piece, player = 'b', dataAttribute = defaultDataAttribute) {
-  const image = document.createElement('img');
+function pieceForm(piece) {
   const stem = piece.type === 'K' && piece.side === 'w' ? 'king-opponent' : NAMES[piece.type].toLowerCase();
-  image.src = SHOGI_PIECE_ART[`${piece.promoted ? 'promoted-' : ''}${stem}`];
+  return `${piece.promoted ? 'promoted-' : ''}${stem}`;
+}
+
+function pieceImage(piece, player, dataAttribute, artworkRoot) {
+  const image = document.createElement('img');
+  const form = pieceForm(piece);
+  image.setAttribute('data-piece-art', form);
+  image.setAttribute('data-piece-art-side', piece.side);
+  image.src = boardPieceArtworkUrl(artworkRoot, form, piece.side);
   image.alt = '';
   image.draggable = false;
   image.className = 'shogi-piece';
@@ -96,7 +105,7 @@ export function renderBoardArrows(layer, entries, measureHand) {
   return tips;
 }
 
-function hand(parent, side, onHand, signal, dataAttribute, emptyLabel) {
+function hand(parent, side, onHand, signal, dataAttribute, emptyLabel, makePiece) {
   const buttons = new Map();
   for (const type of HAND_ORDER) {
     const button = document.createElement('button');
@@ -108,7 +117,7 @@ function hand(parent, side, onHand, signal, dataAttribute, emptyLabel) {
     button.setAttribute(dataAttribute('piece-type'), type);
     button.setAttribute(dataAttribute('piece-side'), side);
     button.setAttribute(dataAttribute('piece-name'), NAMES[type]);
-    button.append(pieceImage({ type, side }, 'b', dataAttribute), count);
+    button.append(makePiece({ type, side }, 'b'), count);
     button.addEventListener('click', () => onHand(type, side), { signal });
     buttons.set(type, { button, count });
     parent.append(button);
@@ -128,7 +137,7 @@ function hand(parent, side, onHand, signal, dataAttribute, emptyLabel) {
   return { buttons, empty };
 }
 
-function createPromotionView(board, onChoose, signal, dataAttribute, focusControl) {
+function createPromotionView(board, onChoose, signal, dataAttribute, focusControl, makePiece) {
   const element = document.createElement('div');
   element.className = 'shogi-promotion';
   element.setAttribute('role', 'group');
@@ -157,7 +166,7 @@ function createPromotionView(board, onChoose, signal, dataAttribute, focusContro
       button.className = 'shogi-promotion-option';
       button.setAttribute(dataAttribute('promotion'), promoted ? 'promote' : 'keep');
       label.textContent = promoted ? 'Promote' : 'Keep';
-      button.append(pieceImage({ ...piece, promoted }, player, dataAttribute), label);
+      button.append(makePiece({ ...piece, promoted }, player), label);
       button.addEventListener('click', () => onChoose(move), { signal });
       return button;
     }));
@@ -168,9 +177,11 @@ function createPromotionView(board, onChoose, signal, dataAttribute, focusContro
 export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, getIntent, onDrop, onPromote, signal,
   dataAttribute = defaultDataAttribute, emptyHandLabel = 'No pieces', describePiece,
   focusControl = (element, options) => element.focus(options) }) {
+  const artworkRoot = board.closest('[data-shogi-game]');
+  const makePiece = (piece, player) => pieceImage(piece, player, dataAttribute, artworkRoot);
   const hands = {
-    b: hand(ownHand, 'b', onHand, signal, dataAttribute, emptyHandLabel),
-    w: hand(cpuHand, 'w', onHand, signal, dataAttribute, emptyHandLabel),
+    b: hand(ownHand, 'b', onHand, signal, dataAttribute, emptyHandLabel, makePiece),
+    w: hand(cpuHand, 'w', onHand, signal, dataAttribute, emptyHandLabel, makePiece),
   };
   const squareAttribute = dataAttribute('square');
   const draggableAttribute = dataAttribute('draggable');
@@ -213,6 +224,8 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
   let animation;
   let arrows;
   let roleArrows = [];
+  // Drops offered as the opponent's possible replies, drawn from their hand.
+  let choiceArrows = [];
   let renderedPosition;
   let selectedPiece = '';
   let indicators = {};
@@ -276,9 +289,12 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     board.append(row);
   }
   board.append(guides);
-  const showPromotion = createPromotionView(board, onPromote, signal, dataAttribute, focusControl);
+  const webGpu = mountBoardWebGpu(board, artworkRoot, pieceForm, dataAttribute, signal);
+  const showPromotion = createPromotionView(board, onPromote, signal, dataAttribute, focusControl, makePiece);
   const input = mountBoardInput({ surface: board.closest('.shogi-table'), board,
-    squareAt: index => squareAt(visualIndex(index)), getIntent, showTargets, onDrop, dataAttribute, signal });
+    squareAt: index => squareAt(visualIndex(index)), getIntent, showTargets, onDrop,
+    createActor: (image, bounds) => webGpu.createActor(image, squares.indexOf(image.parentElement), true, bounds),
+    dataAttribute, signal });
   board.addEventListener('keydown', event => {
     const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[event.key];
     if (!delta || !event.target.matches('.shogi-square')) return;
@@ -353,6 +369,17 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     updateAttackEmphasis();
     orientBoard(playerSide);
     const destinations = new Set(options.map(move => parseUsi(move).to));
+    // Options on the opponent's turn are the replies you might have seen, not your own moves.
+    const opponentChoices = options.length > 0 && position.turn !== player;
+    // Name each CPU option on its square; the drop arrows are hidden from assistive technology.
+    const optionLabels = new Map();
+    if (opponentChoices) for (const move of options) {
+      const to = parseUsi(move).to;
+      optionLabels.set(to, [...(optionLabels.get(to) ?? []), moveLabel(position, move)]);
+    }
+    // Only the offered replies get arrows; picking a hand piece yourself would offer every empty square.
+    choiceArrows = opponentChoices && !selected ? options.filter(move => parseUsi(move).drop)
+      .map(move => ({ role: 'reply-choice', move, viewpoint: player, movingSide: position.turn })) : [];
     const example = preview && parseUsi(preview);
     const played = lastMoveSquares && parseUsi(lastMoveSquares);
     const pending = promotion && parseUsi(promotion[0]);
@@ -373,11 +400,15 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
       }
       const destination = destinations.has(square);
       const previewSquare = square === example?.from || square === example?.to;
-      const contents = `${name}${destination ? ', move destination' : ''}${previewSquare ? ', suggested move' : ''}`;
+      // Recorded replies are offered before you select anything; a piece you pick yourself offers its possible moves.
+      const destinationText = !destination ? '' : !opponentChoices ? ', move destination'
+        : selected ? ', possible CPU move' : `, CPU move option: ${optionLabels.get(square).join(' or ')}`;
+      const contents = `${name}${destinationText}${previewSquare ? ', suggested move' : ''}`;
       const label = describeSquare?.(square, contents) ?? `${square}, ${contents}`;
       if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
       button.classList.toggle('shogi-destination', destination);
       button.classList.toggle('shogi-capture-square', destination && Boolean(piece));
+      button.classList.toggle('shogi-opponent-destination', destination && opponentChoices);
       button.toggleAttribute('data-shogi-occupied', Boolean(piece));
       button.classList.toggle('shogi-last-square', square === played?.from || square === played?.to);
       button.classList.toggle('shogi-preview-square', previewSquare);
@@ -390,8 +421,9 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
       if (key !== button.pieceKey) {
         button.pieceKey = key;
         if (visiblePiece) {
-          const image = pieceImage(visiblePiece, player, dataAttribute);
+          const image = makePiece(visiblePiece, player);
           if (ghost) image.setAttribute(dataAttribute('mark'), 'ghost');
+          else image.setAttribute('data-shogi-webgpu-image', '');
           button.replaceChildren(image);
           button.setAttribute(dataAttribute('piece-side'), visiblePiece.side);
           button.setAttribute(dataAttribute('piece-name'), pieceName(visiblePiece));
@@ -433,16 +465,21 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     arrows = { preview, lastMove, side: position.turn };
     drawArrows();
     showPromotion(position, promotion, player);
+    webGpu.render(position, player, pending ? [squareIndex(pending.from), squareIndex(pending.to)] : []);
   }
 
   function drawArrows() {
-    const tips = renderBoardArrows(arrowLayer, roleArrows, measureHand);
+    const tips = renderBoardArrows(arrowLayer, [...roleArrows, ...choiceArrows], measureHand);
     if (!arrows) return tips;
     const { preview, lastMove, side } = arrows;
     const playedBy = side === 'b' ? 'w' : 'b';
     const duplicate = preview === lastMove || tips.some(arrow => arrow.move === lastMove);
     last.setAttribute('data-shogi-arrow-role', playedBy === player ? 'move' : 'reply');
     last.setAttribute('d', duplicate ? '' : pathFrom(lastMove, playedBy, 'played'));
+    // The upcoming move takes its mover's colour: yours teal, the opponent's red, as when it lands.
+    const nextRole = side === player ? 'move' : 'reply';
+    next.setAttribute('data-shogi-arrow-role', nextRole);
+    next.classList.toggle('shogi-next-arrow', nextRole === 'move');
     next.setAttribute('d', pathFrom(preview, side));
     return tips;
   }
@@ -495,11 +532,17 @@ export function createBoardView({ board, ownHand, cpuHand, onSquare, onHand, get
     const dx = origin.left + (origin.width - end.width) / 2 - end.left;
     const dy = origin.top + (origin.height - end.height) / 2 - end.top;
     if (!end.width) return Promise.resolve();
-    animation = image.animate([
+    const actor = webGpu.createActor(image, squares.indexOf(image.parentElement), false, end);
+    const movingPiece = actor?.element ?? image;
+    const boardBounds = actor && board.getBoundingClientRect();
+    actor?.settleAt(end, boardBounds);
+    animation = movingPiece.animate([
       { translate: `${dx}px ${dy}px`, scale: String(origin.width / end.width) },
       { translate: '0px 0px', scale: '1' },
     ], { duration, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-    return animation.finished.catch(() => {});
+    if (!actor) return animation.finished.catch(() => {});
+    actor.follow(animation, boardBounds, origin, end);
+    return animation.finished.then(actor.dispose, actor.dispose);
   }
 
   function endImage(move) {
